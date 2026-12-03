@@ -1,22 +1,12 @@
 {
-  "pending": [
-    {
-      "kind": "weekend",
-      "appId": "1151340",
-      "title": "Fallout 76",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1151340/3af8a3ccfb301d46baf5a3b6e0c59c4380bf55b9/header.jpg?t=1796144842",
-      "url": "https://store.steampowered.com/app/1151340/",
-      "price": "",
-      "note": "Play for free until Dec 9 @ 10:00am",
-      "foundAt": "2026-12-03T04:10:16.780Z"
-    }
-  ],
+  "pending": [],
   "seen": {
     "weekend:2778610": 1794564365752,
     "weekend:1677280": 1794672542118,
     "weekend:949230": 1794672542118,
     "weekend:2605790": 1794673142602,
-    "weekend:1158310": 1795127927373
+    "weekend:1158310": 1795127927373,
+    "weekend:1151340": 1796318022552
   },
-  "lastDraftDay": "2026-11-19"
+  "lastDraftDay": "2026-12-03"
 }
