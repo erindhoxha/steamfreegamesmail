@@ -1,5 +1,16 @@
 {
-  "pending": [],
+  "pending": [
+    {
+      "kind": "weekend",
+      "appId": "3065800",
+      "title": "Marathon",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3065800/7d0276cce495f4f3b661c2d61eab2aecd7c5626f/header.jpg?t=1796761588",
+      "url": "https://store.steampowered.com/app/3065800/",
+      "price": "",
+      "note": "Play for free until Dec 15 @ 8:00am",
+      "foundAt": "2026-12-08T23:19:17.691Z"
+    }
+  ],
   "seen": {
     "weekend:2778610": 1794564365752,
     "weekend:1677280": 1794672542118,
