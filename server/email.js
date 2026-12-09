@@ -39,6 +39,8 @@ const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-s
 const SITE_URL = "https://steamfreegamesmail.com";
 const EPIC_URL = "https://epicfreegamesmail.com/?utm_source=sfgm&utm_medium=email&utm_campaign=crosspromo";
 const COFFEE_URL = "https://www.buymeacoffee.com/erindhoxha";
+const ADVERTISE_URL = "https://steamfreegamesmail.com/advertise";
+const { sponsorFor } = require("./sponsor");
 
 const withUtm = (url) => `${url}?utm_source=efgm&utm_medium=email&utm_campaign=steam_free`;
 
@@ -138,6 +140,26 @@ function gameCard(game) {
   </td></tr>`;
 }
 
+// Paid spot (see sponsor.js). Same card as a game, with a "Sponsored" tag, so it's clearly
+// an ad without looking out of place.
+function sponsorCard(s) {
+  const img = s.image
+    ? `<tr><td><a href="${esc(s.url)}" target="_blank"><img src="${esc(s.image)}" width="552" alt="${esc(s.title)}" style="display:block;width:100%;max-width:552px;height:auto;border:0;border-radius:8px 8px 0 0;"></a></td></tr>`
+    : "";
+  return `
+  <tr><td style="padding:0 0 20px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="card" bgcolor="${C.card}" style="background:${C.card};border:1px solid ${C.border};border-radius:8px;">
+      ${img}
+      <tr><td class="pad" style="padding:20px 24px 24px;">
+        <p style="margin:0 0 10px;">${tag("Sponsored")}</p>
+        ${p(esc(s.title), { cls: "ink", size: 20, color: C.ink, margin: "0 0 8px", extra: "font-weight:700;line-height:1.3;" })}
+        ${s.description ? p(esc(truncate(s.description)), { margin: "0 0 16px" }) : ""}
+        ${button(s.url, esc(s.cta || "Learn more"))}
+      </td></tr>
+    </table>
+  </td></tr>`;
+}
+
 function heading(games) {
   if (allDemos(games)) {
     return ["Steam Next Fest demos worth trying", "Steam Next Fest is on: hundreds of upcoming games have a free demo. Here are a few worth a look."];
@@ -164,10 +186,10 @@ const footer = () => `
   <tr><td style="padding:16px 4px 0;">
     ${p(`You're getting this because you signed up at ${link(SITE_URL, "steamfreegamesmail.com", "muted", C.muted)}.`, { cls: "muted", size: 12, color: C.muted, margin: "0 0 4px" })}
     ${p(link("[[UNSUB_LINK_EN]]", "Unsubscribe", "muted", C.muted), { cls: "muted", size: 12, color: C.muted, margin: "0 0 4px" })}
-    ${p("Not affiliated with Valve or Steam.", { cls: "muted", size: 12, color: C.muted, margin: "0" })}
+    ${p(`Not affiliated with Valve or Steam. ${link(ADVERTISE_URL, "Advertise in this email", "muted", C.muted)}`, { cls: "muted", size: 12, color: C.muted, margin: "0" })}
   </td></tr>`;
 
-function buildHtml(games) {
+function buildHtml(games, sponsor = sponsorFor()) {
   // Free-to-keep games first: they're the better deal.
   const ordered = [...games.filter((g) => g.kind === "keep"), ...games.filter((g) => g.kind !== "keep")];
   const [title, intro] = heading(games);
@@ -190,6 +212,7 @@ ${STYLE}
       ${p(esc(intro), { cls: "muted", color: C.muted, margin: "0" })}
     </td></tr>
     ${ordered.map(gameCard).join("")}
+    ${sponsor ? sponsorCard(sponsor) : ""}
     ${psNote()}
     ${footer()}
   </table>
@@ -198,7 +221,7 @@ ${STYLE}
 `;
 }
 
-function buildText(games) {
+function buildText(games, sponsor = sponsorFor()) {
   const block = (g) =>
     [g.title, g.description, g.kind === "keep" ? `${g.price ? `${g.price} -> ` : ""}Free` : "", g.note, withUtm(g.url)]
       .filter(Boolean)
@@ -210,9 +233,11 @@ function buildText(games) {
     keep.length ? `FREE TO KEEP ON STEAM\n\n${keep.join("\n\n")}` : "",
     weekend.length ? `FREE TO PLAY ON STEAM (you don't keep these)\n\n${weekend.join("\n\n")}` : "",
     demos.length ? `STEAM NEXT FEST DEMOS WORTH TRYING\n\n${demos.join("\n\n")}` : "",
+    sponsor ? [`SPONSORED: ${sponsor.title}`, sponsor.description && truncate(sponsor.description), sponsor.url].filter(Boolean).join("\n") : "",
     `P.S. I also run an Epic version that emails you the free Epic Games Store games every Thursday:\n${EPIC_URL}`,
     `Buy me a coffee: ${COFFEE_URL}\nErind`,
     "Unsubscribe: [[UNSUB_LINK_EN]]",
+    `Advertise in this email: ${ADVERTISE_URL}`,
   ]
     .filter(Boolean)
     .join("\n\n");

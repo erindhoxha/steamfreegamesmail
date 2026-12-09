@@ -1,0 +1,112 @@
+[
+  {
+    "kind": "keep",
+    "appId": "204450",
+    "title": "Call of Juarez: Gunslinger",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204450/header.jpg?t=1794323968",
+    "url": "https://store.steampowered.com/app/204450/",
+    "price": "$14.99",
+    "endsAt": null,
+    "firstSeen": "2026-12-09",
+    "lastSeen": "2026-12-09"
+  },
+  {
+    "kind": "weekend",
+    "appId": "3065800",
+    "title": "Marathon",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3065800/7d0276cce495f4f3b661c2d61eab2aecd7c5626f/header.jpg?t=1796761588",
+    "url": "https://store.steampowered.com/app/3065800/",
+    "price": "$19.99",
+    "endsAt": null,
+    "firstSeen": "2026-12-09",
+    "lastSeen": "2026-12-09"
+  },
+  {
+    "kind": "weekend",
+    "appId": "1385380",
+    "title": "Across the Obelisk",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1385380/header.jpg?t=1796216487",
+    "url": "https://store.steampowered.com/app/1385380/",
+    "price": "$6.99",
+    "endsAt": null,
+    "firstSeen": "2026-12-04",
+    "lastSeen": "2026-12-04"
+  },
+  {
+    "kind": "weekend",
+    "appId": "1268750",
+    "title": "Starship Troopers: Extermination",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1268750/869a9503fbce71bc1bdf9e8d9daddaf968cfbad3/header_alt_assets_5.jpg?t=1796748218",
+    "url": "https://store.steampowered.com/app/1268750/",
+    "price": "$9.89",
+    "endsAt": null,
+    "firstSeen": "2026-12-04",
+    "lastSeen": "2026-12-04"
+  },
+  {
+    "kind": "weekend",
+    "appId": "1151340",
+    "title": "Fallout 76",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1151340/3af8a3ccfb301d46baf5a3b6e0c59c4380bf55b9/header.jpg?t=1796144842",
+    "url": "https://store.steampowered.com/app/1151340/",
+    "price": "$7.99",
+    "endsAt": null,
+    "firstSeen": "2026-12-03",
+    "lastSeen": "2026-12-03"
+  },
+  {
+    "kind": "weekend",
+    "appId": "1158310",
+    "title": "Crusader Kings III",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1158310/8a7e814d13f8e73c0d40471f585ece908f9be282/header.jpg?t=1796026637",
+    "url": "https://store.steampowered.com/app/1158310/",
+    "price": "$49.99",
+    "endsAt": null,
+    "firstSeen": "2026-11-19",
+    "lastSeen": "2026-11-19"
+  },
+  {
+    "kind": "weekend",
+    "appId": "949230",
+    "title": "Cities: Skylines II",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/949230/8a8c465fa7c360e38d93c8147461e6a80375aaf7/header_alt_assets_10.jpg?t=1796220173",
+    "url": "https://store.steampowered.com/app/949230/",
+    "price": "$49.99",
+    "endsAt": null,
+    "firstSeen": "2026-11-14",
+    "lastSeen": "2026-11-14"
+  },
+  {
+    "kind": "weekend",
+    "appId": "1677280",
+    "title": "Company of Heroes 3",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677280/header.jpg?t=1795631043",
+    "url": "https://store.steampowered.com/app/1677280/",
+    "price": "$59.99",
+    "endsAt": null,
+    "firstSeen": "2026-11-14",
+    "lastSeen": "2026-11-14"
+  },
+  {
+    "kind": "weekend",
+    "appId": "2605790",
+    "title": "Deep Rock Galactic: Rogue Core",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2605790/1498eb566e5126a35617f8fd492774897d9b4345/header_alt_assets_2.jpg?t=1796815812",
+    "url": "https://store.steampowered.com/app/2605790/",
+    "price": "$29.99",
+    "endsAt": null,
+    "firstSeen": "2026-11-14",
+    "lastSeen": "2026-11-14"
+  },
+  {
+    "kind": "weekend",
+    "appId": "2778610",
+    "title": "Over The Top: WWI",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2778610/c58b8dade83dad4cf347b4cb5d87b756d5e32383/header.jpg?t=1790349913",
+    "url": "https://store.steampowered.com/app/2778610/",
+    "price": "$19.14",
+    "endsAt": null,
+    "firstSeen": "2026-11-13",
+    "lastSeen": "2026-11-13"
+  }
+]

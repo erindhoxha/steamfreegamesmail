@@ -3,6 +3,8 @@ require("dotenv").config();
 const Mailjet = require("node-mailjet");
 const { fetchFreeToKeep, fetchFreeWeekends } = require("./steam");
 const { readState, writeState, gameKey } = require("./state");
+const { readHistory, writeHistory, recordFound } = require("./history");
+const { buildSite } = require("./site");
 const { buildSubject, buildHtml, buildText } = require("./email");
 const { createDraft, sendReminder, isUrgent, isExpired, nextDigestAt, requireEnv } = require("./draft-digest");
 
@@ -83,6 +85,18 @@ async function main() {
 
   await draftUrgent(state, now);
   writeState(state);
+
+  // Keep every find for the website's list and "Free on Steam right now" section.
+  // A problem here must not stop the emails, so it's only logged.
+  try {
+    const history = readHistory();
+    const added = recordFound(history, found, now);
+    writeHistory(history);
+    const { listChanged, homeChanged } = buildSite(now);
+    console.log(`history: ${added} new, ${history.length} total; site ${listChanged || homeChanged ? "updated" : "unchanged"}`);
+  } catch (error) {
+    console.error(`history/site update failed: ${error.message}`);
+  }
 }
 
 main().catch((error) => {
