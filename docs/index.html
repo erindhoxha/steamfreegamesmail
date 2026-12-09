@@ -35,7 +35,17 @@
     <meta name="robots" content="index, follow" />
   </head>
   <body class="bg-steam-bg text-steam-text overflow-x-hidden">
-    <main class="mx-auto mt-[3rem] w-full max-w-screen-sm px-4 sm:mt-[3rem] pb-10">
+    <nav class="border-b border-steam-panel/60 bg-steam-header/40 text-[15px] font-semibold max-[360px]:text-sm" aria-label="Main">
+      <div class="mx-auto flex h-16 max-w-screen-sm items-center justify-between gap-3 px-4 max-[360px]:gap-2 max-[360px]:px-3">
+        <a href="/" aria-current="page" class="flex items-center gap-2 whitespace-nowrap rounded-md font-bold text-steam-ink outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link"><img src="/favicon-32x32.png" alt="" width="24" height="24" class="h-6 w-6 flex-none" /><span class="max-[480px]:hidden">Steam Free Games Mail</span></a>
+        <div class="flex items-center gap-1 max-[360px]:gap-0">
+          <a href="/free-games" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link max-[480px]:px-2 max-[360px]:px-1.5 hover:bg-steam-panel hover:text-steam-ink">Free games</a>
+          <a href="/advertise" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link max-[480px]:px-2 max-[360px]:px-1.5 hover:bg-steam-panel hover:text-steam-ink">Advertise</a>
+          <a href="/#subscribe" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link max-[480px]:px-2 max-[360px]:px-1.5 ml-1 bg-steam-buy text-white hover:bg-[#6b9213]">Subscribe</a>
+        </div>
+      </div>
+    </nav>
+    <main class="mx-auto mt-[2rem] w-full max-w-screen-sm px-4 sm:mt-[2rem] pb-10">
       <section class="flex flex-col justify-start gap-[2rem] sm:gap-[3rem]">
         <div>
           <div class="overflow-x-hidden max-w-[100vw]">
@@ -53,7 +63,7 @@
         </div>
         <!-- The Mailjet form has its own space inside its frame; the negative margins cancel it
              so the gap above and below matches the other sections. -->
-        <div class="-mt-4 -mb-6">
+        <div id="subscribe" class="-mt-4 -mb-6 scroll-mt-6">
           <iframe
             data-w-type="embedded"
             frameborder="0"

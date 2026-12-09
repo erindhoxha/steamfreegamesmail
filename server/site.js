@@ -159,9 +159,18 @@ function renderList(history, now) {
     </style>
   </head>
   <body class="bg-steam-bg text-steam-text overflow-x-hidden">
-    <main class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-6">
-      <a class="inline-block rounded-md bg-steam-panel px-2 py-1 font-bold" href="/">Home</a>
-      <h1 class="mt-8 text-3xl font-bold text-steam-ink">Every free Steam game we've found</h1>
+    <nav class="border-b border-steam-panel/60 bg-steam-header/40 text-[15px] font-semibold max-[360px]:text-sm" aria-label="Main">
+      <div class="mx-auto flex h-16 max-w-screen-sm items-center justify-between gap-3 px-4 max-[360px]:gap-2 max-[360px]:px-3">
+        <a href="/" class="flex items-center gap-2 whitespace-nowrap rounded-md font-bold text-steam-ink outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link"><img src="/favicon-32x32.png" alt="" width="24" height="24" class="h-6 w-6 flex-none" /><span class="max-[480px]:hidden">Steam Free Games Mail</span></a>
+        <div class="flex items-center gap-1 max-[360px]:gap-0">
+          <a href="/free-games" aria-current="page" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link max-[480px]:px-2 max-[360px]:px-1.5 bg-steam-panel text-steam-ink">Free games</a>
+          <a href="/advertise" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link max-[480px]:px-2 max-[360px]:px-1.5 hover:bg-steam-panel hover:text-steam-ink">Advertise</a>
+          <a href="/#subscribe" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link max-[480px]:px-2 max-[360px]:px-1.5 ml-1 bg-steam-buy text-white hover:bg-[#6b9213]">Subscribe</a>
+        </div>
+      </div>
+    </nav>
+    <main class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
+      <h1 class="text-3xl font-bold text-steam-ink">Every free Steam game we've found</h1>
       <p class="mt-3">
         Paid games that were free to keep, and free weekends where you could play for free for a few days.
         ${history.length} so far. The dates are when our 30-minute check first and last saw each offer.
