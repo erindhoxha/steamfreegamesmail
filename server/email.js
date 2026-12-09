@@ -25,8 +25,8 @@ const DARK = {
   page: "#1B2838", // site / Steam store background
   card: "#1F2D3D",
   border: "#2A475E",
-  ink: "#FFFFFF",
-  text: "#C7D5E0",
+  ink: "#DCE4EB", // softer than white, same as the site's headings
+  text: "#AEBBC7",
   muted: "#8F98A0",
   btnBg: "#5F7C27",
   btnText: "#FFFFFF",
