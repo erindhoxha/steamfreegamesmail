@@ -145,9 +145,11 @@ async function fetchFreeToKeep() {
     await sleep(400);
     if (!details) continue;
 
-    // is_free means permanently free-to-play, which is not a giveaway.
+    // A real giveaway has a price that is discounted 100%. Permanently free-to-play games have no
+    // price_overview at all. Don't use is_free or final === 0 here: during some 100% promotions Steam
+    // sets is_free to true and reports a non-zero `final` (e.g. 149) while showing "Free".
     const price = details.price_overview;
-    if (details.type !== "game" || details.is_free || !price || price.discount_percent !== 100 || price.final !== 0) continue;
+    if (details.type !== "game" || !price || !price.initial || price.discount_percent !== 100) continue;
 
     // featuredcategories only covers featured specials, so fall back to the store page.
     const endsAtSeconds = deadlines.get(appId) || (await fetchStorePageDeadline(appId));
