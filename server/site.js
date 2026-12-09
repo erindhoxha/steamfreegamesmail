@@ -146,6 +146,7 @@ function renderList(history, now) {
     <link rel="canonical" href="${SITE}/free-games" />
     <link href="/styles/output.css" rel="stylesheet" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -161,7 +162,7 @@ function renderList(history, now) {
   <body class="bg-steam-bg text-steam-text overflow-x-hidden">
     <nav class="border-b border-steam-panel/60 bg-steam-header/40 text-[15px] font-semibold max-[360px]:text-sm" aria-label="Main">
       <div class="mx-auto flex h-16 max-w-screen-sm items-center justify-between gap-3 px-4 max-[360px]:gap-2 max-[360px]:px-3">
-        <a href="/" class="flex items-center gap-2 whitespace-nowrap rounded-md font-bold text-steam-ink outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link"><img src="/favicon-32x32.png" alt="" width="24" height="24" class="h-6 w-6 flex-none" /><span class="max-[480px]:hidden">Steam Free Games Mail</span></a>
+        <a href="/" class="flex items-center gap-2 whitespace-nowrap rounded-md font-bold text-steam-ink outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link"><img src="/favicon.svg" alt="" width="24" height="24" class="h-6 w-6 flex-none" /><span class="max-[480px]:hidden">Steam Free Games Mail</span></a>
         <div class="flex items-center gap-1 max-[360px]:gap-0">
           <a href="/free-games" aria-current="page" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link max-[480px]:px-2 max-[360px]:px-1.5 bg-steam-panel text-steam-ink">Free games</a>
           <a href="/advertise" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link max-[480px]:px-2 max-[360px]:px-1.5 hover:bg-steam-panel hover:text-steam-ink">Advertise</a>

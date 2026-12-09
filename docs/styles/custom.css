@@ -70,3 +70,13 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
+
+/* When the email pictures sit beside the text (wider than 1180px), keep the text clear of
+   them. The pictures start about 470px from the window's right edge and the text column is
+   centred, so this width leaves a gap of at least 32px. On wide screens it's more than the
+   column's own width, so it changes nothing. */
+@media (min-width: 1181px) {
+  main > section {
+    max-width: calc(50vw - 220px);
+  }
+}

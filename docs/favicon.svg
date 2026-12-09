@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Site favicon: Steam navy (#1B2838, the site background) with a bold "S", the same size
+       and stroke weight as Epic Free Games Mail's "E". Drawn as shapes, not text, so it looks
+       the same everywhere. The PNG and ICO favicons are exported from this file. -->
+  <rect width="512" height="512" fill="#1B2838"/>
+  <path fill="none" stroke="#F1F4F8" stroke-width="64"
+        d="M370 144H234a56 56 0 0 0 0 112h48a56 56 0 0 1 0 112H146"/>
+</svg>
