@@ -137,21 +137,30 @@ function renderList(history, now) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}" />
-    <meta property="og:title" content="${esc(title)}" />
-    <meta property="og:description" content="${esc(description)}" />
-    <meta property="og:image" content="${SITE}/img/og-image.jpg?v=4" />
-    <meta property="og:url" content="${SITE}/free-games" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="SteamFreeGamesMail" />
     <link rel="canonical" href="${SITE}/free-games" />
-    <link href="/styles/output.css" rel="stylesheet" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#171a21" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#171a21" />
-    <meta name="robots" content="index, follow" />
+    <link href="/styles/output.css" rel="stylesheet" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Steam Free Games Mail" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="${SITE}/free-games" />
+    <meta property="og:title" content="${esc(title)}" />
+    <meta property="og:description" content="${esc(description)}" />
+    <meta property="og:image" content="${SITE}/img/og-image.jpg?v=4" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Steam Free Games Mail: email alerts for free Steam games" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${esc(title)}" />
+    <meta name="twitter:description" content="${esc(description)}" />
+    <meta name="twitter:image" content="${SITE}/img/og-image.jpg?v=4" />
+    <meta name="twitter:image:alt" content="Steam Free Games Mail: email alerts for free Steam games" />
     <style>
       summary::-webkit-details-marker { display: none; }
       summary::before { content: "+"; width: 16px; color: #8f98a0; font-weight: 400; }
@@ -160,17 +169,18 @@ function renderList(history, now) {
     </style>
   </head>
   <body class="bg-steam-bg text-steam-text overflow-x-hidden">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-steam-buy focus:px-3 focus:py-2 focus:font-semibold focus:text-white">Skip to content</a>
     <nav class="border-b border-steam-panel/60 bg-steam-header/40 text-[15px] font-semibold max-[360px]:text-sm" aria-label="Main">
       <div class="mx-auto flex h-16 max-w-screen-sm items-center justify-between gap-3 px-4 max-[360px]:gap-2 max-[360px]:px-3">
-        <a href="/" class="flex items-center gap-2 whitespace-nowrap rounded-md font-bold text-steam-ink outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link"><img src="/favicon.svg" alt="" width="24" height="24" class="h-6 w-6 flex-none" /><span class="max-[480px]:hidden">Steam Free Games Mail</span></a>
+        <a href="/" class="flex items-center gap-2 whitespace-nowrap rounded-md font-bold text-steam-ink outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link"><img src="/favicon.svg" alt="" width="24" height="24" class="h-6 w-6 flex-none" /><span class="max-[480px]:sr-only">Steam Free Games Mail</span></a>
         <div class="flex items-center gap-1 max-[360px]:gap-0">
           <a href="/free-games" aria-current="page" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link max-[480px]:px-2 max-[360px]:px-1.5 bg-steam-panel text-steam-ink">Free games</a>
           <a href="/advertise" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link max-[480px]:px-2 max-[360px]:px-1.5 hover:bg-steam-panel hover:text-steam-ink">Advertise</a>
-          <a href="/#subscribe" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link max-[480px]:px-2 max-[360px]:px-1.5 ml-1 bg-steam-buy text-white hover:bg-[#6b9213]">Subscribe</a>
+          <a href="/#subscribe" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link max-[480px]:px-2 max-[360px]:px-1.5 ml-1 bg-steam-buy text-white hover:bg-[#4c690d]">Subscribe</a>
         </div>
       </div>
     </nav>
-    <main class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
+    <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-steam-ink">Every free Steam game we've found</h1>
       <p class="mt-3">
         Paid games that were free to keep, and free weekends where you could play for free for a few days.
@@ -237,7 +247,23 @@ function buildSite(now = Date.now()) {
   if (!index.includes("<!-- free-now:start")) throw new Error("free-now markers missing from docs/index.html");
   const homeChanged = writeIfChanged(indexFile, index.replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(history, now)));
 
+  updateSitemap({ "/free-games": listChanged, "/": homeChanged }, now);
   return { listChanged, homeChanged };
+}
+
+// Tells search engines when the generated pages last changed. Only the pages that just
+// changed get today's date, so a quiet day leaves the sitemap (and the repo) alone.
+function updateSitemap(changed, now) {
+  const file = path.join(DOCS, "sitemap.xml");
+  const day = dayOf(now);
+  let xml = fs.readFileSync(file, "utf8");
+  for (const [page, didChange] of Object.entries(changed)) {
+    if (!didChange) continue;
+    const entry = new RegExp(`(<loc>${SITE.replace(/\./g, "\\.")}${page}</loc><lastmod>)[^<]*(</lastmod>)`);
+    if (!entry.test(xml)) throw new Error(`${page} missing from sitemap.xml`);
+    xml = xml.replace(entry, `$1${day}$2`);
+  }
+  fs.writeFileSync(file, xml);
 }
 
 module.exports = { buildSite };
