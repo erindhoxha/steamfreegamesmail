@@ -182,11 +182,39 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "Steam Free Games Mail",
-        "url": "https://steamfreegamesmail.com/",
-        "description": "Get an email when a paid Steam game is free to keep.",
-        "inLanguage": "en"
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://steamfreegamesmail.com/#organization",
+            "name": "Steam Free Games Mail",
+            "url": "https://steamfreegamesmail.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://steamfreegamesmail.com/apple-touch-icon.png",
+              "width": 180,
+              "height": 180
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "email": "hello@erindhoxha.dev",
+              "contactType": "customer support",
+              "availableLanguage": [
+                "English"
+              ]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://steamfreegamesmail.com/#website",
+            "name": "Steam Free Games Mail",
+            "url": "https://steamfreegamesmail.com/",
+            "description": "A free email alert for when a paid Steam game is free to keep.",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://steamfreegamesmail.com/#organization"
+            }
+          }
+        ]
       }
     </script>
   </body>
