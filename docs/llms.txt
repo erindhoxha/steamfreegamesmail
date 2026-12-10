@@ -1,0 +1,25 @@
+# Steam Free Games Mail
+
+> A free email alert for when a paid Steam game is free to keep. The site checks Steam every 30 minutes and emails subscribers when a giveaway appears, at most once a day. No spam, unsubscribe any time.
+
+- Steam giveaways (a paid game at 100% off) have no fixed day and often last only a day or two, so they are easy to miss.
+- A game claimed while it's free stays in the player's Steam library forever.
+- Free weekends, where a game can be played for free for a few days but not kept, are included and clearly marked as such.
+- No email is sent on days without a giveaway.
+- Not affiliated with Valve Corporation or Steam.
+
+## Pages
+
+- [Home and signup](https://steamfreegamesmail.com/): What the newsletter is, what's free on Steam right now, how it works and the signup form
+- [Every free Steam game](https://steamfreegamesmail.com/free-games): Every Steam giveaway and free weekend the site has found, newest first, updated automatically
+
+## Sister newsletters
+
+- [Epic Free Games Mail](https://epicfreegamesmail.com/llms.txt): The free Epic Games Store games, every Thursday
+- [GOG Free Games Mail](https://gogfreegamesmail.com/llms.txt): An email when a paid GOG game is free to keep
+
+## Optional
+
+- [Advertise](https://steamfreegamesmail.com/advertise): Sponsorships in the email
+- [Privacy policy](https://steamfreegamesmail.com/privacy-policy)
+- [Terms and conditions](https://steamfreegamesmail.com/terms-and-conditions)
