@@ -1,0 +1,80 @@
+name: Add a Steam game by hand
+
+# For free games the checker can't see: a paid game made permanently free (Steam shows it as
+# free-to-play, not a 100% discount), or a game whose draft was never sent. Queues it, adds it
+# to the site, and (by default) makes the Mailjet draft straight away with everything queued.
+# Nothing reaches subscribers until the draft is sent by hand in Mailjet.
+on:
+  workflow_dispatch:
+    inputs:
+      appid:
+        description: "Steam app ID (the number in the store link: store.steampowered.com/app/<ID>/)"
+        required: true
+      kind:
+        description: "keep = free to keep, weekend = free to play for a limited time"
+        type: choice
+        options: [keep, weekend]
+        default: keep
+      price:
+        description: 'Optional: the old price, e.g. "$12.99" (for games that no longer have one on Steam)'
+        default: ""
+      note:
+        description: 'Optional: the line under the title, e.g. "Now free forever"'
+        default: ""
+      draft:
+        description: "Make the draft now (untick to queue more games first)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: steam-free-games-state
+  cancel-in-progress: false
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    env:
+      MJ_APIKEY_PUBLIC: ${{ secrets.MJ_APIKEY_PUBLIC }}
+      MJ_APIKEY_PRIVATE: ${{ secrets.MJ_APIKEY_PRIVATE }}
+      MJ_CONTACT_LIST_ID: ${{ vars.MJ_CONTACT_LIST_ID }}
+      MJ_FROM_EMAIL: ${{ vars.MJ_FROM_EMAIL }}
+      MJ_FROM_NAME: ${{ vars.MJ_FROM_NAME }}
+      TEST_RECIPIENT: ${{ vars.TEST_RECIPIENT }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Queue the game
+        env:
+          APPID: ${{ inputs.appid }}
+          KIND: ${{ inputs.kind }}
+          PRICE: ${{ inputs.price }}
+          NOTE: ${{ inputs.note }}
+        run: node server/add-game.js "$APPID" "$KIND" --price "$PRICE" --note "$NOTE"
+
+      - name: Make the draft
+        if: ${{ inputs.draft }}
+        env:
+          FORCE_SEND: "true"
+        run: node server/draft-digest.js
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs
+          git commit -m "chore: add ${{ inputs.appid }} by hand" || exit 0
+          git pull --rebase --autostash
+          git push

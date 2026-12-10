@@ -205,4 +205,4 @@ async function fetchFreeWeekends() {
   return games;
 }
 
-module.exports = { fetchFreeToKeep, fetchFreeWeekends };
+module.exports = { fetchFreeToKeep, fetchFreeWeekends, fetchAppDetails, formatPrice };
