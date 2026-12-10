@@ -1,18 +1,5 @@
 {
-  "pending": [
-    {
-      "kind": "weekend",
-      "appId": "3065800",
-      "title": "Marathon",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3065800/7d0276cce495f4f3b661c2d61eab2aecd7c5626f/header.jpg?t=1796761588",
-      "description": "A world beyond life and self. Download your consciousness into a bio-cybernetic shell in Bungie’s multiplayer sci-fi shooter. Fight, explore and face the horrors of Tau Ceti IV, with a crew or solo. Every run is a chance to go further than your last body did.",
-      "url": "https://store.steampowered.com/app/3065800/",
-      "price": "",
-      "note": "Free to play for a limited time",
-      "endsAt": null,
-      "foundAt": "2026-12-10T16:42:54.497Z"
-    }
-  ],
+  "pending": [],
   "seen": {
     "weekend:2778610": 1794564365752,
     "weekend:1677280": 1794672542118,
@@ -22,7 +9,9 @@
     "weekend:1151340": 1796318022552,
     "weekend:1385380": 1796423210140,
     "weekend:1268750": 1796423210140,
-    "keep:204450": 1796846563709
+    "keep:204450": 1796846563709,
+    "weekend:3065800": 1796921005318,
+    "keep:1573860": 1796921005318
   },
-  "lastDraftDay": "2026-12-09"
+  "lastDraftDay": "2026-12-10"
 }
