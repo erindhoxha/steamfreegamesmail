@@ -182,14 +182,14 @@ function renderList(history, now) {
     <meta property="og:url" content="${SITE}/free-games" />
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
-    <meta property="og:image" content="${SITE}/img/og-image.jpg?v=4" />
+    <meta property="og:image" content="${SITE}/img/og-image.jpg?v=5" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Steam Free Games Mail: email alerts for free Steam games" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${esc(title)}" />
     <meta name="twitter:description" content="${esc(description)}" />
-    <meta name="twitter:image" content="${SITE}/img/og-image.jpg?v=4" />
+    <meta name="twitter:image" content="${SITE}/img/og-image.jpg?v=5" />
     <meta name="twitter:image:alt" content="Steam Free Games Mail: email alerts for free Steam games" />
     <style>
       summary::-webkit-details-marker { display: none; }
