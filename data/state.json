@@ -39,6 +39,16 @@
       "price": "",
       "note": "Play for free until Dec 14 @ 10:00am",
       "foundAt": "2026-12-11T05:13:23.825Z"
+    },
+    {
+      "kind": "weekend",
+      "appId": "2375530",
+      "title": "Descenders Next",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2375530/00b19c810f212766756290ff7c730634c2420c4f/header_alt_assets_0.jpg?t=1796926258",
+      "url": "https://store.steampowered.com/app/2375530/",
+      "price": "",
+      "note": "Play for free until Dec 14 @ 10:00am",
+      "foundAt": "2026-12-11T11:13:23.571Z"
     }
   ],
   "seen": {

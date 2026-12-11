@@ -12,6 +12,17 @@
   },
   {
     "kind": "weekend",
+    "appId": "2375530",
+    "title": "Descenders Next",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2375530/00b19c810f212766756290ff7c730634c2420c4f/header_alt_assets_0.jpg?t=1796926258",
+    "url": "https://store.steampowered.com/app/2375530/",
+    "price": "",
+    "endsAt": null,
+    "firstSeen": "2026-12-11",
+    "lastSeen": "2026-12-11"
+  },
+  {
+    "kind": "weekend",
     "appId": "1623730",
     "title": "Palworld",
     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1623730/3b8e3d031e8e660378eaf91fa5c0f6722c5ea8a8/header.jpg?t=1796374668",
