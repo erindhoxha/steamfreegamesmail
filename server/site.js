@@ -139,6 +139,8 @@ function renderList(history, now) {
     if (!months.has(key)) months.set(key, []);
     months.get(key).push(g);
   }
+  // Free now first within each month; the rest keep their order (newest first).
+  for (const list of months.values()) list.sort((a, b) => isLive(b, now) - isLive(a, now));
   const keepCount = history.filter((g) => g.kind === "keep").length;
   const updated = new Date(now).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 
