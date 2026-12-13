@@ -15,6 +15,7 @@
 
 ## Sister newsletters
 
+- [Free Games Mail](https://freegamesmail.com/llms.txt): Free games on Epic, Steam and GOG in one place, with one signup for all three newsletters
 - [Epic Free Games Mail](https://epicfreegamesmail.com/llms.txt): The free Epic Games Store games, every Thursday
 - [GOG Free Games Mail](https://gogfreegamesmail.com/llms.txt): An email when a paid GOG game is free to keep
 
