@@ -205,4 +205,37 @@ async function fetchFreeWeekends() {
   return games;
 }
 
-module.exports = { fetchFreeToKeep, fetchFreeWeekends, fetchAppDetails, formatPrice };
+// Is this game's free weekend still on? Read from its own store page, because the front page only
+// features some free weekends and changes which ones. Returns { live, endsAt } with endsAt in ms
+// (null if the page doesn't say), or null if the page couldn't be read.
+async function fetchFreeWeekendStatus(appId) {
+  try {
+    const { data: html } = await client.get(`${STORE}/app/${appId}/`, {
+      params: { cc: COUNTRY, l: "english" },
+      headers: { Cookie: "birthtime=0; wants_mature_content=1; lastagecheckage=1-0-1970" },
+    });
+    // Anything but the game's own page (an error page, the front page) says nothing either way.
+    if (!String(html).includes("game_area_purchase")) return null;
+    const live = html.includes(`game_area_purchase_section_free_${appId}"`);
+    const end = html.match(/free_weekend(?:&quot;|"):\{[^{}]*?end_time(?:&quot;|"):(\d{9,})/);
+    return { live, endsAt: live && end ? Number(end[1]) * 1000 : null };
+  } catch {
+    return null;
+  }
+}
+
+// The free weekends to record in the history: the ones on the front page, plus recent ones that
+// left it but are still on. Adds each one's end time. `found` itself isn't changed, so the emails
+// aren't affected.
+async function checkFreeWeekends(found, recent, fetchStatus = fetchFreeWeekendStatus) {
+  const onFrontPage = new Set(found.map((g) => g.appId));
+  const games = [];
+  for (const game of [...found, ...recent.filter((g) => !onFrontPage.has(g.appId))]) {
+    const status = await fetchStatus(game.appId);
+    await sleep(400);
+    if (onFrontPage.has(game.appId) || status?.live) games.push({ ...game, endsAt: status?.endsAt || game.endsAt });
+  }
+  return games;
+}
+
+module.exports = { fetchFreeToKeep, fetchFreeWeekends, checkFreeWeekends, fetchAppDetails, formatPrice };

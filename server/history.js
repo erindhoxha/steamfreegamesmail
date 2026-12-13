@@ -31,6 +31,12 @@ function writeHistory(history) {
   fs.writeFileSync(HISTORY_FILE, `${JSON.stringify(history, null, 2)}\n`);
 }
 
+// Free weekends seen recently enough to still be on: the ones to check on their own store page.
+function recentWeekends(history, now) {
+  const recent = dayOf(now - SAME_PROMO_DAYS * DAY_MS);
+  return history.filter((h) => h.kind === "weekend" && h.lastSeen >= recent && (!h.endsAt || h.endsAt > now));
+}
+
 // Adds new finds and moves lastSeen forward for games that are still free.
 function recordFound(history, found, now) {
   const today = dayOf(now);
@@ -59,4 +65,4 @@ function recordFound(history, found, now) {
   return added;
 }
 
-module.exports = { readHistory, writeHistory, recordFound, dayOf };
+module.exports = { readHistory, writeHistory, recentWeekends, recordFound, dayOf };

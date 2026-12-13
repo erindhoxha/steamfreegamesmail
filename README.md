@@ -9,7 +9,7 @@ Steam has no fixed giveaway day. Unlike Epic, which drops games every Thursday a
 | Kind | Meaning | How it is detected |
 | --- | --- | --- |
 | `keep` | 100% discount. Claim it, own it forever. | Store search filtered to `maxprice=free&specials=1`, then each app verified through `appdetails` for a `price_overview` with `discount_percent === 100`. (`is_free` and `final` are unreliable during these promos.) |
-| `weekend` | Temporary play-for-free window. You do not keep the game. | The `free_weekend` flag inside the storefront `GStoreItemData.AddStoreItemDataSet` payload. The store price never changes for these, so no price-based filter can find them. |
+| `weekend` | Temporary play-for-free window. You do not keep the game. | The `free_weekend` flag inside the storefront `GStoreItemData.AddStoreItemDataSet` payload. The store price never changes for these, so no price-based filter can find them. The front page only features some of them, so for the website each recent one is also checked on its own store page, which has its end time too. |
 
 Permanently free-to-play games (`is_free: true`) are deliberately excluded. There are thousands of them and none are news.
 

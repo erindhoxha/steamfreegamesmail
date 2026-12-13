@@ -1,9 +1,9 @@
 require("dotenv").config();
 
 const Mailjet = require("node-mailjet");
-const { fetchFreeToKeep, fetchFreeWeekends } = require("./steam");
+const { fetchFreeToKeep, fetchFreeWeekends, checkFreeWeekends } = require("./steam");
 const { readState, writeState, gameKey } = require("./state");
-const { readHistory, writeHistory, recordFound } = require("./history");
+const { readHistory, writeHistory, recentWeekends, recordFound } = require("./history");
 const { buildSite } = require("./site");
 const { buildSubject, buildHtml, buildText } = require("./email");
 const { createDraft, sendReminder, isUrgent, isExpired, nextDigestAt, requireEnv } = require("./draft-digest");
@@ -90,7 +90,8 @@ async function main() {
   // A problem here must not stop the emails, so it's only logged.
   try {
     const history = readHistory();
-    const added = recordFound(history, found, now);
+    const weekends = await checkFreeWeekends(weekend, recentWeekends(history, now));
+    const added = recordFound(history, [...keep, ...weekends], now);
     writeHistory(history);
     const { listChanged, homeChanged } = buildSite(now);
     console.log(`history: ${added} new, ${history.length} total; site ${listChanged || homeChanged ? "updated" : "unchanged"}`);
