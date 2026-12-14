@@ -11,11 +11,13 @@
 // Usage: node server/site.js
 const fs = require("fs");
 const path = require("path");
+const crypto = require("crypto");
 const { readHistory, dayOf } = require("./history");
 
 const DOCS = path.join(__dirname, "..", "docs");
 const SITE = "https://steamfreegamesmail.com";
-const PAST_FILE = path.join(__dirname, "..", "data", "past.json");
+// From before our own checks: free-to-keep games (import-past.js) and free weekends (import-weekends.js).
+const PAST_FILES = ["past.json", "past-weekends.json"].map((f) => path.join(__dirname, "..", "data", f));
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const MONTHS = [
@@ -33,6 +35,9 @@ const MONTHS = [
   "December",
 ];
 const SHORT = MONTHS.map((m) => m.slice(0, 3));
+
+// The stylesheet's address changes when it does, so browsers don't show new pages with an old copy.
+const cssVersion = () => crypto.createHash("md5").update(fs.readFileSync(path.join(DOCS, "styles", "output.css"))).digest("hex").slice(0, 8);
 
 const yearPath = (year) => `/free-steam-games-${year}`;
 const LATEST_MONTHS = 3; // months shown on /free-games
@@ -240,7 +245,7 @@ function renderList(games, now, year) {
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link href="/styles/output.css" rel="stylesheet" />
+    <link href="/styles/output.css?v=${cssVersion()}" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Steam Free Games Mail" />
     <meta property="og:locale" content="en_US" />
@@ -379,7 +384,7 @@ function writeIfChanged(file, content) {
 
 function buildSite(now = Date.now()) {
   const history = readHistory();
-  const past = fs.existsSync(PAST_FILE) ? JSON.parse(fs.readFileSync(PAST_FILE, "utf8")) : [];
+  const past = PAST_FILES.filter((f) => fs.existsSync(f)).flatMap((f) => JSON.parse(fs.readFileSync(f, "utf8")));
   const games = allGames(history, past);
   const listChanged = writeIfChanged(path.join(DOCS, "free-games.html"), renderList(games, now));
   const pages = { "/free-games": listChanged };

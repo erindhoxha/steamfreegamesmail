@@ -1,6 +1,6 @@
 // Fills data/past.json with Steam giveaways from before our own checks began (Nov 13, 2026),
-// from IsThereAnyDeal's giveaway archive: https://docs.isthereanydeal.com (their terms ask for a
-// link, which is on the list page). Each one is looked up on Steam, to leave out DLC and to get
+// from IsThereAnyDeal's giveaway archive: https://docs.isthereanydeal.com (used with
+// their permission). Each one is looked up on Steam, to leave out DLC and to get
 // the name and picture. Run by hand, once; the checks don't use it. Takes about 12 minutes,
 // because Steam allows roughly 200 lookups every 5 minutes.
 // Needs ITAD_API_KEY in .env. Usage: node server/import-past.js
