@@ -11,7 +11,7 @@
 ## Pages
 
 - [Home and signup](https://steamfreegamesmail.com/): What the newsletter is, what's free on Steam right now, how it works and the signup form
-- [Every free Steam game](https://steamfreegamesmail.com/free-games): Every Steam giveaway and free weekend the site has found, newest first, updated automatically
+- [Every free Steam game](https://steamfreegamesmail.com/free-games): Past and current Steam giveaways by year and month since 2014, plus recent free weekends, updated automatically
 
 ## Sister newsletters
 

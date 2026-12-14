@@ -1,5 +1,6 @@
 // Builds the parts of the website that come from data/history.json:
-//   docs/free-games.html   every free Steam game we've found, by month, with search
+//   docs/free-games.html   every free Steam game we've found, by year and month, with search. Also has the
+//                          giveaways from before our checks began (data/past.json, see import-past.js)
 //   docs/index.html        the "Free on Steam right now" section (also on docs/welcome.html), between the
 //                          <!-- free-now:start --> and <!-- free-now:end --> markers
 // Runs after every check (check-free-games.js), and only writes a file when its content
@@ -12,13 +13,30 @@ const { readHistory, dayOf } = require("./history");
 
 const DOCS = path.join(__dirname, "..", "docs");
 const SITE = "https://steamfreegamesmail.com";
+const PAST_FILE = path.join(__dirname, "..", "data", "past.json");
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
 const SHORT = MONTHS.map((m) => m.slice(0, 3));
 
 const esc = (s) =>
-  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  String(s ?? "").replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+  );
 
 const LABEL = { keep: "Free to keep", weekend: "Free weekend", demo: "Free demo" };
 
@@ -28,7 +46,9 @@ const short = (day) => `${SHORT[Number(day.slice(5, 7)) - 1]} ${Number(day.slice
 // "Dec 9, 2026" or "Dec 4 – Dec 7, 2026"
 function seen(g) {
   const year = g.lastSeen.slice(0, 4);
-  return g.firstSeen === g.lastSeen ? `${short(g.firstSeen)}, ${year}` : `${short(g.firstSeen)} – ${short(g.lastSeen)}, ${year}`;
+  return g.firstSeen === g.lastSeen
+    ? `${short(g.firstSeen)}, ${year}`
+    : `${short(g.firstSeen)} – ${short(g.lastSeen)}, ${year}`;
 }
 
 // "Dec 10, 6 PM UTC"
@@ -44,7 +64,9 @@ const isLive = (g, now) => g.lastSeen >= dayOf(now - DAY_MS) && (!g.endsAt || g.
 
 const thumb = (g, size) => {
   const letter = esc((g.title.match(/[A-Za-z0-9]/) || ["?"])[0].toUpperCase());
-  const img = g.image ? `<img src="${esc(g.image)}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" />` : "";
+  const img = g.image
+    ? `<img src="${esc(g.image)}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" />`
+    : "";
   return `<span class="relative flex ${size} shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">${letter}${img}</span>`;
 };
 
@@ -71,7 +93,9 @@ function homeRow(g) {
 function renderHome(history, now) {
   const live = history
     .filter((g) => isLive(g, now))
-    .sort((a, b) => (a.kind === "keep" ? 0 : 1) - (b.kind === "keep" ? 0 : 1) || b.firstSeen.localeCompare(a.firstSeen));
+    .sort(
+      (a, b) => (a.kind === "keep" ? 0 : 1) - (b.kind === "keep" ? 0 : 1) || b.firstSeen.localeCompare(a.firstSeen),
+    );
   const body = live.length
     ? live.map(homeRow).join("")
     : `
@@ -132,21 +156,28 @@ function structuredData(url, name, description) {
   return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
 }
 
-function renderList(history, now) {
+function renderList(history, past, now) {
+  const games = [...history, ...past].sort(
+    (a, b) => b.firstSeen.localeCompare(a.firstSeen) || a.title.localeCompare(b.title),
+  );
   const months = new Map();
-  for (const g of history) {
+  for (const g of games) {
     const key = g.firstSeen.slice(0, 7);
     if (!months.has(key)) months.set(key, []);
     months.get(key).push(g);
   }
   // Free now first within each month; the rest keep their order (newest first).
   for (const list of months.values()) list.sort((a, b) => isLive(b, now) - isLive(a, now));
-  const keepCount = history.filter((g) => g.kind === "keep").length;
-  const updated = new Date(now).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+  const keepCount = games.filter((g) => g.kind === "keep").length;
+  const firstYear = games.length ? games[games.length - 1].firstSeen.slice(0, 4) : "";
+  const updated = new Date(now).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 
-  const sections = [...months.entries()]
-    .map(
-      ([key, list], i) => `
+  const month = ([key, list], i) => `
         <details class="month border-b border-steam-panel"${i < 3 ? " open" : ""}>
           <summary class="-mx-2 my-1 flex cursor-pointer list-none items-baseline justify-between gap-3 rounded-lg p-3 text-lg font-bold text-steam-ink hover:bg-steam-panel/50">
             <span>${MONTHS[Number(key.slice(5, 7)) - 1]} ${key.slice(0, 4)}</span>
@@ -154,15 +185,33 @@ function renderList(history, now) {
           </summary>
           <ul class="mb-3">${list.map((g) => listRow(g, now)).join("")}
           </ul>
-        </details>`,
+        </details>`;
+
+  // Newest year first, each with its months. The first three months start open.
+  const years = new Map();
+  [...months.entries()].forEach(([key, list], i) => {
+    const year = key.slice(0, 4);
+    if (!years.has(year)) years.set(year, { count: 0, html: "" });
+    years.get(year).count += list.length;
+    years.get(year).html += month([key, list], i);
+  });
+  const sections = [...years.entries()]
+    .map(
+      ([year, y]) => `
+      <section class="year" aria-labelledby="y${year}">
+        <h2 id="y${year}" class="mb-1 mt-8 flex scroll-mt-20 items-baseline justify-between gap-3 text-2xl max-[480px]:text-xl font-bold text-steam-ink">Free Steam games in ${year} <span class="whitespace-nowrap text-sm font-normal text-steam-muted">${y.count} ${y.count === 1 ? "game" : "games"}</span></h2>${y.html}
+      </section>`,
     )
     .join("");
+  const yearLinks = [...years.keys()]
+    .map((y) => `<a href="#y${y}" class="text-steam-link hover:underline">${y}</a>`)
+    .join(" ");
 
-  const title = "Free Steam Games List: Every Free-to-Keep Game and Free Weekend";
-  const description = `Every free Steam game Steam Free Games Mail has found: ${keepCount} free to keep and ${history.length - keepCount} free weekends, with the dates each one was free.`;
+  const title = "Past Free Steam Games: List of Giveaways by Year and Month";
+  const description = `${keepCount} paid Steam games that were free to keep since ${firstYear}, plus recent free weekends, with the dates of each one. Updated when a new one appears.`;
 
   return `<!DOCTYPE html>
-<!-- Generated by server/site.js from data/history.json. Edit those, not this file. -->
+<!-- Generated by server/site.js from data/history.json and data/past.json. Edit those, not this file. -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -213,15 +262,19 @@ function renderList(history, now) {
       </div>
     </nav>
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
-      <h1 class="text-3xl font-bold text-steam-ink">Every free Steam game we've found</h1>
+      <h1 class="text-3xl font-bold text-steam-ink">Past and current free Steam games</h1>
       <p class="mt-3">
         Paid games that were free to keep, and free weekends where you could play for free for a few days.
-        ${history.length} so far. The dates are when our 30-minute check first and last saw each offer.
+        ${games.length} so far, back to ${firstYear}.
+      </p>
+      <p class="mt-2">
+        Since November 2026 the dates are when our 30-minute check first and last saw each offer.
       </p>
       <p class="mt-2 text-sm text-steam-muted">Updated ${updated}</p>
+      <p class="mt-4 flex flex-wrap gap-x-4 gap-y-1">${yearLinks}</p>
 
       <div class="sticky top-0 z-10 -mx-4 mb-2 mt-7 border-b border-steam-panel bg-steam-bg px-4 py-3">
-        <input id="q" type="search" placeholder="Search ${history.length} games" aria-label="Search games"
+        <input id="q" type="search" placeholder="Search ${games.length} games" aria-label="Search games"
           class="h-10 w-full rounded-lg border border-steam-panel bg-steam-header/60 px-3 text-steam-ink placeholder:text-steam-muted focus:border-steam-link focus:outline-none" />
       </div>
       <p id="empty" class="text-steam-muted" hidden>No games match that search.</p>
@@ -252,6 +305,9 @@ ${sections}
           if (term && shown) m.open = true;
           if (shown) any = true;
         });
+        document.querySelectorAll("section.year").forEach(function (y) {
+          y.hidden = !y.querySelector("details.month:not([hidden])");
+        });
         empty.hidden = any;
       });
     </script>
@@ -272,18 +328,25 @@ function writeIfChanged(file, content) {
 
 function buildSite(now = Date.now()) {
   const history = readHistory();
-  const listChanged = writeIfChanged(path.join(DOCS, "free-games.html"), renderList(history, now));
+  const past = fs.existsSync(PAST_FILE) ? JSON.parse(fs.readFileSync(PAST_FILE, "utf8")) : [];
+  const listChanged = writeIfChanged(path.join(DOCS, "free-games.html"), renderList(history, past, now));
 
   const indexFile = path.join(DOCS, "index.html");
   const index = fs.readFileSync(indexFile, "utf8");
   if (!index.includes("<!-- free-now:start")) throw new Error("free-now markers missing from docs/index.html");
-  const homeChanged = writeIfChanged(indexFile, index.replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(history, now)));
+  const homeChanged = writeIfChanged(
+    indexFile,
+    index.replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(history, now)),
+  );
 
   // The welcome page (shown after confirming a subscription) has the same section.
   const welcomeFile = path.join(DOCS, "welcome.html");
   if (fs.existsSync(welcomeFile)) {
     const welcome = fs.readFileSync(welcomeFile, "utf8");
-    writeIfChanged(welcomeFile, welcome.replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(history, now)));
+    writeIfChanged(
+      welcomeFile,
+      welcome.replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(history, now)),
+    );
   }
 
   updateSitemap({ "/free-games": listChanged, "/": homeChanged }, now);
@@ -309,5 +372,7 @@ module.exports = { buildSite };
 
 if (require.main === module) {
   const { listChanged, homeChanged } = buildSite();
-  console.log(`free-games.html ${listChanged ? "updated" : "unchanged"}, index.html ${homeChanged ? "updated" : "unchanged"}`);
+  console.log(
+    `free-games.html ${listChanged ? "updated" : "unchanged"}, index.html ${homeChanged ? "updated" : "unchanged"}`,
+  );
 }
