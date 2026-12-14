@@ -13,6 +13,7 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const { readHistory, dayOf } = require("./history");
+const { buildWelcomeHtml, buildWelcomeText } = require("./email");
 
 const DOCS = path.join(__dirname, "..", "docs");
 const SITE = "https://steamfreegamesmail.com";
@@ -382,6 +383,27 @@ function writeIfChanged(file, content) {
   return true;
 }
 
+// What's free right now, from the list the checker keeps. Games to keep first, and only a few:
+// there can be a dozen free weekends at once.
+const MAX_GAMES = 4;
+function liveGames(now = Date.now()) {
+  const live = readHistory().filter((g) => isLive(g, now));
+  return [...live.filter((g) => g.kind === "keep"), ...live.filter((g) => g.kind !== "keep")].slice(0, MAX_GAMES).map((g) => {
+    const what = g.kind === "keep" ? "Free to keep" : "Free to play";
+    return { ...g, note: g.endsAt ? `${what} until ${ends(g.endsAt)}` : `${what} for a limited time` };
+  });
+}
+
+// The welcome email, ready to send except for the unsubscribe link. The signup service
+// (worker/index.js in the freegamesmail repo) fetches it from the site for each new subscriber.
+// It isn't used after validUntil, when the first of its games stops being free.
+function welcomeEmail(now) {
+  const games = liveGames(now);
+  const ends = games.map((g) => g.endsAt).filter(Boolean);
+  const email = { validUntil: ends.length ? Math.min(...ends) : null, html: buildWelcomeHtml(games), text: buildWelcomeText(games) };
+  return `${JSON.stringify(email)}\n`;
+}
+
 function buildSite(now = Date.now()) {
   const history = readHistory();
   const past = PAST_FILES.filter((f) => fs.existsSync(f)).flatMap((f) => JSON.parse(fs.readFileSync(f, "utf8")));
@@ -413,6 +435,8 @@ function buildSite(now = Date.now()) {
     );
   }
 
+  writeIfChanged(path.join(DOCS, "welcome-email.json"), welcomeEmail(now));
+
   updateSitemap({ ...pages, "/": homeChanged }, now);
   return { listChanged, homeChanged };
 }
@@ -436,7 +460,7 @@ function updateSitemap(changed, now) {
   fs.writeFileSync(file, xml);
 }
 
-module.exports = { buildSite, isLive, ends };
+module.exports = { buildSite, liveGames };
 
 if (require.main === module) {
   const { listChanged, homeChanged } = buildSite();
