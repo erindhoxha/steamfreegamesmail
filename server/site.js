@@ -403,7 +403,7 @@ function buildSite(now = Date.now()) {
     home.replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(history, now)),
   );
 
-  // The welcome page (shown after confirming a subscription) has the same section.
+  // The welcome page (shown after signing up) has the same section.
   const welcomeFile = path.join(DOCS, "welcome.html");
   if (fs.existsSync(welcomeFile)) {
     const welcome = fs.readFileSync(welcomeFile, "utf8");
@@ -436,7 +436,7 @@ function updateSitemap(changed, now) {
   fs.writeFileSync(file, xml);
 }
 
-module.exports = { buildSite };
+module.exports = { buildSite, isLive, ends };
 
 if (require.main === module) {
   const { listChanged, homeChanged } = buildSite();

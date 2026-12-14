@@ -46,7 +46,7 @@ npm run draft:now   # ignore the time gate
 
 ## Website
 
-`docs/` is the static site for steamfreegamesmail.com, served by GitHub Pages from the `/docs` folder of `master`. It mirrors epicfreegamesmail.com: Tailwind, the same layout, and a Mailjet subscription widget that adds confirmed contacts to `SteamFreeGamesMail`. The widget's look and wording are edited in Mailjet, not here.
+`docs/` is the static site for steamfreegamesmail.com, served by GitHub Pages from the `/docs` folder of `master`. It mirrors epicfreegamesmail.com: Tailwind, the same layout, and a Mailjet subscription widget that adds contacts to `SteamFreeGamesMail`. The widget's look and wording are edited in Mailjet, not here.
 
 ```bash
 npm run site:css    # rebuild docs/styles/output.css after changing classes
