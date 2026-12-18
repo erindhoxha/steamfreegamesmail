@@ -240,12 +240,12 @@ function renderList(games, now, year) {
     .map(
       ([key, list]) => `
         <details class="month mt-4 overflow-hidden rounded-xl border border-steam-panel bg-[#1d2c3d]" open>
-          <summary class="flex items-baseline gap-3 bg-[#223548] px-4 py-3 text-[15px] font-bold text-steam-ink">
+          <summary class="flex items-baseline gap-3 bg-[#223548]/40 px-4 py-3 text-[15px] font-bold text-steam-ink">
             <span>${MONTHS[Number(key.slice(5, 7)) - 1]} ${key.slice(0, 4)}</span>
             <span class="count">${list.length} ${list.length === 1 ? "game" : "games"}</span>
           </summary>
 ${byKind(list)
-            .map(([kind, games]) => `          <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/40 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>${KIND_HEADING[kind]}</span><span class="count">${games.length}</span></h3>
+            .map(([kind, games]) => `          <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>${KIND_HEADING[kind]}</span><span class="count">${games.length}</span></h3>
           <ul>${games.map((g) => listRow(g, now)).join("")}
           </ul>`)
             .join("\n")}
