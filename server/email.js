@@ -82,17 +82,16 @@ const truncate = (text, max = 170) => {
 
 const allDemos = (games) => games.length > 0 && games.every((g) => g.kind === "demo");
 
-// Subjects leave out the word "free", in case spam filters mind it.
 function buildSubject(games) {
   if (allDemos(games)) return `${games.length} Steam Next Fest demos worth trying`;
   const keep = games.filter((g) => g.kind === "keep");
   if (keep.length === games.length) {
-    return keep.length === 1 ? `Claim on Steam: ${games[0].title}` : `Claim ${keep.length} Steam games`;
+    return keep.length === 1 ? `Free on Steam: ${games[0].title}` : `${keep.length} free Steam games to claim`;
   }
   if (keep.length === 0) {
-    return games.length === 1 ? `Play for a limited time on Steam: ${games[0].title}` : `${games.length} Steam games to play for a limited time`;
+    return games.length === 1 ? `Free weekend on Steam: ${games[0].title}` : `${games.length} Steam games free to play`;
   }
-  return `${games.length} Steam games to claim or play`;
+  return `${games.length} free Steam games right now`;
 }
 
 const p = (html, { cls = "txt", size = 15, color = C.text, margin = "0 0 12px", extra = "" } = {}) =>
