@@ -14,7 +14,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link href="/styles/output.css?v=6c917079" rel="stylesheet" />
+    <link href="/styles/output.css?v=3c6296e2" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Steam Free Games Mail" />
     <meta property="og:locale" content="en_US" />
@@ -31,10 +31,44 @@
     <meta name="twitter:image" content="https://steamfreegamesmail.com/img/og-image.jpg?v=5" />
     <meta name="twitter:image:alt" content="Steam Free Games Mail: email alerts for free Steam games" />
     <style>
-      summary::-webkit-details-marker { display: none; }
-      summary::before { content: "+"; width: 16px; color: #8f98a0; font-weight: 400; }
-      details[open] > summary::before { content: "\2212"; }
-      summary > span:first-child { flex: 1; }
+      /* Years: one row of tabs, with the older ones in a menu. */
+      .years { display: flex; margin-top: 24px; border-bottom: 1px solid #2a475e; font-size: 15px; font-weight: 600; }
+      .years a, .years summary { color: #8f98a0; text-decoration: none; white-space: nowrap; cursor: pointer; transition: color 0.15s, background-color 0.15s; }
+      .years > a, .years summary { margin-bottom: -1px; padding: 10px 14px; border-bottom: 2px solid transparent; }
+      .years > a:first-child { padding-left: 2px; }
+      .years a:hover, .years summary:hover, .years [open] summary { color: #e4edf5; }
+      .years > a[aria-current], .years summary.current { border-color: #66c0f4; color: #e4edf5; }
+      .years details { position: relative; margin-left: auto; }
+      .years summary { display: flex; align-items: center; gap: 8px; padding-right: 4px; list-style: none; }
+      .years summary::-webkit-details-marker { display: none; }
+      .years summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+      .years details > div { position: absolute; z-index: 20; top: calc(100% + 8px); right: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 232px; padding: 8px; border: 1px solid #2a475e; border-radius: 10px; background: #1d2c3d; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); }
+      .years details a { padding: 8px 0; border-radius: 6px; text-align: center; }
+      .years details a:hover, .years details a[aria-current] { background: #2a4158; color: #e4edf5; }
+      .years a:focus-visible, .years summary:focus-visible { outline: 2px solid #66c0f4; outline-offset: -2px; border-radius: 4px; }
+      @media (max-width: 480px) { .years > a, .years summary { padding-left: 9px; padding-right: 9px; } .years > a:first-child { padding-left: 2px; } .years summary { padding-right: 4px; } }
+      @media (max-width: 360px) { .years { font-size: 14px; } .years > a, .years summary { padding-left: 5px; padding-right: 5px; } }
+      /* How many games: a pill. */
+      .count { flex: none; align-self: center; min-width: 24px; padding: 2px 9px; border-radius: 99px; background: rgba(102, 192, 244, 0.13); color: #c3ced8; font-size: 12px; font-weight: 600; line-height: 18px; text-align: center; }
+      /* Each month is one panel. Its arrow turns and its games slide open (browsers without
+         ::details-content just open it). */
+      .month { interpolate-size: allow-keywords; }
+      .month summary { list-style: none; cursor: pointer; transition: background-color 0.15s; }
+      .month summary::-webkit-details-marker { display: none; }
+      .month summary:hover { background: #2a4158; }
+      .month summary > span:first-child { flex: 1; }
+      .month summary::after { content: ""; flex: none; align-self: center; width: 8px; height: 8px; margin: 0 4px 0 6px; border: solid #8f98a0; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform 0.2s, border-color 0.15s; }
+      .month[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+      .month summary:hover::after { border-color: #66c0f4; }
+      .month::details-content { block-size: 0; overflow: clip; transition: block-size 0.25s ease, content-visibility 0.25s allow-discrete; }
+      .month[open]::details-content { block-size: auto; }
+      .month li + li { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+      .month summary:focus-visible, .month a:focus-visible { outline: 2px solid #66c0f4; outline-offset: -2px; }
+      .month a, .month .name, .month .go { transition: background-color 0.15s, color 0.15s, transform 0.15s; }
+      .month a:hover { background: #233649; }
+      .month a:hover .name, .month a:hover .go { color: #66c0f4; }
+      .month a:hover .go { transform: translateX(3px); }
+      @media (prefers-reduced-motion: reduce) { .month *, .month::details-content, .month summary::after { transition: none; } }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://steamfreegamesmail.com/free-games","url":"https://steamfreegamesmail.com/free-games","name":"Past Free Steam Games: Latest Giveaways and Lists by Year","description":"The latest paid Steam games that were free, with dates, and a list for every year since 2009: 638 games in all. Updated when a new one appears.","inLanguage":"en","isPartOf":{"@id":"https://steamfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://steamfreegamesmail.com/free-games#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://steamfreegamesmail.com/free-games#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://steamfreegamesmail.com/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://steamfreegamesmail.com/free-games"}]}]}</script>
   </head>
@@ -58,316 +92,315 @@
       <p class="mt-2">
         Since November 2026 the dates are when our 30-minute check first and last saw each offer.
       </p>
-      <p class="mt-2 text-sm text-steam-muted">Updated December 17, 2026</p>
-      <nav class="mt-4 flex flex-wrap gap-1.5" aria-label="Free games by year">
-        <a href="/free-games" aria-current="page" class="rounded-md border px-2.5 py-1 text-sm border-steam-link font-semibold text-steam-ink">Latest</a>
-        <a href="/free-steam-games-2026" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2026</a>
-        <a href="/free-steam-games-2025" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2025</a>
-        <a href="/free-steam-games-2024" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2024</a>
-        <a href="/free-steam-games-2023" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2023</a>
-        <a href="/free-steam-games-2022" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2022</a>
-        <a href="/free-steam-games-2021" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2021</a>
-        <a href="/free-steam-games-2020" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2020</a>
-        <a href="/free-steam-games-2019" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2019</a>
-        <a href="/free-steam-games-2018" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2018</a>
-        <a href="/free-steam-games-2017" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2017</a>
-        <a href="/free-steam-games-2016" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2016</a>
-        <a href="/free-steam-games-2015" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2015</a>
-        <a href="/free-steam-games-2014" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2014</a>
-        <a href="/free-steam-games-2013" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2013</a>
-        <a href="/free-steam-games-2012" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2012</a>
-        <a href="/free-steam-games-2011" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2011</a>
-        <a href="/free-steam-games-2010" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2010</a>
-        <a href="/free-steam-games-2009" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2009</a>
+      <p class="mt-2 text-sm text-steam-muted">Updated December 18, 2026</p>
+      <nav class="years" aria-label="Free games by year">
+        <a href="/free-games" aria-current="page">Latest</a>
+        <a href="/free-steam-games-2026">2026</a>
+        <a href="/free-steam-games-2025">2025</a>
+        <a href="/free-steam-games-2024">2024</a>
+        <a href="/free-steam-games-2023">2023</a>
+        <details><summary>Older</summary><div><a href="/free-steam-games-2022">2022</a><a href="/free-steam-games-2021">2021</a><a href="/free-steam-games-2020">2020</a><a href="/free-steam-games-2019">2019</a><a href="/free-steam-games-2018">2018</a><a href="/free-steam-games-2017">2017</a><a href="/free-steam-games-2016">2016</a><a href="/free-steam-games-2015">2015</a><a href="/free-steam-games-2014">2014</a><a href="/free-steam-games-2013">2013</a><a href="/free-steam-games-2012">2012</a><a href="/free-steam-games-2011">2011</a><a href="/free-steam-games-2010">2010</a><a href="/free-steam-games-2009">2009</a></div></details>
       </nav>
 
-      <div class="sticky top-0 z-10 -mx-4 mb-2 mt-7 border-b border-steam-panel bg-steam-bg px-4 py-3">
+      <div class="sticky top-0 z-10 -mx-4 mb-2 mt-3 border-b border-steam-panel bg-steam-bg px-4 py-3">
         <input id="q" type="search" placeholder="Search all 638 games" aria-label="Search games from every year"
           class="h-10 w-full rounded-lg border border-steam-panel bg-steam-header/60 px-3 text-steam-ink placeholder:text-steam-muted focus:border-steam-link focus:outline-none" />
       </div>
       <p id="empty" class="text-steam-muted" role="status" hidden></p>
       <ul id="results" hidden></ul>
       <div id="list">
-        <details class="month border-b border-steam-panel" open>
-          <summary class="-mx-2 my-1 flex cursor-pointer list-none items-baseline justify-between gap-3 rounded-lg p-3 text-lg font-bold text-steam-ink hover:bg-steam-panel/50">
+        <details class="month mt-4 overflow-hidden rounded-xl border border-steam-panel bg-[#1d2c3d]" open>
+          <summary class="flex items-baseline gap-3 bg-[#223548] px-4 py-3 text-[15px] font-bold text-steam-ink">
             <span>December 2026</span>
-            <span class="text-sm font-normal text-steam-muted">13 games</span>
+            <span class="count">13 games</span>
           </summary>
-          <ul class="mb-3">
-            <li data-name="europa universalis v">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/3450310/" target="_blank" rel="noopener">
-                <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">E<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3450310/354f37699b5d508e6586acede289dc16bc3da041/header_alt_assets_5.jpg?t=1797267688" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
-                <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Europa Universalis V</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Dec 14 – Dec 17, 2026</span>
-                </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
-              </a>
-            </li>
-            <li data-name="ark: survival ascended">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/2399830/" target="_blank" rel="noopener">
-                <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">A<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2399830/d934813ca531af0fce69fe36bc972f1c90d1aa19/header.jpg?t=1793226168" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
-                <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">ARK: Survival Ascended</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Dec 11 – Dec 17, 2026</span>
-                </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
-              </a>
-            </li>
-            <li data-name="descenders next">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/2375530/" target="_blank" rel="noopener">
-                <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">D<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2375530/00b19c810f212766756290ff7c730634c2420c4f/header_alt_assets_0.jpg?t=1796926258" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
-                <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Descenders Next</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Dec 11 – Dec 14, 2026</span>
-                </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
-              </a>
-            </li>
-            <li data-name="palworld">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/1623730/" target="_blank" rel="noopener">
-                <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">P<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1623730/3b8e3d031e8e660378eaf91fa5c0f6722c5ea8a8/header.jpg?t=1796374668" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
-                <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Palworld</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Dec 11 – Dec 14, 2026</span>
-                </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
-              </a>
-            </li>
-            <li data-name="real vr fishing">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/1266470/" target="_blank" rel="noopener">
-                <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">R<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1266470/a4aa535d73d0d7650f3e92cd736076ece5c51930/header_alt_assets_1.jpg?t=1796699416" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
-                <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Real VR Fishing</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Dec 11 – Dec 14, 2026</span>
-                </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
-              </a>
-            </li>
-            <li data-name="rematch">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/2138720/" target="_blank" rel="noopener">
-                <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">R<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2138720/8785122649d564cc2967cd39298f2f3541846cd0/header_alt_assets_2.jpg?t=1796807011" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
-                <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">REMATCH</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Dec 11 – Dec 14, 2026</span>
-                </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
-              </a>
-            </li>
-            <li data-name="wizard with a gun">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/1150530/" target="_blank" rel="noopener">
-                <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">W<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1150530/header.jpg?t=1788299649" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
-                <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Wizard with a Gun</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Dec 11 – Dec 14, 2026</span>
-                </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
-              </a>
-            </li>
+          <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/40 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>Free to keep</span><span class="count">2</span></h3>
+          <ul>
             <li data-name="back then">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/1573860/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/1573860/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">B<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1573860/header.jpg?t=1796744063" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Back Then</span>
-                  <span class="block text-sm text-steam-muted">Free to keep · Dec 10, 2026 · normally $12.99</span>
+                  <span class="name block font-semibold text-steam-ink">Back Then</span>
+                  <span class="block text-sm text-steam-muted">Dec 10, 2026 · normally $12.99</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="call of juarez: gunslinger">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/204450/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/204450/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204450/header.jpg?t=1794323968" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Call of Juarez: Gunslinger</span>
-                  <span class="block text-sm text-steam-muted">Free to keep · Dec 9 – Dec 11, 2026 · normally $14.99</span>
+                  <span class="name block font-semibold text-steam-ink">Call of Juarez: Gunslinger</span>
+                  <span class="block text-sm text-steam-muted">Dec 9 – Dec 11, 2026 · normally $14.99</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+          </ul>
+          <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/40 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>Free weekends</span><span class="count">11</span></h3>
+          <ul>
+            <li data-name="europa universalis v">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/3450310/" target="_blank" rel="noopener">
+                <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">E<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3450310/354f37699b5d508e6586acede289dc16bc3da041/header_alt_assets_5.jpg?t=1797267688" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
+                <span class="min-w-0 flex-1">
+                  <span class="name block font-semibold text-steam-ink">Europa Universalis V</span>
+                  <span class="block text-sm text-steam-muted">Dec 14 – Dec 17, 2026</span>
+                </span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+            <li data-name="ark: survival ascended">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/2399830/" target="_blank" rel="noopener">
+                <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">A<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2399830/d934813ca531af0fce69fe36bc972f1c90d1aa19/header.jpg?t=1793226168" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
+                <span class="min-w-0 flex-1">
+                  <span class="name block font-semibold text-steam-ink">ARK: Survival Ascended</span>
+                  <span class="block text-sm text-steam-muted">Dec 11 – Dec 17, 2026</span>
+                </span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+            <li data-name="descenders next">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/2375530/" target="_blank" rel="noopener">
+                <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">D<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2375530/00b19c810f212766756290ff7c730634c2420c4f/header_alt_assets_0.jpg?t=1796926258" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
+                <span class="min-w-0 flex-1">
+                  <span class="name block font-semibold text-steam-ink">Descenders Next</span>
+                  <span class="block text-sm text-steam-muted">Dec 11 – Dec 14, 2026</span>
+                </span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+            <li data-name="palworld">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/1623730/" target="_blank" rel="noopener">
+                <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">P<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1623730/3b8e3d031e8e660378eaf91fa5c0f6722c5ea8a8/header.jpg?t=1796374668" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
+                <span class="min-w-0 flex-1">
+                  <span class="name block font-semibold text-steam-ink">Palworld</span>
+                  <span class="block text-sm text-steam-muted">Dec 11 – Dec 14, 2026</span>
+                </span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+            <li data-name="real vr fishing">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/1266470/" target="_blank" rel="noopener">
+                <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">R<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1266470/a4aa535d73d0d7650f3e92cd736076ece5c51930/header_alt_assets_1.jpg?t=1796699416" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
+                <span class="min-w-0 flex-1">
+                  <span class="name block font-semibold text-steam-ink">Real VR Fishing</span>
+                  <span class="block text-sm text-steam-muted">Dec 11 – Dec 14, 2026</span>
+                </span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+            <li data-name="rematch">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/2138720/" target="_blank" rel="noopener">
+                <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">R<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2138720/8785122649d564cc2967cd39298f2f3541846cd0/header_alt_assets_2.jpg?t=1796807011" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
+                <span class="min-w-0 flex-1">
+                  <span class="name block font-semibold text-steam-ink">REMATCH</span>
+                  <span class="block text-sm text-steam-muted">Dec 11 – Dec 14, 2026</span>
+                </span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+            <li data-name="wizard with a gun">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/1150530/" target="_blank" rel="noopener">
+                <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">W<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1150530/header.jpg?t=1788299649" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
+                <span class="min-w-0 flex-1">
+                  <span class="name block font-semibold text-steam-ink">Wizard with a Gun</span>
+                  <span class="block text-sm text-steam-muted">Dec 11 – Dec 14, 2026</span>
+                </span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="marathon">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/3065800/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/3065800/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">M<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3065800/7d0276cce495f4f3b661c2d61eab2aecd7c5626f/header.jpg?t=1796761588" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Marathon</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Dec 9 – Dec 16, 2026</span>
+                  <span class="name block font-semibold text-steam-ink">Marathon</span>
+                  <span class="block text-sm text-steam-muted">Dec 9 – Dec 16, 2026</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="across the obelisk">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/1385380/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/1385380/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">A<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1385380/header.jpg?t=1796216487" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Across the Obelisk</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Dec 4, 2026</span>
+                  <span class="name block font-semibold text-steam-ink">Across the Obelisk</span>
+                  <span class="block text-sm text-steam-muted">Dec 4, 2026</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="starship troopers: extermination">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/1268750/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/1268750/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1268750/869a9503fbce71bc1bdf9e8d9daddaf968cfbad3/header_alt_assets_5.jpg?t=1796748218" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Starship Troopers: Extermination</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Dec 4, 2026</span>
+                  <span class="name block font-semibold text-steam-ink">Starship Troopers: Extermination</span>
+                  <span class="block text-sm text-steam-muted">Dec 4, 2026</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="fallout 76">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/1151340/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/1151340/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">F<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1151340/3af8a3ccfb301d46baf5a3b6e0c59c4380bf55b9/header.jpg?t=1796144842" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Fallout 76</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Dec 3, 2026</span>
+                  <span class="name block font-semibold text-steam-ink">Fallout 76</span>
+                  <span class="block text-sm text-steam-muted">Dec 3, 2026</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
           </ul>
         </details>
-        <details class="month border-b border-steam-panel" open>
-          <summary class="-mx-2 my-1 flex cursor-pointer list-none items-baseline justify-between gap-3 rounded-lg p-3 text-lg font-bold text-steam-ink hover:bg-steam-panel/50">
+        <details class="month mt-4 overflow-hidden rounded-xl border border-steam-panel bg-[#1d2c3d]" open>
+          <summary class="flex items-baseline gap-3 bg-[#223548] px-4 py-3 text-[15px] font-bold text-steam-ink">
             <span>November 2026</span>
-            <span class="text-sm font-normal text-steam-muted">6 games</span>
+            <span class="count">6 games</span>
           </summary>
-          <ul class="mb-3">
+          <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/40 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>Free to keep</span><span class="count">1</span></h3>
+          <ul>
+            <li data-name="last gambit">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/4983490/" target="_blank" rel="noopener">
+                <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">L<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4983490/2171750b5ae85c27e16f9939e4fc8fc68e25e5be/header.jpg?t=1795897707" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
+                <span class="min-w-0 flex-1">
+                  <span class="name block font-semibold text-steam-ink">Last Gambit</span>
+                  <span class="block text-sm text-steam-muted">Nov 1 – Nov 13, 2026</span>
+                </span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+          </ul>
+          <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/40 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>Free weekends</span><span class="count">5</span></h3>
+          <ul>
             <li data-name="crusader kings iii">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/1158310/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/1158310/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1158310/8a7e814d13f8e73c0d40471f585ece908f9be282/header.jpg?t=1796026637" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Crusader Kings III</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Nov 19, 2026</span>
+                  <span class="name block font-semibold text-steam-ink">Crusader Kings III</span>
+                  <span class="block text-sm text-steam-muted">Nov 19, 2026</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="cities: skylines ii">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/949230/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/949230/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/949230/8a8c465fa7c360e38d93c8147461e6a80375aaf7/header_alt_assets_10.jpg?t=1796220173" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Cities: Skylines II</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Nov 14, 2026</span>
+                  <span class="name block font-semibold text-steam-ink">Cities: Skylines II</span>
+                  <span class="block text-sm text-steam-muted">Nov 14, 2026</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="company of heroes 3">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/1677280/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/1677280/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677280/header.jpg?t=1795631043" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Company of Heroes 3</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Nov 14, 2026</span>
+                  <span class="name block font-semibold text-steam-ink">Company of Heroes 3</span>
+                  <span class="block text-sm text-steam-muted">Nov 14, 2026</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="deep rock galactic: rogue core">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/2605790/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/2605790/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">D<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2605790/1498eb566e5126a35617f8fd492774897d9b4345/header_alt_assets_2.jpg?t=1796815812" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Deep Rock Galactic: Rogue Core</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Nov 14, 2026</span>
+                  <span class="name block font-semibold text-steam-ink">Deep Rock Galactic: Rogue Core</span>
+                  <span class="block text-sm text-steam-muted">Nov 14, 2026</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="over the top: wwi">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/2778610/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/2778610/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">O<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2778610/c58b8dade83dad4cf347b4cb5d87b756d5e32383/header.jpg?t=1790349913" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Over The Top: WWI</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Nov 13, 2026</span>
+                  <span class="name block font-semibold text-steam-ink">Over The Top: WWI</span>
+                  <span class="block text-sm text-steam-muted">Nov 13, 2026</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
-              </a>
-            </li>
-            <li data-name="last gambit">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/4983490/" target="_blank" rel="noopener">
-                <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">L<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4983490/2171750b5ae85c27e16f9939e4fc8fc68e25e5be/header.jpg?t=1795897707" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
-                <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Last Gambit</span>
-                  <span class="block text-sm text-steam-muted">Free to keep · Nov 1 – Nov 13, 2026</span>
-                </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
           </ul>
         </details>
-        <details class="month border-b border-steam-panel" open>
-          <summary class="-mx-2 my-1 flex cursor-pointer list-none items-baseline justify-between gap-3 rounded-lg p-3 text-lg font-bold text-steam-ink hover:bg-steam-panel/50">
+        <details class="month mt-4 overflow-hidden rounded-xl border border-steam-panel bg-[#1d2c3d]" open>
+          <summary class="flex items-baseline gap-3 bg-[#223548] px-4 py-3 text-[15px] font-bold text-steam-ink">
             <span>October 2026</span>
-            <span class="text-sm font-normal text-steam-muted">7 games</span>
+            <span class="count">7 games</span>
           </summary>
-          <ul class="mb-3">
+          <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/40 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>Free to keep</span><span class="count">4</span></h3>
+          <ul>
             <li data-name="asleep: act 1">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/1583850/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/1583850/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">A<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1583850/b0106b8af875bcac09ab575d8e704d4d50ebafb3/header_alt_assets_1.jpg?t=1793381725" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Asleep: Act 1</span>
-                  <span class="block text-sm text-steam-muted">Free to keep · Oct 30 – Nov 2, 2026</span>
+                  <span class="name block font-semibold text-steam-ink">Asleep: Act 1</span>
+                  <span class="block text-sm text-steam-muted">Oct 30 – Nov 2, 2026</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="hexologic">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/785890/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/785890/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">H<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/785890/header.jpg?t=1793292026" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Hexologic</span>
-                  <span class="block text-sm text-steam-muted">Free to keep · Oct 29 – Oct 31, 2026</span>
+                  <span class="name block font-semibold text-steam-ink">Hexologic</span>
+                  <span class="block text-sm text-steam-muted">Oct 29 – Oct 31, 2026</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
-              </a>
-            </li>
-            <li data-name="ravenswatch">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/2071280/" target="_blank" rel="noopener">
-                <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">R<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2071280/header.jpg?t=1792157123" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
-                <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Ravenswatch</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Oct 16, 2026</span>
-                </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="fireside feelings">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/2990600/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/2990600/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">F<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2990600/89d745fd5604055c7b68b44ed28eba5b7df89d58/header.jpg?t=1795085580" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Fireside Feelings</span>
-                  <span class="block text-sm text-steam-muted">Free to keep · Oct 9 – Oct 12, 2026</span>
+                  <span class="name block font-semibold text-steam-ink">Fireside Feelings</span>
+                  <span class="block text-sm text-steam-muted">Oct 9 – Oct 12, 2026</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
-              </a>
-            </li>
-            <li data-name="core keeper">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/1621690/" target="_blank" rel="noopener">
-                <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1621690/header.jpg?t=1796725517" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
-                <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Core Keeper</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Oct 8, 2026</span>
-                </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="pony island">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/405640/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/405640/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">P<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/405640/header.jpg?t=1791477267" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Pony Island</span>
-                  <span class="block text-sm text-steam-muted">Free to keep · Oct 8 – Oct 12, 2026</span>
+                  <span class="name block font-semibold text-steam-ink">Pony Island</span>
+                  <span class="block text-sm text-steam-muted">Oct 8 – Oct 12, 2026</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+          </ul>
+          <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/40 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>Free weekends</span><span class="count">3</span></h3>
+          <ul>
+            <li data-name="ravenswatch">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/2071280/" target="_blank" rel="noopener">
+                <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">R<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2071280/header.jpg?t=1792157123" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
+                <span class="min-w-0 flex-1">
+                  <span class="name block font-semibold text-steam-ink">Ravenswatch</span>
+                  <span class="block text-sm text-steam-muted">Oct 16, 2026</span>
+                </span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+            <li data-name="core keeper">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/1621690/" target="_blank" rel="noopener">
+                <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1621690/header.jpg?t=1796725517" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
+                <span class="min-w-0 flex-1">
+                  <span class="name block font-semibold text-steam-ink">Core Keeper</span>
+                  <span class="block text-sm text-steam-muted">Oct 8, 2026</span>
+                </span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="squad 44">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/736220/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/736220/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/736220/header.jpg?t=1790967343" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Squad 44</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Oct 3, 2026</span>
+                  <span class="name block font-semibold text-steam-ink">Squad 44</span>
+                  <span class="block text-sm text-steam-muted">Oct 3, 2026</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
           </ul>
@@ -382,6 +415,12 @@
       <p class="mt-8 text-sm text-steam-muted">Not affiliated with Valve Corporation or Steam. Images from Steam.</p>
     </main>
     <script>
+      // The menu of older years closes on a click elsewhere or Escape.
+      var older = document.querySelector(".years details");
+      if (older) {
+        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
+      }
       // Search covers every year. The list of names is fetched once, on the first search.
       var q = document.getElementById("q");
       var empty = document.getElementById("empty");

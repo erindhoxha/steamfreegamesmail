@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./docs/**/*.html"],
+  content: ["./docs/**/*.html", "./server/site.js"],
   theme: {
     extend: {
       // Steam store palette

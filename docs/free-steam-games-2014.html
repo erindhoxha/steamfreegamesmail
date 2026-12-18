@@ -14,7 +14,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link href="/styles/output.css?v=6c917079" rel="stylesheet" />
+    <link href="/styles/output.css?v=3c6296e2" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Steam Free Games Mail" />
     <meta property="og:locale" content="en_US" />
@@ -31,10 +31,44 @@
     <meta name="twitter:image" content="https://steamfreegamesmail.com/img/og-image.jpg?v=5" />
     <meta name="twitter:image:alt" content="Steam Free Games Mail: email alerts for free Steam games" />
     <style>
-      summary::-webkit-details-marker { display: none; }
-      summary::before { content: "+"; width: 16px; color: #8f98a0; font-weight: 400; }
-      details[open] > summary::before { content: "\2212"; }
-      summary > span:first-child { flex: 1; }
+      /* Years: one row of tabs, with the older ones in a menu. */
+      .years { display: flex; margin-top: 24px; border-bottom: 1px solid #2a475e; font-size: 15px; font-weight: 600; }
+      .years a, .years summary { color: #8f98a0; text-decoration: none; white-space: nowrap; cursor: pointer; transition: color 0.15s, background-color 0.15s; }
+      .years > a, .years summary { margin-bottom: -1px; padding: 10px 14px; border-bottom: 2px solid transparent; }
+      .years > a:first-child { padding-left: 2px; }
+      .years a:hover, .years summary:hover, .years [open] summary { color: #e4edf5; }
+      .years > a[aria-current], .years summary.current { border-color: #66c0f4; color: #e4edf5; }
+      .years details { position: relative; margin-left: auto; }
+      .years summary { display: flex; align-items: center; gap: 8px; padding-right: 4px; list-style: none; }
+      .years summary::-webkit-details-marker { display: none; }
+      .years summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+      .years details > div { position: absolute; z-index: 20; top: calc(100% + 8px); right: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 232px; padding: 8px; border: 1px solid #2a475e; border-radius: 10px; background: #1d2c3d; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); }
+      .years details a { padding: 8px 0; border-radius: 6px; text-align: center; }
+      .years details a:hover, .years details a[aria-current] { background: #2a4158; color: #e4edf5; }
+      .years a:focus-visible, .years summary:focus-visible { outline: 2px solid #66c0f4; outline-offset: -2px; border-radius: 4px; }
+      @media (max-width: 480px) { .years > a, .years summary { padding-left: 9px; padding-right: 9px; } .years > a:first-child { padding-left: 2px; } .years summary { padding-right: 4px; } }
+      @media (max-width: 360px) { .years { font-size: 14px; } .years > a, .years summary { padding-left: 5px; padding-right: 5px; } }
+      /* How many games: a pill. */
+      .count { flex: none; align-self: center; min-width: 24px; padding: 2px 9px; border-radius: 99px; background: rgba(102, 192, 244, 0.13); color: #c3ced8; font-size: 12px; font-weight: 600; line-height: 18px; text-align: center; }
+      /* Each month is one panel. Its arrow turns and its games slide open (browsers without
+         ::details-content just open it). */
+      .month { interpolate-size: allow-keywords; }
+      .month summary { list-style: none; cursor: pointer; transition: background-color 0.15s; }
+      .month summary::-webkit-details-marker { display: none; }
+      .month summary:hover { background: #2a4158; }
+      .month summary > span:first-child { flex: 1; }
+      .month summary::after { content: ""; flex: none; align-self: center; width: 8px; height: 8px; margin: 0 4px 0 6px; border: solid #8f98a0; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform 0.2s, border-color 0.15s; }
+      .month[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+      .month summary:hover::after { border-color: #66c0f4; }
+      .month::details-content { block-size: 0; overflow: clip; transition: block-size 0.25s ease, content-visibility 0.25s allow-discrete; }
+      .month[open]::details-content { block-size: auto; }
+      .month li + li { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+      .month summary:focus-visible, .month a:focus-visible { outline: 2px solid #66c0f4; outline-offset: -2px; }
+      .month a, .month .name, .month .go { transition: background-color 0.15s, color 0.15s, transform 0.15s; }
+      .month a:hover { background: #233649; }
+      .month a:hover .name, .month a:hover .go { color: #66c0f4; }
+      .month a:hover .go { transform: translateX(3px); }
+      @media (prefers-reduced-motion: reduce) { .month *, .month::details-content, .month summary::after { transition: none; } }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://steamfreegamesmail.com/free-steam-games-2014","url":"https://steamfreegamesmail.com/free-steam-games-2014","name":"Free Steam Games 2014: List of Past Giveaways by Month","description":"19 games we know of that were free on Steam in 2014, month by month, with the dates of each giveaway.","inLanguage":"en","isPartOf":{"@id":"https://steamfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://steamfreegamesmail.com/free-steam-games-2014#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://steamfreegamesmail.com/free-steam-games-2014#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://steamfreegamesmail.com/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://steamfreegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"2014","item":"https://steamfreegamesmail.com/free-steam-games-2014"}]}]}</script>
   </head>
@@ -55,286 +89,284 @@
         Paid games that were free to keep, and free weekends where you could play for free for a few days.
         19 games in 2014, month by month.
       </p>
-      <p class="mt-2 text-sm text-steam-muted">Updated December 17, 2026</p>
-      <nav class="mt-4 flex flex-wrap gap-1.5" aria-label="Free games by year">
-        <a href="/free-games" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">Latest</a>
-        <a href="/free-steam-games-2026" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2026</a>
-        <a href="/free-steam-games-2025" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2025</a>
-        <a href="/free-steam-games-2024" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2024</a>
-        <a href="/free-steam-games-2023" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2023</a>
-        <a href="/free-steam-games-2022" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2022</a>
-        <a href="/free-steam-games-2021" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2021</a>
-        <a href="/free-steam-games-2020" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2020</a>
-        <a href="/free-steam-games-2019" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2019</a>
-        <a href="/free-steam-games-2018" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2018</a>
-        <a href="/free-steam-games-2017" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2017</a>
-        <a href="/free-steam-games-2016" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2016</a>
-        <a href="/free-steam-games-2015" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2015</a>
-        <a href="/free-steam-games-2014" aria-current="page" class="rounded-md border px-2.5 py-1 text-sm border-steam-link font-semibold text-steam-ink">2014</a>
-        <a href="/free-steam-games-2013" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2013</a>
-        <a href="/free-steam-games-2012" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2012</a>
-        <a href="/free-steam-games-2011" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2011</a>
-        <a href="/free-steam-games-2010" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2010</a>
-        <a href="/free-steam-games-2009" class="rounded-md border px-2.5 py-1 text-sm border-steam-panel bg-steam-header/60 hover:border-steam-link hover:text-steam-ink">2009</a>
+      <p class="mt-2 text-sm text-steam-muted">Updated December 18, 2026</p>
+      <nav class="years" aria-label="Free games by year">
+        <a href="/free-games">Latest</a>
+        <a href="/free-steam-games-2026">2026</a>
+        <a href="/free-steam-games-2025">2025</a>
+        <a href="/free-steam-games-2024">2024</a>
+        <a href="/free-steam-games-2023">2023</a>
+        <details><summary class="current">2014</summary><div><a href="/free-steam-games-2022">2022</a><a href="/free-steam-games-2021">2021</a><a href="/free-steam-games-2020">2020</a><a href="/free-steam-games-2019">2019</a><a href="/free-steam-games-2018">2018</a><a href="/free-steam-games-2017">2017</a><a href="/free-steam-games-2016">2016</a><a href="/free-steam-games-2015">2015</a><a href="/free-steam-games-2014" aria-current="page">2014</a><a href="/free-steam-games-2013">2013</a><a href="/free-steam-games-2012">2012</a><a href="/free-steam-games-2011">2011</a><a href="/free-steam-games-2010">2010</a><a href="/free-steam-games-2009">2009</a></div></details>
       </nav>
 
-      <div class="sticky top-0 z-10 -mx-4 mb-2 mt-7 border-b border-steam-panel bg-steam-bg px-4 py-3">
+      <div class="sticky top-0 z-10 -mx-4 mb-2 mt-3 border-b border-steam-panel bg-steam-bg px-4 py-3">
         <input id="q" type="search" placeholder="Search all 638 games" aria-label="Search games from every year"
           class="h-10 w-full rounded-lg border border-steam-panel bg-steam-header/60 px-3 text-steam-ink placeholder:text-steam-muted focus:border-steam-link focus:outline-none" />
       </div>
       <p id="empty" class="text-steam-muted" role="status" hidden></p>
       <ul id="results" hidden></ul>
       <div id="list">
-        <details class="month border-b border-steam-panel" open>
-          <summary class="-mx-2 my-1 flex cursor-pointer list-none items-baseline justify-between gap-3 rounded-lg p-3 text-lg font-bold text-steam-ink hover:bg-steam-panel/50">
+        <details class="month mt-4 overflow-hidden rounded-xl border border-steam-panel bg-[#1d2c3d]" open>
+          <summary class="flex items-baseline gap-3 bg-[#223548] px-4 py-3 text-[15px] font-bold text-steam-ink">
             <span>November 2014</span>
-            <span class="text-sm font-normal text-steam-muted">1 game</span>
+            <span class="count">1 game</span>
           </summary>
-          <ul class="mb-3">
+          <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/40 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>Free weekends</span><span class="count">1</span></h3>
+          <ul>
             <li data-name="chivalry: medieval warfare">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/219640/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/219640/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219640/header.jpg?t=1710276094" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Chivalry: Medieval Warfare</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Nov 20, 2014</span>
+                  <span class="name block font-semibold text-steam-ink">Chivalry: Medieval Warfare</span>
+                  <span class="block text-sm text-steam-muted">Nov 20, 2014</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
           </ul>
         </details>
-        <details class="month border-b border-steam-panel" open>
-          <summary class="-mx-2 my-1 flex cursor-pointer list-none items-baseline justify-between gap-3 rounded-lg p-3 text-lg font-bold text-steam-ink hover:bg-steam-panel/50">
+        <details class="month mt-4 overflow-hidden rounded-xl border border-steam-panel bg-[#1d2c3d]" open>
+          <summary class="flex items-baseline gap-3 bg-[#223548] px-4 py-3 text-[15px] font-bold text-steam-ink">
             <span>October 2014</span>
-            <span class="text-sm font-normal text-steam-muted">8 games</span>
+            <span class="count">8 games</span>
           </summary>
-          <ul class="mb-3">
+          <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/40 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>Free to keep</span><span class="count">1</span></h3>
+          <ul>
+            <li data-name="payday™ the heist">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/24240/" target="_blank" rel="noopener">
+                <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">P<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/24240/4758d26ea56527bdf276aaf0a5a96c20ba1fb5b4/header.jpg?t=1792501627" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
+                <span class="min-w-0 flex-1">
+                  <span class="name block font-semibold text-steam-ink">PAYDAY™ The Heist</span>
+                  <span class="block text-sm text-steam-muted">Oct 16 – Oct 17, 2014</span>
+                </span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+          </ul>
+          <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/40 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>Free weekends</span><span class="count">7</span></h3>
+          <ul>
             <li data-name="arma 3">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/107410/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/107410/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">A<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/107410/header.jpg?t=1786458620" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Arma 3</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Oct 23, 2014</span>
+                  <span class="name block font-semibold text-steam-ink">Arma 3</span>
+                  <span class="block text-sm text-steam-muted">Oct 23, 2014</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="awesomenauts">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/204300/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/204300/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">A<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204300/f9e4fd882426cc2942ace7560492ad1d0e842ac6/header.jpg?t=1763057499" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Awesomenauts</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Oct 16, 2014</span>
+                  <span class="name block font-semibold text-steam-ink">Awesomenauts</span>
+                  <span class="block text-sm text-steam-muted">Oct 16, 2014</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="company of heroes 2">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/231430/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/231430/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/231430/header.jpg?t=1750947634" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Company of Heroes 2</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Oct 16, 2014</span>
+                  <span class="name block font-semibold text-steam-ink">Company of Heroes 2</span>
+                  <span class="block text-sm text-steam-muted">Oct 16, 2014</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="don&#39;t starve">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/219740/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/219740/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">D<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219740/88641e235d75934ea9f7ed4e947edfd9da682732/header.jpg?t=1790876891" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Don&#39;t Starve</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Oct 16, 2014</span>
+                  <span class="name block font-semibold text-steam-ink">Don&#39;t Starve</span>
+                  <span class="block text-sm text-steam-muted">Oct 16, 2014</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="killing floor">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/1250/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/1250/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">K<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1250/header.jpg?t=1789667388" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Killing Floor</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Oct 16, 2014</span>
+                  <span class="name block font-semibold text-steam-ink">Killing Floor</span>
+                  <span class="block text-sm text-steam-muted">Oct 16, 2014</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
-              </a>
-            </li>
-            <li data-name="payday™ the heist">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/24240/" target="_blank" rel="noopener">
-                <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">P<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/24240/4758d26ea56527bdf276aaf0a5a96c20ba1fb5b4/header.jpg?t=1792501627" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
-                <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">PAYDAY™ The Heist</span>
-                  <span class="block text-sm text-steam-muted">Free to keep · Oct 16 – Oct 17, 2014</span>
-                </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="trine 2: complete story">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/35720/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/35720/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">T<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/35720/header.jpg?t=1793622626" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Trine 2: Complete Story</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Oct 16, 2014</span>
+                  <span class="name block font-semibold text-steam-ink">Trine 2: Complete Story</span>
+                  <span class="block text-sm text-steam-muted">Oct 16, 2014</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="xcom: enemy unknown">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/200510/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/200510/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">X<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/200510/header.jpg?t=1777585174" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">XCOM: Enemy Unknown</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Oct 16, 2014</span>
+                  <span class="name block font-semibold text-steam-ink">XCOM: Enemy Unknown</span>
+                  <span class="block text-sm text-steam-muted">Oct 16, 2014</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
           </ul>
         </details>
-        <details class="month border-b border-steam-panel" open>
-          <summary class="-mx-2 my-1 flex cursor-pointer list-none items-baseline justify-between gap-3 rounded-lg p-3 text-lg font-bold text-steam-ink hover:bg-steam-panel/50">
+        <details class="month mt-4 overflow-hidden rounded-xl border border-steam-panel bg-[#1d2c3d]" open>
+          <summary class="flex items-baseline gap-3 bg-[#223548] px-4 py-3 text-[15px] font-bold text-steam-ink">
             <span>August 2014</span>
-            <span class="text-sm font-normal text-steam-muted">3 games</span>
+            <span class="count">3 games</span>
           </summary>
-          <ul class="mb-3">
+          <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/40 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>Free weekends</span><span class="count">3</span></h3>
+          <ul>
             <li data-name="dishonored">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/205100/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/205100/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">D<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/205100/08e23dc25023aac81f2b40e35785e01de64dd171/header.jpg?t=1789050056" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Dishonored</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Aug 21, 2014</span>
+                  <span class="name block font-semibold text-steam-ink">Dishonored</span>
+                  <span class="block text-sm text-steam-muted">Aug 21, 2014</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="borderlands 2">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/49520/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/49520/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">B<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/49520/header.jpg?t=1795638461" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Borderlands 2</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Aug 20, 2014</span>
+                  <span class="name block font-semibold text-steam-ink">Borderlands 2</span>
+                  <span class="block text-sm text-steam-muted">Aug 20, 2014</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="insurgency">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/222880/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/222880/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">I<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/222880/header.jpg?t=1758742858" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Insurgency</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Aug 7, 2014</span>
+                  <span class="name block font-semibold text-steam-ink">Insurgency</span>
+                  <span class="block text-sm text-steam-muted">Aug 7, 2014</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
           </ul>
         </details>
-        <details class="month border-b border-steam-panel" open>
-          <summary class="-mx-2 my-1 flex cursor-pointer list-none items-baseline justify-between gap-3 rounded-lg p-3 text-lg font-bold text-steam-ink hover:bg-steam-panel/50">
+        <details class="month mt-4 overflow-hidden rounded-xl border border-steam-panel bg-[#1d2c3d]" open>
+          <summary class="flex items-baseline gap-3 bg-[#223548] px-4 py-3 text-[15px] font-bold text-steam-ink">
             <span>July 2014</span>
-            <span class="text-sm font-normal text-steam-muted">1 game</span>
+            <span class="count">1 game</span>
           </summary>
-          <ul class="mb-3">
+          <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/40 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>Free weekends</span><span class="count">1</span></h3>
+          <ul>
             <li data-name="mount &amp; blade: warband">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/48700/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/48700/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">M<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/48700/header.jpg?t=1750147149" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Mount &amp; Blade: Warband</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Jul 10, 2014</span>
+                  <span class="name block font-semibold text-steam-ink">Mount &amp; Blade: Warband</span>
+                  <span class="block text-sm text-steam-muted">Jul 10, 2014</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
           </ul>
         </details>
-        <details class="month border-b border-steam-panel" open>
-          <summary class="-mx-2 my-1 flex cursor-pointer list-none items-baseline justify-between gap-3 rounded-lg p-3 text-lg font-bold text-steam-ink hover:bg-steam-panel/50">
+        <details class="month mt-4 overflow-hidden rounded-xl border border-steam-panel bg-[#1d2c3d]" open>
+          <summary class="flex items-baseline gap-3 bg-[#223548] px-4 py-3 text-[15px] font-bold text-steam-ink">
             <span>May 2014</span>
-            <span class="text-sm font-normal text-steam-muted">1 game</span>
+            <span class="count">1 game</span>
           </summary>
-          <ul class="mb-3">
+          <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/40 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>Free weekends</span><span class="count">1</span></h3>
+          <ul>
             <li data-name="chivalry: medieval warfare">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/219640/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/219640/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219640/header.jpg?t=1710276094" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Chivalry: Medieval Warfare</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · May 15, 2014</span>
+                  <span class="name block font-semibold text-steam-ink">Chivalry: Medieval Warfare</span>
+                  <span class="block text-sm text-steam-muted">May 15, 2014</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
           </ul>
         </details>
-        <details class="month border-b border-steam-panel" open>
-          <summary class="-mx-2 my-1 flex cursor-pointer list-none items-baseline justify-between gap-3 rounded-lg p-3 text-lg font-bold text-steam-ink hover:bg-steam-panel/50">
+        <details class="month mt-4 overflow-hidden rounded-xl border border-steam-panel bg-[#1d2c3d]" open>
+          <summary class="flex items-baseline gap-3 bg-[#223548] px-4 py-3 text-[15px] font-bold text-steam-ink">
             <span>April 2014</span>
-            <span class="text-sm font-normal text-steam-muted">1 game</span>
+            <span class="count">1 game</span>
           </summary>
-          <ul class="mb-3">
+          <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/40 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>Free weekends</span><span class="count">1</span></h3>
+          <ul>
             <li data-name="red orchestra 2: heroes of stalingrad with rising storm">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/35450/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/35450/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">R<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/35450/header.jpg?t=1789669516" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Red Orchestra 2: Heroes of Stalingrad with Rising Storm</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Apr 24, 2014</span>
+                  <span class="name block font-semibold text-steam-ink">Red Orchestra 2: Heroes of Stalingrad with Rising Storm</span>
+                  <span class="block text-sm text-steam-muted">Apr 24, 2014</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
           </ul>
         </details>
-        <details class="month border-b border-steam-panel" open>
-          <summary class="-mx-2 my-1 flex cursor-pointer list-none items-baseline justify-between gap-3 rounded-lg p-3 text-lg font-bold text-steam-ink hover:bg-steam-panel/50">
+        <details class="month mt-4 overflow-hidden rounded-xl border border-steam-panel bg-[#1d2c3d]" open>
+          <summary class="flex items-baseline gap-3 bg-[#223548] px-4 py-3 text-[15px] font-bold text-steam-ink">
             <span>February 2014</span>
-            <span class="text-sm font-normal text-steam-muted">1 game</span>
+            <span class="count">1 game</span>
           </summary>
-          <ul class="mb-3">
+          <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/40 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>Free weekends</span><span class="count">1</span></h3>
+          <ul>
             <li data-name="borderlands 2">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/49520/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/49520/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">B<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/49520/header.jpg?t=1795638461" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Borderlands 2</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Feb 6, 2014</span>
+                  <span class="name block font-semibold text-steam-ink">Borderlands 2</span>
+                  <span class="block text-sm text-steam-muted">Feb 6, 2014</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
           </ul>
         </details>
-        <details class="month border-b border-steam-panel" open>
-          <summary class="-mx-2 my-1 flex cursor-pointer list-none items-baseline justify-between gap-3 rounded-lg p-3 text-lg font-bold text-steam-ink hover:bg-steam-panel/50">
+        <details class="month mt-4 overflow-hidden rounded-xl border border-steam-panel bg-[#1d2c3d]" open>
+          <summary class="flex items-baseline gap-3 bg-[#223548] px-4 py-3 text-[15px] font-bold text-steam-ink">
             <span>January 2014</span>
-            <span class="text-sm font-normal text-steam-muted">3 games</span>
+            <span class="count">3 games</span>
           </summary>
-          <ul class="mb-3">
+          <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/40 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>Free weekends</span><span class="count">3</span></h3>
+          <ul>
             <li data-name="company of heroes 2">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/231430/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/231430/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/231430/header.jpg?t=1750947634" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Company of Heroes 2</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Jan 17, 2014</span>
+                  <span class="name block font-semibold text-steam-ink">Company of Heroes 2</span>
+                  <span class="block text-sm text-steam-muted">Jan 17, 2014</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="saints row iv: re-elected">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/206420/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/206420/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/206420/header.jpg?t=1764670979" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Saints Row IV: Re-Elected</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Jan 16, 2014</span>
+                  <span class="name block font-semibold text-steam-ink">Saints Row IV: Re-Elected</span>
+                  <span class="block text-sm text-steam-muted">Jan 16, 2014</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="torchlight ii">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-steam-panel/50" href="https://store.steampowered.com/app/200710/" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://store.steampowered.com/app/200710/" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">T<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/200710/header.jpg?t=1792118316" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-steam-ink">Torchlight II</span>
-                  <span class="block text-sm text-steam-muted">Free weekend · Jan 9, 2014</span>
+                  <span class="name block font-semibold text-steam-ink">Torchlight II</span>
+                  <span class="block text-sm text-steam-muted">Jan 9, 2014</span>
                 </span>
-                <span class="text-steam-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
           </ul>
@@ -349,6 +381,12 @@
       <p class="mt-8 text-sm text-steam-muted">Not affiliated with Valve Corporation or Steam. Images from Steam.</p>
     </main>
     <script>
+      // The menu of older years closes on a click elsewhere or Escape.
+      var older = document.querySelector(".years details");
+      if (older) {
+        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
+      }
       // Search covers every year. The list of names is fetched once, on the first search.
       var q = document.getElementById("q");
       var empty = document.getElementById("empty");
