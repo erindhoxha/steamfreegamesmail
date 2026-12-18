@@ -1,5 +1,16 @@
 [
   {
+    "kind": "keep",
+    "appId": "5711280",
+    "title": "Vampire Party",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5711280/621a051d00730c1833ef5745e105aeb2fa2803b2/header.jpg?t=1797612423",
+    "url": "https://store.steampowered.com/app/5711280/",
+    "price": "$1.99",
+    "endsAt": null,
+    "firstSeen": "2026-12-18",
+    "lastSeen": "2026-12-18"
+  },
+  {
     "kind": "weekend",
     "appId": "3450310",
     "title": "Europa Universalis V",
