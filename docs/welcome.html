@@ -69,16 +69,18 @@
         <div>
           <h2 class="text-xl font-bold text-steam-ink">Steam free games right now</h2>
           <p class="mt-1 text-sm text-steam-muted">Checked every 30 minutes.</p>
-          <a href="https://store.steampowered.com/app/5711280/" target="_blank" rel="noopener" class="group mt-4 flex w-full md:max-w-md items-center gap-4 rounded-lg border border-steam-panel bg-steam-header/60 p-3 hover:border-steam-link">
+          <div class="relative mt-4 w-full md:max-w-md">
+          <a href="https://store.steampowered.com/app/5711280/" target="_blank" rel="noopener" class="group flex w-full items-center gap-4 rounded-lg border border-steam-panel bg-steam-header/60 p-3 hover:border-steam-link">
             <span class="relative flex h-[52px] w-[112px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">V<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5711280/621a051d00730c1833ef5745e105aeb2fa2803b2/header.jpg?t=1797612423" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
             <span class="min-w-0 flex-1">
-              <span class="block truncate font-bold text-steam-ink">Vampire Party</span>
+              <span class="block truncate font-bold text-steam-ink" style="padding-right: 28px">Vampire Party</span>
               <span class="block text-sm text-steam-muted">Free to keep · For a limited time</span>
               <span class="block text-sm"><span class="text-steam-muted line-through">$1.99</span>&nbsp; <strong class="text-steam-ink">Free</strong></span>
             </span>
-            <span class="hidden shrink-0 pr-2 text-sm font-semibold text-steam-link group-hover:underline sm:inline">Claim &rarr;</span>
+            <span class="hidden shrink-0 pr-2 text-sm font-semibold text-steam-link group-hover:underline sm:inline" style="align-self: flex-end">Claim &rarr;</span>
           </a>
-          <button type="button" data-share="Vampire Party is free to keep on Steam right now." data-url="https://steamfreegamesmail.com/?utm_source=share" hidden class="mt-3 text-steam-ink">Share</button>
+          <button type="button" data-share="Vampire Party is free to keep on Steam right now." data-url="https://steamfreegamesmail.com/?utm_source=share" aria-label="Share Vampire Party" hidden class="text-steam-ink"></button>
+          </div>
           <script src="/share.js" defer></script>
           <div class="mt-6 w-full md:max-w-md">
             <h3 class="font-bold text-steam-ink">Latest free games</h3>
