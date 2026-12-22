@@ -1,0 +1,52 @@
+name: Free extras
+
+# Adds or removes a free add-on in the "Free extras" section of the home page (server/extras.js).
+# Only changes the website: nothing is emailed.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        type: choice
+        options: [add, remove]
+        default: add
+      appid:
+        description: "Steam app ID (the number in the store link: store.steampowered.com/app/<ID>/)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: steam-free-games-state
+  cancel-in-progress: false
+
+jobs:
+  extras:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Change the list
+        env:
+          ACTION: ${{ inputs.action }}
+          APPID: ${{ inputs.appid }}
+        run: node server/extras.js "$ACTION" "$APPID"
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs
+          git commit -m "chore: update free extras" || exit 0
+          git pull --rebase --autostash
+          git push

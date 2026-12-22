@@ -74,10 +74,10 @@ function extractItemDataSets(html) {
 // Steam's CDN serves every app's header at this path, used when the API has none.
 const headerImageUrl = (appId) => `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${appId}/header.jpg`;
 
-async function fetchAppDetails(appId) {
+async function fetchAppDetails(appId, filters = "basic,price_overview") {
   try {
     const { data } = await client.get(`${STORE}/api/appdetails`, {
-      params: { appids: appId, cc: COUNTRY, l: "english", filters: "basic,price_overview" },
+      params: { appids: appId, cc: COUNTRY, l: "english", filters },
     });
     const entry = data?.[appId];
     return entry?.success ? entry.data : null;
@@ -170,6 +170,60 @@ async function fetchFreeToKeep() {
   return games;
 }
 
+// When an offer ends, from the store page's "Free to keep when you get it before Dec 25 @ 10:00am", in
+// ms, or null. Steam writes it in Pacific time for visitors it doesn't know, and leaves out this year.
+function readKeepDeadline(html, now = Date.now()) {
+  const m = String(html).match(/when you get it before\s+([A-Z][a-z]{2}) (\d{1,2})(?:, (\d{4}))? @ (\d{1,2}):(\d{2})(am|pm)/);
+  if (!m) return null;
+  const month = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].indexOf(m[1]);
+  if (month < 0) return null;
+  const at = (year) => {
+    const asUtc = Date.UTC(year, month, Number(m[2]), (Number(m[4]) % 12) + (m[6] === "pm" ? 12 : 0), Number(m[5]));
+    const hour = (ms) => Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", hourCycle: "h23" }).format(ms));
+    const offset = [7, 8].find((h) => hour(asUtc + h * 3600000) === new Date(asUtc).getUTCHours()) ?? 8;
+    return asUtc + offset * 3600000;
+  };
+  if (m[3]) return at(Number(m[3]));
+  const thisYear = at(new Date(now).getUTCFullYear());
+  return thisYear < now - 30 * 24 * 3600000 ? at(new Date(now).getUTCFullYear() + 1) : thisYear;
+}
+
+async function fetchAddonDeadline(appId) {
+  try {
+    const { data } = await client.get(`${STORE}/app/${appId}/`, {
+      params: { cc: COUNTRY, l: "english" },
+      headers: { Cookie: "birthtime=0; wants_mature_content=1; lastagecheckage=1-0-1970" },
+    });
+    return readKeepDeadline(data);
+  } catch {
+    return null;
+  }
+}
+
+// Paid add-ons discounted to 100% off, for the website's "Free extras" (extras.js). Steam also has
+// thousands that are always free; those have no price, so they aren't in this search. Returns null if
+// Steam didn't answer properly, which isn't the same as there being none.
+const ADULT = [3, 4]; // Steam's content descriptors for adult-only and frequent sexual content
+const MAX_ADDONS = 40;
+async function fetchFreeAddons() {
+  const { data } = await client.get(`${STORE}/search/results/`, {
+    params: { query: "", start: 0, count: 100, maxprice: "free", specials: 1, cc: COUNTRY, l: "english", infinite: 1, json: 1, category1: 21 },
+  });
+  if (typeof data?.results_html !== "string" || typeof data.total_count !== "number") return null;
+  const appIds = [...new Set([...data.results_html.matchAll(/data-ds-appid="(\d+)"/g)].map((match) => match[1]))].slice(0, MAX_ADDONS);
+  const addons = [];
+  for (const appId of appIds) {
+    const details = await fetchAppDetails(appId, "basic,price_overview,content_descriptors");
+    await sleep(400);
+    if (!details) return null; // better the last list than one with gaps
+    const price = details.price_overview;
+    if (details.type !== "dlc" || !price?.initial || price.discount_percent !== 100) continue;
+    if (details.content_descriptors?.ids?.some((id) => ADULT.includes(id))) continue;
+    addons.push({ appId, details, price: formatPrice(price.initial, price.currency), endsAt: await fetchAddonDeadline(appId) });
+  }
+  return addons;
+}
+
 // Temporary play-for-free promotions. The store price does not change, so these
 // only surface through the free_weekend flag on the storefront payload.
 async function fetchFreeWeekends() {
@@ -238,4 +292,4 @@ async function checkFreeWeekends(found, recent, fetchStatus = fetchFreeWeekendSt
   return games;
 }
 
-module.exports = { fetchFreeToKeep, fetchFreeWeekends, checkFreeWeekends, fetchAppDetails, formatPrice };
+module.exports = { fetchFreeAddons, readKeepDeadline, fetchFreeToKeep, fetchFreeWeekends, checkFreeWeekends, fetchAppDetails, formatPrice };

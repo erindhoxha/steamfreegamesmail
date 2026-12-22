@@ -1,9 +1,10 @@
 require("dotenv").config();
 
 const Mailjet = require("node-mailjet");
-const { fetchFreeToKeep, fetchFreeWeekends, checkFreeWeekends } = require("./steam");
+const { fetchFreeToKeep, fetchFreeWeekends, checkFreeWeekends, fetchFreeAddons } = require("./steam");
 const { readState, writeState, gameKey } = require("./state");
 const { readHistory, writeHistory, recentWeekends, recordFound } = require("./history");
+const { readExtras, writeExtras, refreshExtras } = require("./extras");
 const { buildSite } = require("./site");
 const { buildSubject, buildHtml, buildText } = require("./email");
 const { createDraft, sendReminder, isUrgent, isExpired, nextDigestAt, requireEnv } = require("./draft-digest");
@@ -93,6 +94,8 @@ async function main() {
     const weekends = await checkFreeWeekends(weekend, recentWeekends(history, now));
     const added = recordFound(history, [...keep, ...weekends], now);
     writeHistory(history);
+    const addons = await fetchFreeAddons().catch(() => null);
+    writeExtras(await refreshExtras(readExtras(), addons, now));
     const { listChanged, homeChanged } = buildSite(now);
     console.log(`history: ${added} new, ${history.length} total; site ${listChanged || homeChanged ? "updated" : "unchanged"}`);
   } catch (error) {

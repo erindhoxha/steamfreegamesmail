@@ -53,6 +53,10 @@ npm run site:css    # rebuild docs/styles/output.css after changing classes
 npm run site:dev    # serve docs/ at http://localhost:8765 with clean URLs, like GitHub Pages
 ```
 
+### Free extras
+
+The home page and `/free-games` list add-ons for games that are free for a limited time (`server/extras.js`). Paid ones at 100% off are found by the 30-minute check and go away when the offer ends. Special packs that never had a price can be added by hand with the "Free extras" workflow on GitHub (Actions tab), which also removes ones you don't want. Nothing is emailed.
+
 ## Maintenance note
 
 The free weekend path parses an embedded JSON payload from the storefront HTML because Steam publishes no API for it. If free weekends stop appearing, `extractItemDataSets` in `server/steam.js` is the thing to check first. The free-to-keep path uses documented store endpoints and is more stable.
