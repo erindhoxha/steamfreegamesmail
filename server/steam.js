@@ -101,15 +101,22 @@ async function fetchSpecialsDeadlines() {
   }
 }
 
-// The store page embeds the active discount's end as a unix timestamp (HTML-escaped JSON).
+// When an offer ends, from its store page, in unix seconds. Some pages embed it as a timestamp
+// (HTML-escaped JSON), others only write it as text. A time that has passed is ignored: Steam still has
+// the offer, and a game that looks expired would be dropped from the emails.
+function readStorePageDeadline(html, now = Date.now()) {
+  const match = String(html).match(/discount_end_date(?:&quot;|"):(\d{9,})/);
+  const ms = match ? Number(match[1]) * 1000 : readKeepDeadline(html, now);
+  return ms && ms > now ? ms / 1000 : undefined;
+}
+
 async function fetchStorePageDeadline(appId) {
   try {
     const { data: html } = await client.get(`${STORE}/app/${appId}/`, {
       params: { cc: COUNTRY, l: "english" },
       headers: { Cookie: "birthtime=0; wants_mature_content=1; lastagecheckage=1-0-1970" },
     });
-    const match = html.match(/discount_end_date(?:&quot;|"):(\d{9,})/);
-    return match ? Number(match[1]) : undefined;
+    return readStorePageDeadline(html);
   } catch {
     return undefined;
   }
@@ -173,7 +180,8 @@ async function fetchFreeToKeep() {
 // When an offer ends, from the store page's "Free to keep when you get it before Dec 25 @ 10:00am", in
 // ms, or null. Steam writes it in Pacific time for visitors it doesn't know, and leaves out this year.
 function readKeepDeadline(html, now = Date.now()) {
-  const m = String(html).match(/when you get it before\s+([A-Z][a-z]{2}) (\d{1,2})(?:, (\d{4}))? @ (\d{1,2}):(\d{2})(am|pm)/);
+  const text = String(html).replace(/(when you get it before\s+)(\d{1,2}) ([A-Z][a-z]{2})\b/, "$1$3 $2"); // "25 Dec" in some countries
+  const m = text.match(/when you get it before\s+([A-Z][a-z]{2}) (\d{1,2})(?:, (\d{4}))? @ (\d{1,2}):(\d{2})(am|pm)/);
   if (!m) return null;
   const month = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].indexOf(m[1]);
   if (month < 0) return null;
@@ -186,18 +194,6 @@ function readKeepDeadline(html, now = Date.now()) {
   if (m[3]) return at(Number(m[3]));
   const thisYear = at(new Date(now).getUTCFullYear());
   return thisYear < now - 30 * 24 * 3600000 ? at(new Date(now).getUTCFullYear() + 1) : thisYear;
-}
-
-async function fetchAddonDeadline(appId) {
-  try {
-    const { data } = await client.get(`${STORE}/app/${appId}/`, {
-      params: { cc: COUNTRY, l: "english" },
-      headers: { Cookie: "birthtime=0; wants_mature_content=1; lastagecheckage=1-0-1970" },
-    });
-    return readKeepDeadline(data);
-  } catch {
-    return null;
-  }
 }
 
 // Paid add-ons discounted to 100% off, for the website's "Free extras" (extras.js). Steam also has
@@ -219,7 +215,8 @@ async function fetchFreeAddons() {
     const price = details.price_overview;
     if (details.type !== "dlc" || !price?.initial || price.discount_percent !== 100) continue;
     if (details.content_descriptors?.ids?.some((id) => ADULT.includes(id))) continue;
-    addons.push({ appId, details, price: formatPrice(price.initial, price.currency), endsAt: await fetchAddonDeadline(appId) });
+    const endsAtSeconds = await fetchStorePageDeadline(appId);
+    addons.push({ appId, details, price: formatPrice(price.initial, price.currency), endsAt: endsAtSeconds ? endsAtSeconds * 1000 : null });
   }
   return addons;
 }
@@ -292,4 +289,4 @@ async function checkFreeWeekends(found, recent, fetchStatus = fetchFreeWeekendSt
   return games;
 }
 
-module.exports = { fetchFreeAddons, readKeepDeadline, fetchFreeToKeep, fetchFreeWeekends, checkFreeWeekends, fetchAppDetails, formatPrice };
+module.exports = { fetchFreeAddons, readKeepDeadline, readStorePageDeadline, fetchStorePageDeadline, fetchFreeToKeep, fetchFreeWeekends, checkFreeWeekends, fetchAppDetails, formatPrice };

@@ -69,7 +69,19 @@ test("the end date is read from the store page, in Pacific time", () => {
   };
   assert.equal(read("Dec 25 @ 10:00am"), "2026-12-25T18:00:00.000Z");
   assert.equal(read("Jan 4, 2027 @ 10:00am"), "2027-01-04T18:00:00.000Z");
+  assert.equal(read("25 Dec @ 10:00am"), "2026-12-25T18:00:00.000Z");
+  assert.equal(read("4 Jan, 2027 @ 10:00am"), "2027-01-04T18:00:00.000Z");
   assert.equal(read("Jan 4 @ 12:30pm"), "2027-01-04T20:30:00.000Z");
   assert.equal(read("Jul 9 @ 10:00am", Date.parse("2027-07-01T00:00:00Z")), "2027-07-09T17:00:00.000Z");
   assert.equal(readKeepDeadline("<p>No offer</p>", NOW), null);
+});
+
+test("an offer's end is read as a timestamp or as text, and one that has passed is ignored", () => {
+  const { readStorePageDeadline } = require("../server/steam");
+  const text = (date) => `Free to keep when you get it before ${date}.`;
+  assert.equal(readStorePageDeadline(text("Dec 25 @ 10:00am"), NOW) * 1000, Date.parse("2026-12-25T18:00:00Z"));
+  assert.equal(readStorePageDeadline(`{&quot;discount_end_date&quot;:${NOW / 1000 + 60}}`, NOW), NOW / 1000 + 60);
+  assert.equal(readStorePageDeadline(text("Dec 21 @ 10:00am"), NOW), undefined);
+  assert.equal(readStorePageDeadline(`"discount_end_date":${NOW / 1000 - 60}`, NOW), undefined);
+  assert.equal(readStorePageDeadline("", NOW), undefined);
 });
