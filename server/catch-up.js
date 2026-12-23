@@ -15,11 +15,17 @@
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, "../.env") });
 const Mailjet = require("node-mailjet");
-const { fetchFreeToKeep, fetchFreeWeekends } = require("./steam");
+const { fetchFreeToKeep, checkFreeWeekends } = require("./steam");
 
 const CONTACT_LIST_ID = Number(process.env.MJ_CONTACT_LIST_ID);
 const FROM = { Email: process.env.MJ_FROM_EMAIL, Name: process.env.MJ_FROM_NAME || "Steam Free Games Mail" };
-const fetchFree = async () => (await Promise.all([fetchFreeToKeep(), fetchFreeWeekends()])).flat();
+// Which of the email's games are free right now. Free weekends are read from each game's own page,
+// which also says when they end; Steam's front page only features some of them.
+async function fetchFree(games) {
+  const weekends = games.filter((g) => g.kind === "weekend").map((g) => ({ ...g, appId: g.url.match(/\/app\/(\d+)/)?.[1] }));
+  const keep = games.some((g) => g.kind === "keep") ? await fetchFreeToKeep() : [];
+  return [...keep, ...(await checkFreeWeekends([], weekends))];
+}
 const GAME_LINK = /href="([^"?]+)\?[^"]*utm_campaign=steam_free"/g; // the games in the email (see withUtm in email.js), not ads
 const CAMPAIGN = "sfgm-catch-up";
 // All three newsletters share one Mailjet account, so each has its own properties.
@@ -54,14 +60,32 @@ const isSettled = (campaign, now = Date.now()) => {
 const joinedAfter = (members, campaign) =>
   members.filter((m) => m.IsActive && !m.IsUnsubscribed && Date.parse(m.SubscribedAt) > Date.parse(campaign.SendStartAt));
 
-// Every game in the email must be free right now, with time left to claim it if the store says
-// when it ends. With several games, one ending is enough to stop.
-function isCurrent(html, free, now = Date.now()) {
-  const live = new Map(free.map((g) => [g.url, g]));
-  const urls = new Set([...html.matchAll(GAME_LINK)].map((m) => m[1]));
+// The games in the email, from their buttons: "Claim on Steam" is free to keep, "Play on Steam" a free
+// weekend. A game with neither (a demo) has no kind, so its email is never current.
+function gamesIn(html) {
+  const kinds = new Map([...html.matchAll(GAME_LINK)].map((m) => [m[1], undefined]));
+  for (const [, url, label] of html.matchAll(new RegExp(`${GAME_LINK.source}[^>]*>(?:<[^>]*>)*(Claim|Play) on Steam`, "g")))
+    kinds.set(url, label === "Claim" ? "keep" : "weekend");
+  return [...kinds].map(([url, kind]) => ({ url, kind }));
+}
+
+// The end times the email itself gives ("until 21 December at 14:00 UTC"; it leaves out the year).
+function deadlinesIn(html, sentAt) {
+  return [...html.matchAll(/until (\d{1,2} [A-Z][a-z]+) at (\d{2}:\d{2}) UTC/g)].map(([, day, time]) => {
+    const inYear = (year) => Date.parse(`${day} ${year} ${time} UTC`);
+    const year = new Date(sentAt).getUTCFullYear();
+    return inYear(year) < sentAt - 30 * 24 * HOUR ? inYear(year + 1) : inYear(year);
+  });
+}
+
+// Every game in the email must be free right now, in the way the email says, and no end time, the
+// store's or the email's, may be past or near. With several games, one ending is enough to stop.
+function isCurrent(html, free, sentAt, now = Date.now()) {
+  const games = gamesIn(html);
   return (
-    urls.size > 0 &&
-    [...urls].every((url) => live.has(url) && (!live.get(url).endsAt || live.get(url).endsAt - now >= MIN_LEFT))
+    games.length > 0 &&
+    deadlinesIn(html, sentAt).every((end) => end - now >= MIN_LEFT) &&
+    games.every(({ url, kind }) => free.some((g) => g.url === url && g.kind === kind && (!g.endsAt || g.endsAt - now >= MIN_LEFT)))
   );
 }
 
@@ -191,7 +215,7 @@ async function main() {
   if (!joined.length) return console.log("nobody joined since");
 
   const email = await contentOf(mailjet, campaign);
-  const current = isCurrent(email.html, await fetchFree());
+  const current = isCurrent(email.html, await fetchFree(gamesIn(email.html)), Date.parse(campaign.SendStartAt));
   if (!current) {
     console.log("its games are over, or nearly; new people wait for the next campaign");
     if (send) return;
@@ -237,4 +261,4 @@ if (require.main === module)
     process.exit(1);
   });
 
-module.exports = { latestCampaign, isSettled, joinedAfter, isCurrent };
+module.exports = { latestCampaign, isSettled, joinedAfter, gamesIn, isCurrent };
