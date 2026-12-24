@@ -18,8 +18,22 @@
 //     url: "https://store.steampowered.com/app/000000/",
 //     cta: "Wishlist on Steam",           // button text, optional (default "Learn more")
 //   },
-// Valor MMO ran once here, in the Dec 2026 holiday demo roundup.
-const SPONSORS = [];
+const SPONSORS = [
+  // A free extra run for the Epic sponsor: it's in the holiday demo roundup (that doesn't count
+  // as its run) and in the first free-game email that goes out before Jan 7.
+  {
+    from: "2026-12-24",
+    until: "2027-01-06",
+    once: true,
+    name: "Valor MMO",
+    title: "Valor MMO — Face the Ice Colossus",
+    description:
+      "Team up to fight the Ice Colossus, race boats or build a home in a shared medieval world. Play the free pre-alpha on Windows and Linux.",
+    image: "https://epicfreegamesmail.com/img/sponsors/valor-mmo.jpg",
+    url: "https://www.valormmo.com/?utm_content=epic-free-games-mail#download",
+    cta: "Play the free pre-alpha",
+  },
+];
 
 const { readState } = require("./state");
 
