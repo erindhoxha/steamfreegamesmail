@@ -7,6 +7,7 @@ const { readHistory, writeHistory, recentWeekends, recordFound } = require("./hi
 const { readExtras, writeExtras, refreshExtras } = require("./extras");
 const { buildSite } = require("./site");
 const { buildSubject, buildHtml, buildText } = require("./email");
+const { sponsorFor } = require("./sponsor");
 const { createDraft, sendReminder, isUrgent, isExpired, nextDigestAt, requireEnv } = require("./draft-digest");
 
 // Free weekends recur for the same game months apart, so a notified game becomes
@@ -30,11 +31,12 @@ async function draftUrgent(state, now) {
 
   const mailjet = Mailjet.apiConnect(requireEnv("MJ_APIKEY_PUBLIC"), requireEnv("MJ_APIKEY_PRIVATE"));
   const subject = buildSubject(urgent);
+  const sponsor = sponsorFor(new Date(now), state.sponsorsUsed);
   try {
     const id = await createDraft(mailjet, {
       subject,
-      html: buildHtml(urgent),
-      text: buildText(urgent),
+      html: buildHtml(urgent, sponsor),
+      text: buildText(urgent, sponsor),
       games: urgent,
       urgent: true,
     });
@@ -51,6 +53,7 @@ async function draftUrgent(state, now) {
   }
 
   // The urgent draft owns these now, so the 17:00 digest skips them.
+  if (sponsor?.once) state.sponsorsUsed.push(sponsor.key);
   const drafted = new Set(urgent.map(gameKey));
   for (const key of drafted) state.seen[key] = now;
   state.pending = state.pending.filter((g) => !drafted.has(gameKey(g)));
