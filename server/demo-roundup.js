@@ -1,9 +1,11 @@
-// Steam Next Fest roundup: a few free demos in one email. Run by hand during Next Fest
-// (February, June and October). Like the digest it only makes a Mailjet draft plus a
-// test copy, and it doesn't touch the daily queue.
+// Demo roundup: a few free demos in one email. Run by hand during Next Fest (February, June
+// and October) or at another time, like the holidays. Like the digest it only makes a Mailjet
+// draft plus a test copy, and it doesn't touch the daily queue. A `once` sponsor shows in it
+// but isn't marked used, so the next digest still has it.
 //
-//   node server/demo-roundup.js                    top 5 demos from Steam's list
+//   node server/demo-roundup.js                    top 3 demos from Steam's list
 //   DEMO_COUNT=6 node server/demo-roundup.js       how many demos
+//   DEMO_OCCASION=holidays node server/demo-roundup.js  subject and intro (next-fest by default)
 //   DEMO_APPIDS=123,456 node server/demo-roundup.js  hand-picked demo or full game IDs
 //   PREVIEW=true node server/demo-roundup.js       write preview.html, no Mailjet calls
 
@@ -15,9 +17,11 @@ const Mailjet = require("node-mailjet");
 const { fetchDemos } = require("./demos");
 const { buildSubject, buildHtml, buildText } = require("./email");
 const { createDraft, sendReminder, requireEnv } = require("./draft-digest");
+const { readState } = require("./state");
+const { sponsorFor } = require("./sponsor");
 
 async function main() {
-  const limit = Number(process.env.DEMO_COUNT) || 5;
+  const limit = Number(process.env.DEMO_COUNT) || 3;
   const appIds = String(process.env.DEMO_APPIDS || "")
     .split(/[\s,]+/)
     .filter((id) => /^\d+$/.test(id));
@@ -26,10 +30,12 @@ async function main() {
   if (demos.length === 0) throw new Error("no demos found");
 
   const subject = buildSubject(demos);
-  const html = buildHtml(demos);
-  const text = buildText(demos);
+  const sponsor = sponsorFor(new Date(), readState().sponsorsUsed);
+  const html = buildHtml(demos, sponsor);
+  const text = buildText(demos, sponsor);
   console.log(`subject: ${subject}`);
   for (const d of demos) console.log(`  + ${d.title} (${d.url})`);
+  if (sponsor) console.log(`  sponsor: ${sponsor.name || sponsor.title}`);
 
   if (process.env.PREVIEW === "true") {
     const file = path.join(__dirname, "..", "preview.html");

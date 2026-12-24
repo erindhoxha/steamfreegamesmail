@@ -1,6 +1,6 @@
-name: Draft Next Fest demo roundup
+name: Draft demo roundup
 
-# Manual only. Run it during Steam Next Fest (February, June and October).
+# Manual only. Run it during Steam Next Fest (February, June and October), or for the holidays.
 # Creates a Mailjet campaign draft and emails a test copy; nothing reaches subscribers
 # until the draft is sent by hand in Mailjet.
 on:
@@ -8,7 +8,12 @@ on:
     inputs:
       count:
         description: "How many demos"
-        default: "5"
+        default: "3"
+      occasion:
+        description: "Subject and intro: next-fest (during Next Fest) or holidays"
+        type: choice
+        options: [holidays, next-fest]
+        default: holidays
       appids:
         description: "Optional: hand-picked demo or game app IDs, comma separated (overrides Steam's top list)"
         default: ""
@@ -25,6 +30,7 @@ jobs:
       TEST_RECIPIENT: ${{ vars.TEST_RECIPIENT }}
       DEMO_COUNT: ${{ inputs.count }}
       DEMO_APPIDS: ${{ inputs.appids }}
+      DEMO_OCCASION: ${{ inputs.occasion }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

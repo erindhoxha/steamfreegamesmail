@@ -82,8 +82,23 @@ const truncate = (text, max = 170) => {
 
 const allDemos = (games) => games.length > 0 && games.every((g) => g.kind === "demo");
 
+// Wording for a demo roundup, picked with DEMO_OCCASION (the workflow's "occasion" input).
+const DEMO_OCCASIONS = {
+  "next-fest": {
+    subject: (n) => `${n} Steam Next Fest demos worth trying`,
+    title: "Steam Next Fest demos worth trying",
+    intro: "Steam Next Fest is on: hundreds of upcoming games have a free demo. Here are a few worth a look.",
+  },
+  holidays: {
+    subject: (n) => `${n} free Steam demos to try over the holidays`,
+    title: "Free Steam demos to try over the holidays",
+    intro: "A few upcoming games have a free demo on Steam right now. Here are some worth a look over the holidays.",
+  },
+};
+const demoOccasion = () => DEMO_OCCASIONS[process.env.DEMO_OCCASION] || DEMO_OCCASIONS["next-fest"];
+
 function buildSubject(games) {
-  if (allDemos(games)) return `${games.length} Steam Next Fest demos worth trying`;
+  if (allDemos(games)) return demoOccasion().subject(games.length);
   const keep = games.filter((g) => g.kind === "keep");
   if (keep.length === games.length) {
     return keep.length === 1 ? `Free on Steam: ${games[0].title}` : `${keep.length} free Steam games to claim`;
@@ -163,7 +178,8 @@ function sponsorCard(s) {
 
 function heading(games) {
   if (allDemos(games)) {
-    return ["Steam Next Fest demos worth trying", "Steam Next Fest is on: hundreds of upcoming games have a free demo. Here are a few worth a look."];
+    const { title, intro } = demoOccasion();
+    return [title, intro];
   }
   const keep = games.filter((g) => g.kind === "keep").length;
   if (keep === games.length) {
