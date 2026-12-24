@@ -75,6 +75,24 @@ const STYLE = `<style>
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+// Some store descriptions are written in capitals ("MAKE YOUR WAY TO THE TOP…"), which is hard to
+// read in an email. Those (mostly capitals) are put in sentence case; any other description is left
+// as the store has it. The game's own name, common acronyms, Roman numerals and "I" keep their capitals.
+const KEEP_CAPS = ["RPG", "JRPG", "ARPG", "MMO", "MMORPG", "RTS", "FPS", "TPS", "PvP", "PvE", "NPC", "NPCs", "DLC", "VR", "AR", "AI", "UI", "HP", "XP", "2D", "3D", "2.5D", "4K", "HD", "PC", "TV", "USA", "UK", "EU", "WWII", "WWI", "II", "III", "IV", "VI", "VII", "VIII", "IX", "XI", "XII"];
+function readable(text, title = "") {
+  const letters = String(text || "").match(/[A-Za-z]/g) || [];
+  const upper = letters.filter((c) => c >= "A" && c <= "Z").length;
+  if (letters.length < 20 || upper / letters.length < 0.8) return text || "";
+  const keep = new Map(KEEP_CAPS.map((w) => [w.toLowerCase(), w]));
+  const escRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  let out = text
+    .toLowerCase()
+    .replace(/[\p{L}\p{N}'’]+(?:\.\p{L}+)*/gu, (w) => keep.get(w) || w.replace(/^i(?=$|['’])/, "I"))
+    .replace(/(^|[.!?…]\s+|\n\s*)(\p{Ll})/gu, (m, before, c) => before + c.toUpperCase());
+  if (title.trim()) out = out.replace(new RegExp(`(?<![\\p{L}\\p{N}])${escRe(title.trim())}(?![\\p{L}\\p{N}])`, "giu"), title.trim());
+  return out;
+}
+
 const truncate = (text, max = 170) => {
   if (!text || text.length <= max) return text || "";
   return `${text.slice(0, text.lastIndexOf(" ", max)).replace(/[,.;:]$/, "")}…`;
@@ -148,7 +166,7 @@ function gameCard(game) {
         <p style="margin:0 0 10px;">${tag(keep ? "Free to keep" : game.kind === "demo" ? "Free demo" : "Free weekend")}</p>
         ${p(esc(game.title), { cls: "ink", size: 20, color: C.ink, margin: "0 0 4px", extra: "font-weight:700;line-height:1.3;" })}
         ${p(esc(game.note), { cls: "muted", size: 14, color: C.muted, margin: "0 0 12px" })}
-        ${game.description ? p(esc(truncate(game.description)), { margin: "0 0 16px" }) : ""}
+        ${game.description ? p(esc(truncate(readable(game.description, game.title))), { margin: "0 0 16px" }) : ""}
         ${priceLine(game)}
         ${button(href, keep ? "Claim on Steam" : game.kind === "demo" ? "Try the demo" : "Play on Steam")}
       </td></tr>
@@ -248,7 +266,7 @@ function buildHtml(games, sponsor = sponsorFor()) {
 
 function buildText(games, sponsor = sponsorFor()) {
   const block = (g) =>
-    [g.title, g.description, g.kind === "keep" ? `${g.price ? `${g.price} -> ` : ""}Free` : "", g.note, withUtm(g.url)]
+    [g.title, readable(g.description, g.title), g.kind === "keep" ? `${g.price ? `${g.price} -> ` : ""}Free` : "", g.note, withUtm(g.url)]
       .filter(Boolean)
       .join("\n");
   const keep = games.filter((g) => g.kind === "keep").map(block);
@@ -310,4 +328,4 @@ function buildWelcomeText(games) {
   ].join("\n\n");
 }
 
-module.exports = { buildSubject, buildHtml, buildText, buildWelcomeHtml, buildWelcomeText };
+module.exports = { readable, buildSubject, buildHtml, buildText, buildWelcomeHtml, buildWelcomeText };
