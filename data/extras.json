@@ -11,17 +11,6 @@
     "auto": true
   },
   {
-    "appId": "222621",
-    "title": "The Holiday Express",
-    "game": "Train Simulator Classic",
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/222621/header.jpg?t=1796406978",
-    "url": "https://store.steampowered.com/app/222621/",
-    "addedAt": "2026-12-22T11:19:26.239Z",
-    "price": "$6.99",
-    "endsAt": 1799085600000,
-    "auto": true
-  },
-  {
     "appId": "5557680",
     "title": "Avatar Legends: The Fighting Game - Tagah Character Pack",
     "game": "Avatar Legends: The Fighting Game",
@@ -40,6 +29,17 @@
     "url": "https://store.steampowered.com/app/4680240/",
     "addedAt": "2026-12-22T11:19:26.239Z",
     "price": "$5.99",
+    "endsAt": 1799085600000,
+    "auto": true
+  },
+  {
+    "appId": "222621",
+    "title": "The Holiday Express",
+    "game": "Train Simulator Classic",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/222621/header.jpg?t=1796406978",
+    "url": "https://store.steampowered.com/app/222621/",
+    "addedAt": "2026-12-22T11:19:26.239Z",
+    "price": "$6.99",
     "endsAt": 1799085600000,
     "auto": true
   },
