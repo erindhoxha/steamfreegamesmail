@@ -457,7 +457,8 @@ ${
         <p class="mt-1">Steam giveaways often last a day or two. Steam Free Games Mail emails you when one appears.</p>
         <a href="/" class="mt-2 inline-block text-steam-link underline">Sign up for free &rarr;</a>
       </div>
-      <p class="mt-8 text-sm text-steam-muted">Not affiliated with Valve Corporation or Steam. Images from Steam.</p>
+      <p class="mt-8 text-sm text-steam-muted">Free games on Epic, Steam and GOG in one list: <a class="text-steam-link underline" href="https://freegamesmail.com/free-games">Free PC games right now</a>.</p>
+      <p class="mt-2 text-sm text-steam-muted">Not affiliated with Valve Corporation or Steam. Images from Steam.</p>
     </main>
     <script>
       // The menu of older years closes on a click elsewhere or Escape.
