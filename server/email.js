@@ -39,6 +39,7 @@ const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-s
 const SITE_URL = "https://steamfreegamesmail.com";
 const EPIC_URL = "https://epicfreegamesmail.com/?utm_source=sfgm&utm_medium=email&utm_campaign=crosspromo";
 const GOG_URL = "https://gogfreegamesmail.com/?utm_source=sfgm&utm_medium=email&utm_campaign=crosspromo";
+const FGM_URL = "https://freegamesmail.com/?only=roundup&utm_source=sfgm&utm_medium=email&utm_campaign=crosspromo#email"; // signup with only "Any other game" ticked
 const COFFEE_URL = "https://www.buymeacoffee.com/erindhoxha";
 const ADVERTISE_URL = "https://steamfreegamesmail.com/advertise";
 const { sponsorFor } = require("./sponsor");
@@ -211,7 +212,7 @@ function heading(games) {
 
 const psNote = () => `
   <tr><td style="padding:12px 4px 8px;">
-    ${p(`<strong class="ink" style="color:${C.ink};">P.S.</strong> I also run an ${link(EPIC_URL, "Epic version")} that emails you the free Epic Games Store games every Thursday, and a ${link(GOG_URL, "GOG version")} for free GOG games. Sign up if you play there too.`, { margin: "0 0 14px" })}
+    ${p(`<strong class="ink" style="color:${C.ink};">P.S.</strong> I also run an ${link(EPIC_URL, "Epic version")} that emails you the free Epic Games Store games every Thursday, and a ${link(GOG_URL, "GOG version")} for free GOG games. Sign up if you play there too. For free games on itch.io, IndieGala and other stores, there's ${link(FGM_URL, "Free Games Mail")}.`, { margin: "0 0 14px" })}
     ${p(`If these emails save you some money, you can ${link(COFFEE_URL, "buy me a coffee")}. Thanks for reading!`, { margin: "0 0 4px" })}
     ${p("Erind", { cls: "ink", color: C.ink, margin: "0", extra: "font-weight:600;" })}
   </td></tr>`;
@@ -277,7 +278,7 @@ function buildText(games, sponsor = sponsorFor()) {
     weekend.length ? `FREE TO PLAY ON STEAM (you don't keep these)\n\n${weekend.join("\n\n")}` : "",
     demos.length ? `STEAM NEXT FEST DEMOS WORTH TRYING\n\n${demos.join("\n\n")}` : "",
     sponsor ? [`SPONSORED: ${sponsor.title}`, sponsor.description && truncate(sponsor.description), sponsor.url].filter(Boolean).join("\n") : "",
-    `P.S. I also run an Epic version that emails you the free Epic Games Store games every Thursday, and a GOG version for free GOG games:\nEpic: ${EPIC_URL}\nGOG: ${GOG_URL}`,
+    `P.S. I also run an Epic version that emails you the free Epic Games Store games every Thursday, and a GOG version for free GOG games:\nEpic: ${EPIC_URL}\nGOG: ${GOG_URL}\nitch.io, IndieGala and more: ${FGM_URL}`,
     `Buy me a coffee: ${COFFEE_URL}\nErind`,
     "Unsubscribe: [[UNSUB_LINK_EN]]",
     `Advertise in this email: ${ADVERTISE_URL}`,
