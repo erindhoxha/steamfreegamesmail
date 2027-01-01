@@ -38,7 +38,17 @@
     "developer": "Infinity Ward",
     "publisher": "Activision",
     "price": "$19.99",
-    "t": {}
+    "t": {
+      "es": "El juego más esperado del año y la secuela del juego de acción en primera persona número uno en ventas de todos los tiempos, Modern Warfare 2 continúa con la tensión y la acción trepidante enfrentando a los jugadores con una nueva amenaza decidida a situar al mundo al borde del colapso.",
+      "pt-br": "O game mais antecipado do ano e continuação do jogo de tiro em primeira pessoa campeão de vendas de todos os tempos, Modern Warfare2 continua a prender a atenção e a acelerar o coração de seus jogadores enquanto encaram novas ameaças dedicadas a trazer o mundo à beira do colapso.",
+      "de": "Die mit größter Hochspannung erwartete Fortsetzung des meistverkauften FPS-Actionspiel aller Zeiten, Modern Warfare 2 setzt die ergreifende und temporeiche Acton des Vorgängers fort und die Spieler begegnen einer neuen Bedrohung, die die Welt an den Rand des Abgrunds bringt.",
+      "tr": "Yılın en çok beklenilen oyunu ve tüm zamanların en çok satan birinci şahıs aksiyon oyununun devamı; Modern Warfare 2, oyuncuları, dünyayı yıkımın eşiğine getirmeye kendini adamış yeni tehtitlerle karşı karşıya getirerek sürükleyici ve heyecanlandırıcı aksiyona devam ediyor.",
+      "pl": "Najbardziej oczekiwana gra roku i kontynuacja największego bestsellera FPS wszech czasów, Modern Warfare 2 obejmuje kolejne trzymające w napięciu i zapierające dech w piersiach misje. Oto nowe zagrożenie sprowadza świat na krawędź zagłady.",
+      "ru": "Самая ожидаемая игра 2009 года, сиквел к самому популярному экшену от первого лица за всю историю игр, Modern Warfare 2 продолжает захватывающую историю предыдущих частей. На этот раз игроки столкнутся с новой угрозой: полным уничтожением этого мира.",
+      "ar": "",
+      "zh": "一年之中最期待的游戏，史上最畅销的第一人称动作游戏续作 Modern Warfare 2（现代战争 2 ）延续了扣人心弦的故事情节，并将玩家带领到面临崩溃的世界去战胜新的威胁。 Call of Duty®: Modern Warfare 2（使命召唤：现代战争 2）第一次在视频游戏中请来曾经获得奥斯卡金像奖、金球奖、格莱美音乐大奖以及多项大奖的 Hans Zimmer 为游戏配乐。前作使命召唤 4：现代战争®曾经风靡全球，引起全世界的好评。其中包括：“最多玩家在线的视频游戏”，2009 年吉尼斯世界纪录超过 50 个年度游戏大奖，包括最佳电视游戏奖和年度最佳游戏，2007…",
+      "ja": "本年 最も期待されたゲームで、常にベストセラーの一人称アクションゲームの続編である、Modern Warfare 2は、手に汗握る興奮モノのアクションはそのままに、世界を破滅寸前に追い込む新しい脅威にプレイヤーを直面させる。 Call of Duty®: Modern Warfare 2は、アカデミー賞、ゴールデングローブ賞、グラミー賞、トニー賞の受賞歴を誇る著名な作曲家Hans Zimmerのサウンドトラックを、ビデオゲームとしては初めて採用している。本作はほどなくして、世界的に賞賛され、偉業を打ち立てたCall of Duty® 4: Modern Warfare®に次ぐ評価を得た。"
+    }
   },
   "15700": {
     "description": "Selected by the fickle finger of fate, Abe™, floor-waxer first class for RuptureFarms, was catapulted into a life of adventure when he overheard plans by his boss, Molluck the Glukkon™, to turn Abe and his fellow Mudokons into Tasty Treats as part of a last-ditch effort to rescue Molluck's failing meat-packing empire.",
@@ -220,7 +230,11 @@
       "pt-br": "",
       "de": "",
       "tr": "",
-      "pl": ""
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
     }
   },
   "107410": {
@@ -245,7 +259,17 @@
     "developer": "Treyarch",
     "publisher": "Activision",
     "price": "$39.99",
-    "t": {}
+    "t": {
+      "es": "Superando las expectativas de los fans con respecto a esta franquicia que ha batido todos los récords, Call of Duty®: Black Ops 2 lleva a los jugadores a una futura Guerra Fría",
+      "pt-br": "Quebrando as barreiras do que os fãs esperariam da franquia de entretenimento recordista, Call of Duty®: Black Ops II leva os jogadores a um futuro próximo, na Guerra Fria do século XXI, onde a tecnologia e as armas convergiram para criar uma nova geração de guerras.",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "204300": {
     "description": "Use your power, show your might! Play this Multiplayer Online Battle Arena (MOBA) game! AWESOMENAUTS combines 2D platforming with team-based strategy and hero based action. Whether you are a new recruit or an intergalactic legend, play AWESOMENAUTS!",
