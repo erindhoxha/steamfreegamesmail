@@ -389,26 +389,27 @@ function render(page, pages, now, info, years) {
 
 // ---- The home page ------------------------------------------------------------------------
 
-const listOf = (names) => (names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0] || "");
-const DEFAULT_DESCRIPTION = "See which Steam games are free right now, and get an email when a paid Steam game is free to keep. Giveaways often last only a day or two.";
+const i18n = require("./i18n");
 
 // The home page's description names what's free now, so search results show it, and structured
 // data tells search engines each game to keep is free (a $0 offer) until when. Free weekends are
 // named but aren't offers: you don't keep the game. structuredData is "" when nothing is free to keep.
-function homeHead(live) {
+function homeHead(live, lang = "en") {
   const { ends } = site();
+  const t = i18n.LANGS[lang];
   const keep = live.filter((g) => g.kind === "keep");
   const weekends = live.filter((g) => g.kind === "weekend");
   const until = keep.find((g) => g.endsAt)?.endsAt;
+  const day = (ms) => (lang === "en" ? ends(ms).split(",")[0] : i18n.dayIn(lang, ms));
   const parts = [];
-  if (keep.length) parts.push(`Free to keep on Steam right now: ${listOf(keep.map((g) => clean(g.title)))}${until ? `, until ${ends(until).split(",")[0]}` : ""}.`);
-  if (weekends.length) parts.push(`Free to play this weekend: ${listOf(weekends.slice(0, 3).map((g) => clean(g.title)))}${weekends.length > 3 ? ` and ${weekends.length - 3} more` : ""}.`);
-  const description = parts.length ? `${parts.join(" ")} Get an email when a paid Steam game is free to keep.` : DEFAULT_DESCRIPTION;
+  if (keep.length) parts.push(t.keepNow(i18n.and(keep.map((g) => clean(g.title)), t.and), until ? day(until) : ""));
+  if (weekends.length) parts.push(t.weekendNow(i18n.and(weekends.slice(0, 3).map((g) => clean(g.title)), t.and), weekends.length > 3 ? weekends.length - 3 : 0));
+  const description = parts.length ? `${parts.join(" ")} ${t.tail}` : t.defaultDescription;
   if (!keep.length) return { description, structuredData: "" };
   const data = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Free to keep on Steam right now",
+    name: t.listName,
     numberOfItems: keep.length,
     itemListElement: keep.map((g, i) => ({
       "@type": "ListItem",
@@ -437,22 +438,25 @@ function homeHead(live) {
 // On the home page: the games free most often, linking to their pages, so search engines reach
 // them from there. The same panel as "Latest free games" (site.js), so no new CSS classes.
 const TOP = 8;
-function repeatLinks(games) {
+function repeatLinks(games, lang = "en") {
   const { esc } = site();
+  const t = i18n.LANGS[lang];
+  // "2 giveaways and 3 free weekends" in the page's language.
+  const counts = (list) => i18n.and([count(list, "keep") && t.keeps(count(list, "keep")), count(list, "weekend") && t.weekends(count(list, "weekend"))].filter(Boolean), t.and);
   const top = [...gamePages(games).values()]
     .sort((a, b) => b.giveaways.length - a.giveaways.length || b.giveaways[0].firstSeen.localeCompare(a.giveaways[0].firstSeen))
     .slice(0, TOP);
   if (!top.length) return "";
   return `
           <div class="mt-6 w-full md:max-w-md">
-            <h3 class="font-bold text-steam-ink">Free more than once</h3>
-            <p class="text-sm text-steam-muted">Steam gives some games away, or a free weekend, again and again.</p>
+            <h3 class="font-bold text-steam-ink">${esc(t.repeatsTitle)}</h3>
+            <p class="text-sm text-steam-muted">${esc(t.repeatsText)}</p>
             <ul class="mt-3 divide-y divide-white/5 overflow-hidden rounded-xl border border-steam-panel bg-[#1d2c3d]">${top
               .map((p) => `
               <li><a href="${p.path}" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#233649]">
                 <span class="min-w-0 flex-1">
                   <span class="block truncate font-semibold text-steam-ink transition-colors group-hover:text-steam-link">${esc(clean(p.title))}</span>
-                  <span class="block truncate text-sm text-steam-muted">${esc(tally(p.giveaways))}</span>
+                  <span class="block truncate text-sm text-steam-muted">${esc(counts(p.giveaways))}</span>
                 </span>
               </a></li>`)
               .join("")}

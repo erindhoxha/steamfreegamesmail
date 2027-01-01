@@ -17,6 +17,7 @@ const { readHistory, dayOf } = require("./history");
 const { readExtras, shownExtras } = require("./extras");
 const { buildWelcomeHtml, buildWelcomeText } = require("./email");
 const gamePages = require("./game-pages");
+const i18n = require("./i18n");
 
 const DOCS = path.join(__dirname, "..", "docs");
 const SITE = "https://steamfreegamesmail.com";
@@ -93,15 +94,23 @@ const thumb = (g, size) => {
 const BUTTON =
   "mt-4 inline-flex items-center gap-2 rounded-md border border-steam-panel bg-steam-header/60 px-4 py-2 font-semibold text-steam-ink hover:border-steam-link hover:bg-steam-panel/60";
 
+// Words for the pages in other languages (i18n.js); English is the same words as before.
+const T = (lang) => i18n.LANGS[lang];
+const localTimeIn = (ms, lang) => (lang === "en" ? localTime(ms) : `<time datetime="${new Date(ms).toISOString()}" data-local>${i18n.endsIn(lang, ms)}</time>`);
+const dayIn = (ms, lang) => (lang === "en" ? ends(ms).split(",")[0] : i18n.dayIn(lang, ms));
+const seenLang = (g, lang) => (lang === "en" ? seen(g) : i18n.seenIn(lang, g));
+const arrowFor = (lang) => (T(lang).dir === "rtl" ? "&larr;" : "&rarr;");
+
 // In the corner of the game's card. What it sends; docs/share.js opens the share menu.
-function shareButton(g) {
-  const until = g.endsAt ? `until ${ends(g.endsAt).split(",")[0]}` : "right now";
-  return `<button type="button" data-share="${esc(`${g.title} is free to ${g.kind === "keep" ? "keep" : "play"} on Steam ${until}.`)}" data-url="${SITE}/?utm_source=share" aria-label="Share ${esc(g.title)}" hidden class="text-steam-ink"></button>`;
+function shareButton(g, lang = "en") {
+  const text = T(lang).share(g.title, g.kind === "keep", g.endsAt ? dayIn(g.endsAt, lang) : "");
+  return `<button type="button" data-share="${esc(text)}" data-url="${SITE}${T(lang).prefix}/?utm_source=share" aria-label="Share ${esc(g.title)}" hidden class="text-steam-ink"></button>`;
 }
 
-function homeRow(g) {
-  const label = g.kind === "keep" ? "Claim" : "Play";
-  const detail = g.endsAt ? `Until ${localTime(g.endsAt)}` : "For a limited time";
+function homeRow(g, lang = "en") {
+  const t = T(lang);
+  const label = g.kind === "keep" ? t.claim : t.play;
+  const detail = g.endsAt ? t.untilLong(localTimeIn(g.endsAt, lang)) : esc(t.limited);
   return `
           <div class="relative mt-4 w-full md:max-w-md">
           <a href="${esc(g.url)}" target="_blank" rel="noopener" class="group flex w-full items-center gap-4 rounded-lg border border-steam-panel bg-steam-header/60 p-3 hover:border-steam-link">
@@ -109,39 +118,42 @@ function homeRow(g) {
             <span class="min-w-0 flex-1">
               <span class="block truncate font-bold text-steam-ink" style="padding-right: 28px">${esc(g.title)}</span>
               <span class="block text-sm text-steam-muted">${detail}</span>
-              <span class="flex text-sm"><span>${g.kind === "keep" && g.price ? `<span class="text-steam-muted line-through">${esc(g.price)}</span>&nbsp; ` : ""}<strong class="text-steam-ink">${LABEL[g.kind] || "Free"}</strong></span><span class="hidden shrink-0 font-semibold text-steam-link group-hover:underline sm:inline" style="margin-left: auto">${label} &rarr;</span></span>
+              <span class="flex text-sm"><span>${g.kind === "keep" && g.price ? `<span class="text-steam-muted line-through">${esc(i18n.priceIn(lang, g.price))}</span>&nbsp; ` : ""}<strong class="text-steam-ink">${esc(t.label[g.kind] || t.free)}</strong></span><span class="hidden shrink-0 font-semibold text-steam-link group-hover:underline sm:inline" style="margin-left: auto">${esc(label)} ${arrowFor(lang)}</span></span>
             </span>
           </a>
-          ${shareButton(g)}
+          ${shareButton(g, lang)}
           </div>`;
 }
 
 // Where a free game would be, when there's none.
-const emptyCard = () => `
+const emptyCard = (lang = "en") => `
           <div class="mt-4 w-full rounded-lg border border-dashed border-steam-muted/30 px-5 py-6 text-center md:max-w-md">
             <svg width="26" height="26" class="mx-auto text-steam-link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M3.5 8.5h17v4h-17zM5 12.5h14v8H5zM12 8.5v12M12 8.5C9 8.5 7 7.3 7 5.6 7 4.500 7.900 3.500 9 3.500c1.800 0 3 2.200 3 5 0-2.800 1.200-5 3-5 1.100 0 2 1 2 2.100 0 1.700-2 2.900-5 2.900z" /></svg>
-            <p class="mt-2 font-bold text-steam-ink">Nothing free right now</p>
-            <p class="mx-auto mt-0.5 max-w-[360px] text-sm text-steam-muted">The next free Steam game will show up here. They start at random and often last only a day or two.</p>
+            <p class="mt-2 font-bold text-steam-ink">${esc(T(lang).nothing)}</p>
+            <p class="mx-auto mt-0.5 max-w-[360px] text-sm text-steam-muted">${esc(T(lang).nothingText)}</p>
           </div>`;
 
 // The latest games that are over, so the home page shows something even when nothing is free. This
 // month's, topped up with earlier ones to at least 4; games to keep come before free weekends.
-function latestGames(games, now) {
+function latestGames(games, now, lang = "en") {
+  const t = T(lang);
   const over = games.filter((g) => g.kind !== "demo" && !isLive(g, now));
   const month = over.filter((g) => monthOf(g) === dayOf(now).slice(0, 7));
   const picked = (month.length >= 4 ? month.sort((a, b) => (a.kind === "keep" ? 0 : 1) - (b.kind === "keep" ? 0 : 1)) : over).slice(0, month.length >= 4 ? 5 : 4);
   if (!picked.length) return "";
+  // "Dec 4 – 7" without the year, in English; the other languages keep theirs.
+  const when = (g) => (lang === "en" ? seen(g).replace(/, \d{4}$/, "").replace(/^(\w+) (\d+) – \1 /, "$1 $2 – ") : seenLang(g, lang));
   return `
           <div class="mt-6 w-full md:max-w-md">
-            <h3 class="font-bold text-steam-ink">Latest free games</h3>
-            <p class="text-sm text-steam-muted">These are over. Sign up and you won't miss the next one.</p>
+            <h3 class="font-bold text-steam-ink">${esc(t.latestTitle)}</h3>
+            <p class="text-sm text-steam-muted">${esc(t.latestText)}</p>
             <ul class="mt-3 divide-y divide-white/5 overflow-hidden rounded-xl border border-steam-panel bg-[#1d2c3d]">${picked
               .map((g) => `
               <li><a href="${esc(g.url)}" target="_blank" rel="noopener" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#233649]">
                 ${thumb(g, "h-[45px] w-[96px]")}
                 <span class="min-w-0 flex-1">
                   <span class="block truncate font-semibold text-steam-ink transition-colors group-hover:text-steam-link">${esc(g.title)}</span>
-                  <span class="block truncate text-sm text-steam-muted">${LABEL[g.kind]} · ${esc(seen(g).replace(/, \d{4}$/, "").replace(/^(\w+) (\d+) – \1 /, "$1 $2 – "))}</span>
+                  <span class="block truncate text-sm text-steam-muted">${esc(t.label[g.kind])} · ${esc(when(g))}</span>
                 </span>
               </a></li>`)
               .join("")}
@@ -150,46 +162,48 @@ function latestGames(games, now) {
 }
 
 // One free add-on (extras.js): its name without the game's, the game it needs, and what it costs otherwise.
-function extraRow(e) {
+function extraRow(e, lang = "en") {
+  const t = T(lang);
   const rest = e.game && e.title.toLowerCase().startsWith(e.game.toLowerCase()) ? e.title.slice(e.game.length).replace(/^\s*[-–—:]+\s*/, "").trim() : "";
-  const price = e.price ? `<span class="text-steam-muted line-through">${esc(e.price)}</span>&nbsp; ` : "";
-  const until = e.endsAt ? `<span class="block text-steam-muted">until <time datetime="${new Date(e.endsAt).toISOString()}" data-local="day">${ends(e.endsAt).split(",")[0]}</time></span>` : "";
+  const price = e.price ? `<span class="text-steam-muted line-through">${esc(i18n.priceIn(lang, e.price))}</span>&nbsp; ` : "";
+  const until = e.endsAt ? `<span class="block text-steam-muted">${t.until(`<time datetime="${new Date(e.endsAt).toISOString()}" data-local="day">${dayIn(e.endsAt, lang)}</time>`)}</span>` : "";
   return `
               <li><a href="${esc(e.url)}" target="_blank" rel="noopener" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#233649]">
                 ${thumb(e, "h-[45px] w-[96px]")}
                 <span class="min-w-0 flex-1">
                   <span class="block truncate font-semibold text-steam-ink transition-colors group-hover:text-steam-link">${esc(rest || e.title)}</span>
-                  <span class="block text-sm text-steam-muted">${e.game ? `Needs ${esc(e.game)}` : "Add-on"}</span>
+                  <span class="block text-sm text-steam-muted">${e.game ? esc(t.needs(e.game)) : esc(t.addon)}</span>
                 </span>
-                <span class="shrink-0 whitespace-nowrap text-sm" style="text-align: right">${price}<strong class="text-steam-ink">Free</strong>${until}</span>
+                <span class="shrink-0 whitespace-nowrap text-sm" style="text-align: right">${price}<strong class="text-steam-ink">${esc(t.free)}</strong>${until}</span>
               </a></li>`;
 }
 
 const HOME_EXTRAS = 3;
-const EXTRAS_NOTE = "Add-ons for games you already have, free for a limited time.";
 
 // No section when there are none. The rest are on the list page.
-function homeExtras(extras) {
+function homeExtras(extras, lang = "en") {
   if (!extras.length) return "";
+  const t = T(lang);
   const more = extras.length - HOME_EXTRAS;
   return `
           <div class="mt-6 w-full md:max-w-md">
-            <h3 class="font-bold text-steam-ink">Free extras</h3>
-            <p class="text-sm text-steam-muted">${EXTRAS_NOTE}</p>
-            <ul class="mt-3 divide-y divide-white/5 overflow-hidden rounded-xl border border-steam-panel bg-[#1d2c3d]">${extras.slice(0, HOME_EXTRAS).map(extraRow).join("")}
+            <h3 class="font-bold text-steam-ink">${esc(t.extrasShort)}</h3>
+            <p class="text-sm text-steam-muted">${esc(t.extrasNote)}</p>
+            <ul class="mt-3 divide-y divide-white/5 overflow-hidden rounded-xl border border-steam-panel bg-[#1d2c3d]">${extras.slice(0, HOME_EXTRAS).map((e) => extraRow(e, lang)).join("")}
             </ul>${more > 0 ? `
-            <a href="/free-games#extras" class="mt-2 inline-block text-sm text-steam-link underline">${more} more free ${more === 1 ? "extra" : "extras"} &rarr;</a>` : ""}
+            <a href="${t.prefix}/free-games#extras" class="mt-2 inline-block text-sm text-steam-link underline">${esc(t.moreExtras(more))} ${arrowFor(lang)}</a>` : ""}
           </div>`;
 }
 
 // On the list page: one closed row, so it doesn't push the games down. The link above opens it.
-function listExtras(extras) {
+function listExtras(extras, lang = "en") {
   if (!extras.length) return "";
+  const t = T(lang);
   return `
       <details id="extras" class="month mt-4 overflow-hidden rounded-xl border border-steam-panel bg-[#1d2c3d]" style="scroll-margin-top: 84px">
-        <summary class="flex items-baseline gap-3 bg-[#223548]/40 px-4 py-3 text-[15px] font-bold text-steam-ink"><span>Free extras right now</span><span class="count">${extras.length}</span></summary>
-        <p class="px-4 py-2.5 text-sm text-steam-muted">${EXTRAS_NOTE}</p>
-        <ul>${extras.map(extraRow).join("")}
+        <summary class="flex items-baseline gap-3 bg-[#223548]/40 px-4 py-3 text-[15px] font-bold text-steam-ink"><span>${esc(t.extrasTitle)}</span><span class="count">${extras.length}</span></summary>
+        <p class="px-4 py-2.5 text-sm text-steam-muted">${esc(t.extrasNote)}</p>
+        <ul>${extras.map((e) => extraRow(e, lang)).join("")}
         </ul>
       </details>
       <script>if (location.hash === "#extras") document.getElementById("extras").open = true;</script>${TIMES_SCRIPT}`;
@@ -201,20 +215,21 @@ const TIMES_SCRIPT = `
           <script src="/times.js" defer></script>`;
 
 // games: every game, for the latest ones. withRepeats: the home page also links to the games free most often.
-function renderHome(history, now, games, extras = [], withRepeats = false) {
+function renderHome(history, now, games, extras = [], withRepeats = false, lang = "en") {
+  const t = T(lang);
   const live = history
     .filter((g) => isLive(g, now))
     .sort(
       (a, b) => (a.kind === "keep" ? 0 : 1) - (b.kind === "keep" ? 0 : 1) || b.firstSeen.localeCompare(a.firstSeen),
     );
   const body = live.length
-    ? live.map(homeRow).join("")
-    : emptyCard();
+    ? live.map((g) => homeRow(g, lang)).join("")
+    : emptyCard(lang);
   return `<!-- free-now:start (generated by server/site.js, don't edit by hand) -->
         <div>
-          <h2 class="text-xl font-bold text-steam-ink">Steam free games right now</h2>
-          <p class="mt-1 text-sm text-steam-muted">Checked every 30 minutes.</p>${body}${live.length ? SHARE_SCRIPT : ""}${TIMES_SCRIPT}${homeExtras(extras)}${latestGames(games, now)}${withRepeats ? gamePages.repeatLinks(games) : ""}
-          <a href="/free-games" class="${BUTTON}">Every free game we've found <span aria-hidden="true">&rarr;</span></a>
+          <h2 class="text-xl font-bold text-steam-ink">${esc(t.nowTitle)}</h2>
+          <p class="mt-1 text-sm text-steam-muted">${esc(t.checked)}</p>${body}${live.length ? SHARE_SCRIPT : ""}${TIMES_SCRIPT}${homeExtras(extras, lang)}${latestGames(games, now, lang)}${withRepeats ? gamePages.repeatLinks(games, lang) : ""}
+          <a href="${t.prefix}/free-games" class="${BUTTON}">${esc(t.everyGame)} <span aria-hidden="true">${arrowFor(lang)}</span></a>
         </div>
         <!-- free-now:end -->`;
 }
@@ -226,7 +241,8 @@ const KIND_HEADING = { keep: "Free to keep", weekend: "Free weekends", demo: "Fr
 const byKind = (list) => Object.keys(KIND_HEADING).map((kind) => [kind, list.filter((g) => g.kind === kind)]).filter(([, games]) => games.length);
 
 // A past offer of a game with its own page links there; one that's free now links to Steam.
-function listRow(g, now, pages) {
+function listRow(g, now, pages, lang = "en") {
+  const t = T(lang);
   const live = isLive(g, now);
   const page = !live && pages?.get(g.appId);
   const link = page ? `href="${page.path}"` : `href="${esc(g.url)}" target="_blank" rel="noopener"`;
@@ -235,8 +251,8 @@ function listRow(g, now, pages) {
               <a class="flex items-center gap-4 px-4 py-2.5" ${link}>
                 ${thumb(g, "h-[45px] w-[96px]")}
                 <span class="min-w-0 flex-1">
-                  <span class="name block font-semibold text-steam-ink">${esc(g.title)}${live ? ` <span class="ml-1 whitespace-nowrap rounded border border-steam-link px-1.5 text-xs font-semibold text-steam-link">Free now</span>` : ""}</span>
-                  <span class="block text-sm text-steam-muted">${esc(seen(g))}${g.kind === "keep" && g.price ? ` · normally ${esc(g.price)}` : ""}</span>
+                  <span class="name block font-semibold text-steam-ink">${t.dir === "rtl" ? `<bdi>${esc(g.title)}</bdi>` : esc(g.title)}${live ? ` <span class="ml-1 whitespace-nowrap rounded border border-steam-link px-1.5 text-xs font-semibold text-steam-link">${esc(t.freeNow)}</span>` : ""}</span>
+                  <span class="block text-sm text-steam-muted">${esc(seenLang(g, lang))}${g.kind === "keep" && g.price ? ` · ${esc(t.normally(i18n.priceIn(lang, g.price)))}` : ""}</span>
                 </span>
                 <span class="go text-steam-muted" aria-hidden="true">&rarr;</span>
               </a>
@@ -246,7 +262,8 @@ function listRow(g, now, pages) {
 // Structured data for the list page: a collection page within the site, and a breadcrumb trail
 // (Home > Free games) that Google can show in search results. "<" is escaped so a game name can't
 // close the script tag.
-function structuredData(url, name, description, year) {
+function structuredData(url, name, description, year, lang = "en") {
+  const t = T(lang);
   const data = {
     "@context": "https://schema.org",
     "@graph": [
@@ -256,7 +273,7 @@ function structuredData(url, name, description, year) {
         url,
         name,
         description,
-        inLanguage: "en",
+        inLanguage: t.hreflang,
         isPartOf: { "@id": `${SITE}/#website` },
         breadcrumb: { "@id": `${url}#breadcrumb` },
       },
@@ -264,8 +281,8 @@ function structuredData(url, name, description, year) {
         "@type": "BreadcrumbList",
         "@id": `${url}#breadcrumb`,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
-          { "@type": "ListItem", position: 2, name: "Free games", item: `${SITE}/free-games` },
+          { "@type": "ListItem", position: 1, name: t.homeCrumb, item: `${SITE}${t.prefix}/` },
+          { "@type": "ListItem", position: 2, name: t.freeGames, item: `${SITE}${t.prefix}/free-games` },
           ...(year ? [{ "@type": "ListItem", position: 3, name: year, item: url }] : []),
         ],
       },
@@ -285,7 +302,8 @@ const yearsOf = (games) => [...new Set(games.map(yearOf))];
 const TAB_YEARS = 4; // years with their own tab; the older ones are in a menu
 
 // One year's page, or without a year the main page with the latest months.
-function renderList(games, now, year, extras = []) {
+function renderList(games, now, year, extras = [], lang = "en") {
+  const t = T(lang);
   const years = yearsOf(games);
   const pages = gamePages.gamePages(games);
   const latest = [...new Set(games.map(monthOf))].slice(0, LATEST_MONTHS);
@@ -298,24 +316,19 @@ function renderList(games, now, year, extras = []) {
   // Free now first within each month; the rest keep their order (newest first).
   for (const list of months.values()) list.sort((a, b) => isLive(b, now) - isLive(a, now));
   const firstYear = years[years.length - 1] || "";
-  const updated = new Date(now).toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  });
+  const updated = i18n.longDate(lang, now);
 
   const sections = [...months.entries()]
     .map(
       ([key, list]) => `
         <details class="month mt-4 overflow-hidden rounded-xl border border-steam-panel bg-[#1d2c3d]" open>
           <summary class="flex items-baseline gap-3 bg-[#223548]/40 px-4 py-3 text-[15px] font-bold text-steam-ink">
-            <span>${MONTHS[Number(key.slice(5, 7)) - 1]} ${key.slice(0, 4)}</span>
-            <span class="count">${list.length} ${list.length === 1 ? "game" : "games"}</span>
+            <span>${lang === "en" ? `${MONTHS[Number(key.slice(5, 7)) - 1]} ${key.slice(0, 4)}` : esc(i18n.monthName(lang, key))}</span>
+            <span class="count">${esc(t.games(list.length))}</span>
           </summary>
 ${byKind(list)
-            .map(([kind, games]) => `          <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>${KIND_HEADING[kind]}</span><span class="count">${games.length}</span></h3>
-          <ul>${games.map((g) => listRow(g, now, pages)).join("")}
+            .map(([kind, games]) => `          <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>${esc(t.heading[kind])}</span><span class="count">${games.length}</span></h3>
+          <ul>${games.map((g) => listRow(g, now, pages, lang)).join("")}
           </ul>`)
             .join("\n")}
         </details>`,
@@ -323,36 +336,34 @@ ${byKind(list)
     .join("");
 
   // Tabs for the newest years and a menu for the rest, the same as on the Epic site.
-  const yearLink = (href, label, current) => `<a href="${href}"${current ? ' aria-current="page"' : ""}>${label}</a>`;
+  const yearLink = (href, label, current) => `<a href="${t.prefix}${href}"${current ? ' aria-current="page"' : ""}>${label}</a>`;
   const older = years.slice(TAB_YEARS);
   const yearLinks = [
-    yearLink("/free-games", "Latest", !year),
+    yearLink("/free-games", esc(t.latest), !year),
     ...years.slice(0, TAB_YEARS).map((y) => yearLink(yearPath(y), y, y === year)),
     older.length
-      ? `<details><summary${older.includes(year) ? ' class="current"' : ""}>${older.includes(year) ? year : "Older"}</summary><div>${older.map((y) => yearLink(yearPath(y), y, y === year)).join("")}</div></details>`
+      ? `<details><summary${older.includes(year) ? ' class="current"' : ""}>${older.includes(year) ? year : esc(t.older)}</summary><div>${older.map((y) => yearLink(yearPath(y), y, y === year)).join("")}</div></details>`
       : "",
   ].join("\n        ");
 
   const soFar = year === years[0] ? " so far" : "";
-  const count = `${shown.length} ${shown.length === 1 ? "game" : "games"}`;
-  const url = `${SITE}${year ? yearPath(year) : "/free-games"}`;
-  const title = year
-    ? `Free Steam Games ${year}: List of Past Giveaways by Month`
-    : "Free Steam Games List & History: Every Past Giveaway by Year";
-  const description = year
-    ? `${count} we know of that ${shown.length === 1 ? "was" : "were"} free on Steam in ${year}${soFar}, month by month, with the dates of each giveaway.`
-    : `The full history of paid Steam games that were free, with dates, and a list for every year since ${firstYear}: ${games.length} games in all. Updated when a new one appears.`;
-  const h1 = year ? `Free Steam games in ${year}` : "Free Steam games list and history";
+  const count = t.games(shown.length);
+  const path = year ? yearPath(year) : "/free-games";
+  const url = `${SITE}${t.prefix}${path}`;
+  const title = year ? t.titleYear(year) : t.titleAll;
+  const description = year ? t.descYear(year, count, !!soFar) : t.descAll(firstYear, games.length);
+  const h1 = year ? t.h1Year(year) : t.h1All;
 
   return `<!DOCTYPE html>
 <!-- Generated by server/site.js from data/history.json and data/past.json. Edit those, not this file. -->
-<html lang="en">
+<html lang="${t.hreflang}"${t.dir === "rtl" ? ' dir="rtl"' : ""}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}" />
     <link rel="canonical" href="${url}" />
+    ${i18n.alternates(SITE, path)}
     <meta name="robots" content="${year && shown.length < MIN_INDEXED ? "noindex" : "index"}, follow" />
     <meta name="theme-color" content="#171a21" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -363,9 +374,10 @@ ${byKind(list)
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=${cssVersion()}" rel="stylesheet" />
+    <link href="/styles/lang-menu.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Steam Free Games Mail" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content="${t.og}" />
     <meta property="og:url" content="${url}" />
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
@@ -417,54 +429,62 @@ ${byKind(list)
       .month a:hover .name, .month a:hover .go { color: #66c0f4; }
       .month a:hover .go { transform: translateX(3px); }
       @media (prefers-reduced-motion: reduce) { .month *, .month::details-content, .month summary::after { transition: none; } }
+      /* Arabic is written right to left: mirror what points or sits on one side. */
+      [dir="rtl"] .go { transform: scaleX(-1); }
+      [dir="rtl"] .month a:hover .go { transform: scaleX(-1) translateX(3px); }
+      [dir="rtl"] .years > a:first-child { padding-left: 14px; padding-right: 2px; }
+      [dir="rtl"] .years details { margin-left: 0; margin-right: auto; }
+      [dir="rtl"] .years details > div { right: auto; left: 0; }
+      [dir="rtl"] .month summary::after { margin: 0 6px 0 4px; }
     </style>
-    ${structuredData(url, title, description, year)}
+    ${structuredData(url, title, description, year, lang)}
   </head>
   <body class="bg-steam-bg text-steam-text overflow-x-hidden">
     <nav class="border-b border-steam-panel/60 bg-steam-header/40 text-[15px] font-semibold max-[360px]:text-sm" aria-label="Main">
       <div class="mx-auto flex h-16 max-w-screen-sm items-center justify-between gap-3 px-4 max-[360px]:gap-2 max-[360px]:px-3">
-        <a href="/" class="flex items-center gap-2 whitespace-nowrap rounded-md font-bold text-steam-ink outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link"><img src="/favicon.svg" alt="" width="24" height="24" class="h-6 w-6 flex-none" /><span class="max-[560px]:sr-only">Steam Free Games Mail</span></a>
+        <a href="${t.prefix}/" class="flex items-center gap-2 whitespace-nowrap rounded-md font-bold text-steam-ink outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link"><img src="/favicon.svg" alt="" width="24" height="24" class="h-6 w-6 flex-none" /><span class="max-[560px]:sr-only">Steam Free Games Mail</span></a>
         <div class="flex items-center gap-1 max-[360px]:gap-0">
-          <a href="/free-games"${year ? "" : ' aria-current="page"'} class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link max-[560px]:px-2 max-[360px]:px-1.5 bg-steam-panel text-steam-ink">All free games</a>
-          <a href="/advertise" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link max-[560px]:px-2 max-[360px]:px-1.5 hover:bg-steam-panel hover:text-steam-ink">Advertise</a>
-          <a href="/#subscribe" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link max-[560px]:px-2 max-[360px]:px-1.5 ml-1 bg-steam-buy text-white hover:bg-[#4c690d]">Subscribe</a>
+          <a href="${t.prefix}/free-games"${year ? "" : ' aria-current="page"'} class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link max-[560px]:px-2 max-[360px]:px-1.5 bg-steam-panel text-steam-ink">${esc(t.navAll)}</a>
+          <a href="/advertise" class="site-nav-advertise rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link max-[560px]:px-2 max-[360px]:px-1.5 hover:bg-steam-panel hover:text-steam-ink">${esc(t.navAdvertise)}</a>
+          <a href="${t.prefix}/#subscribe" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link max-[560px]:px-2 max-[360px]:px-1.5 ml-1 bg-steam-buy text-white hover:bg-[#4c690d]">${esc(t.navSubscribe)}</a>
+          ${i18n.switcher(path, lang)}
         </div>
       </div>
     </nav>
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-steam-ink">${h1}</h1>
       <p class="mt-3">
-        Paid games that were free to keep, and free weekends where you could play for free for a few days.
-        ${year ? `${count} in ${year}${soFar}, month by month.` : `These are the latest. Pick a year for older ones: ${games.length} games in all, back to ${firstYear}.`}
+        ${esc(t.intro)}
+        ${esc(year ? t.introYear(count, year, !!soFar) : t.introAll(games.length, firstYear))}
       </p>
 ${
         year && year < "2026"
           ? ""
           : `      <p class="mt-2">
-        Since November 2026 the dates are when our 30-minute check first and last saw each offer.
+        ${esc(t.since)}
       </p>
 `
-      }      <p class="mt-2 text-sm text-steam-muted">Updated ${updated}</p>
-      <nav class="years" aria-label="Free games by year">
+      }      <p class="mt-2 text-sm text-steam-muted">${esc(t.updated(updated))}</p>
+      <nav class="years" aria-label="${esc(t.byYear)}">
         ${yearLinks}
       </nav>
 
       <div class="sticky top-0 z-10 -mx-4 mb-2 mt-3 border-b border-steam-panel bg-steam-bg px-4 py-3">
-        <input id="q" type="search" placeholder="Search all ${games.length} games" aria-label="Search games from every year"
+        <input id="q" type="search" placeholder="${esc(t.search(games.length))}" aria-label="${esc(t.searchLabel)}"
           class="h-10 w-full rounded-lg border border-steam-panel bg-steam-header/60 px-3 text-steam-ink placeholder:text-steam-muted focus:border-steam-link focus:outline-none" />
       </div>
       <p id="empty" class="text-steam-muted" role="status" hidden></p>
       <ul id="results" hidden></ul>
-      <div id="list">${year ? "" : listExtras(extras)}${sections}
+      <div id="list">${year ? "" : listExtras(extras, lang)}${sections}
       </div>
 
       <div class="mt-10 rounded-lg border border-steam-panel p-5">
-        <p class="font-bold text-steam-ink">Want the next one in your inbox?</p>
-        <p class="mt-1">Steam giveaways often last a day or two. Steam Free Games Mail emails you when one appears.</p>
-        <a href="/" class="mt-2 inline-block text-steam-link underline">Sign up for free &rarr;</a>
+        <p class="font-bold text-steam-ink">${esc(t.signupTitle)}</p>
+        <p class="mt-1">${esc(t.signupText)}</p>
+        <a href="${t.prefix}/#subscribe" class="mt-2 inline-block text-steam-link underline">${esc(t.signupLink)} ${arrowFor(lang)}</a>
       </div>
-      <p class="mt-8 text-sm text-steam-muted">Free games on Epic, Steam and GOG in one list: <a class="text-steam-link underline" href="https://freegamesmail.com/free-games">Free PC games right now</a>.</p>
-      <p class="mt-2 text-sm text-steam-muted">Not affiliated with Valve Corporation or Steam. Images from Steam.</p>
+      <p class="mt-8 text-sm text-steam-muted">${esc(t.footerLead)} <a class="text-steam-link underline" href="https://freegamesmail.com/free-games">${esc(t.footerLink)}</a>.</p>
+      <p class="mt-2 text-sm text-steam-muted">${esc(t.credits)}</p>
     </main>
     <script>
       // The menu of older years closes on a click elsewhere or Escape.
@@ -516,10 +536,10 @@ ${
           var found = games.filter(function (g) { return g.title.toLowerCase().indexOf(term) !== -1; });
           results.textContent = "";
           found.forEach(function (g) { results.appendChild(row(g)); });
-          say(found.length ? "" : "No games match that search.");
+          say(found.length ? "" : ${JSON.stringify(t.noMatch)});
         }).catch(function () {
           results.textContent = "";
-          say("Search isn't working right now. Please try again.");
+          say(${JSON.stringify(t.searchBroken)});
         });
       }
       q.addEventListener("focus", function () { load().catch(function () {}); });
@@ -572,6 +592,17 @@ function buildSite(now = Date.now()) {
     const changed = writeIfChanged(path.join(DOCS, `${yearPath(year)}.html`), renderList(games, now, year));
     if (games.filter((g) => yearOf(g) === year).length >= MIN_INDEXED) pages[yearPath(year)] = changed;
   }
+  // The same pages in other languages, in a folder each (docs/es/free-games.html and so on).
+  for (const lang of i18n.CODES.filter((c) => c !== "en")) {
+    const { prefix } = i18n.LANGS[lang];
+    const dir = path.join(DOCS, prefix.slice(1));
+    fs.mkdirSync(dir, { recursive: true });
+    pages[`${prefix}/free-games`] = writeIfChanged(path.join(dir, "free-games.html"), renderList(games, now, undefined, extras, lang));
+    for (const year of yearsOf(games)) {
+      const changed = writeIfChanged(path.join(dir, `${yearPath(year).slice(1)}.html`), renderList(games, now, year, [], lang));
+      if (games.filter((g) => yearOf(g) === year).length >= MIN_INDEXED) pages[`${prefix}${yearPath(year)}`] = changed;
+    }
+  }
   const index = games.map((g) => ({ title: g.title, url: g.url, info: `${LABEL[g.kind] || "Free"} · ${seen(g)}` }));
   writeIfChanged(path.join(DOCS, "games-index.json"), `${JSON.stringify(index)}\n`);
   Object.assign(pages, writeGamePages(games, now));
@@ -579,7 +610,14 @@ function buildSite(now = Date.now()) {
   const indexFile = path.join(DOCS, "index.html");
   const home = fs.readFileSync(indexFile, "utf8");
   if (!home.includes("<!-- free-now:start")) throw new Error("free-now markers missing from docs/index.html");
-  const homeChanged = writeIfChanged(indexFile, withHead(home.replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(history, now, games, extras, true)), history, now));
+  const english = localHome(home, history, now, games, extras, "en");
+  const homeChanged = writeIfChanged(indexFile, english);
+  const missing = i18n.missingPhrases(english);
+  if (missing.length) console.warn(`::warning::docs/index.html changed: translate ${missing.join(", ")} in server/i18n.js`);
+  for (const lang of i18n.CODES.filter((c) => c !== "en")) {
+    const { prefix } = i18n.LANGS[lang];
+    pages[`${prefix}/`] = writeIfChanged(path.join(DOCS, prefix.slice(1), "index.html"), translatedHome(english, history, now, games, extras, lang));
+  }
 
   // The welcome page (shown after signing up) has the same section.
   const welcomeFile = path.join(DOCS, "welcome.html");
@@ -616,17 +654,47 @@ function writeGamePages(games, now) {
   return changed;
 }
 
-// The home page's description (and its copies for sharing) names what's free now, and the
-// structured data lists it, in the <script id="free-now-data"> before </head> (game-pages.js).
-function withHead(html, history, now) {
-  const head = gamePages.homeHead(history.filter((g) => isLive(g, now)));
+// The parts of the home page that depend on the language: the free games section, the
+// description (and its copies for sharing), the structured data for what's free now (in the
+// <script id="free-now-data"> before </head>, game-pages.js), the language menu and the hreflang links.
+function localHome(html, history, now, games, extras, lang) {
+  const head = gamePages.homeHead(history.filter((g) => isLive(g, now)), lang);
   const quoted = esc(head.description);
   return html
+    .replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(history, now, games, extras, true, lang))
+    .replace(/<!-- lang-menu:start -->[\s\S]*?<!-- lang-menu:end -->/, `<!-- lang-menu:start -->${i18n.switcher("/", lang)}<!-- lang-menu:end -->`)
     .replace(/(<meta name="description" content=")[^"]*"/, `$1${quoted}"`)
     .replace(/(<meta property="og:description" content=")[^"]*"/, `$1${quoted}"`)
     .replace(/(<meta name="twitter:description" content=")[^"]*"/, `$1${quoted}"`)
+    .replace(/\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*" \/>/g, "")
+    .replace(/(<link rel="canonical" href="[^"]*" \/>)/, `$1\n    ${i18n.alternates(SITE, "/")}`)
     .replace(/\s*<script type="application\/ld\+json" id="free-now-data">[\s\S]*?<\/script>/, "")
     .replace("</head>", head.structuredData ? `    <script type="application/ld+json" id="free-now-data">${head.structuredData}</script>\n  </head>` : "</head>");
+}
+
+// The home page in another language: each English text of docs/index.html swapped for the
+// language's (i18n.js), its language, address and links set, our own signup form (signup.js,
+// translated) instead of Mailjet's English one, and the free games section in that language.
+// A text that's missing is left in English and reported, so the build still works.
+function translatedHome(english, history, now, games, extras, lang) {
+  const t = i18n.LANGS[lang];
+  const url = `${SITE}${t.prefix}/`;
+  let html = english;
+  for (const [key, text] of Object.entries(i18n.LANGS.en.home)) html = html.replace(i18n.phrase(text), () => t.home[key]);
+  html = html
+    .replace(/\s*<iframe[^>]*>[\s\S]*?<\/iframe>/, "")
+    .replace(/\s*<script type="text\/javascript" src="https:\/\/app\.mailjet\.com\/[^"]*"[^>]*><\/script>/, "")
+    .replace('<div id="backup" hidden>', '<div id="backup">')
+    .replace('class="-mt-4 -mb-6 w-full scroll-mt-6 md:max-w-md"', 'class="w-full scroll-mt-6 md:max-w-md"')
+    .replace('<html lang="en">', `<html lang="${t.hreflang}"${t.dir === "rtl" ? ' dir="rtl"' : ""}>`)
+    .replace('content="en_US"', `content="${t.og}"`)
+    .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${url}"`)
+    .replace(/(property="og:url" content=")[^"]*"/, `$1${url}"`)
+    .replace(/href="\/free-games"/g, `href="${t.prefix}/free-games"`)
+    .replace(/href="\/#subscribe"/g, `href="${t.prefix}/#subscribe"`)
+    .replace('<a href="/" aria-current="page"', `<a href="${t.prefix}/" aria-current="page"`)
+    .replace(/"@id": "https:\/\/steamfreegamesmail\.com\/#faq",(\s*)"url": "https:\/\/steamfreegamesmail\.com\/"/, `"@id": "${url}#faq",$1"url": "${url}",$1"inLanguage": "${t.hreflang}"`);
+  return localHome(html, history, now, games, extras, lang);
 }
 
 // Tells search engines when the generated pages last changed. Only the pages that just
