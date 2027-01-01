@@ -46,3 +46,15 @@ test("lists link past offers to the game's page, and live ones to Steam", () => 
   const live = renderList(GAMES, at("2026-10-05"), "2026");
   assert.match(live, /href="https:\/\/store\.steampowered\.com\/app\/100\/" target="_blank"/);
 });
+
+test("the home page names what's free now, with a $0 offer only for games to keep", () => {
+  const { homeHead } = require("../server/game-pages");
+  const keep = offer("keep", "2027-01-01", "2027-01-02", { title: "Vampire Party", endsAt: Date.parse("2027-01-03T18:00:00Z") });
+  const weekend = offer("weekend", "2027-01-01", "2027-01-02");
+  const head = homeHead([keep, weekend]);
+  assert.equal(head.description, "Free to keep on Steam right now: Vampire Party, until Jan 3. Free to play this weekend: Squad 44. Get an email when a paid Steam game is free to keep.");
+  const data = JSON.parse(head.structuredData);
+  assert.equal(data.itemListElement.length, 1);
+  assert.equal(data.itemListElement[0].item.offers.validThrough, "2027-01-03T18:00:00.000Z");
+  assert.equal(homeHead([weekend]).structuredData, "");
+});

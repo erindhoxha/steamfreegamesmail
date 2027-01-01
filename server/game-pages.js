@@ -387,4 +387,77 @@ function render(page, pages, now, info, years) {
 `;
 }
 
-module.exports = { gamePages, updateInfo, readInfo, render, slugify, clean, INFO_FILE };
+// ---- The home page ------------------------------------------------------------------------
+
+const listOf = (names) => (names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0] || "");
+const DEFAULT_DESCRIPTION = "See which Steam games are free right now, and get an email when a paid Steam game is free to keep. Giveaways often last only a day or two.";
+
+// The home page's description names what's free now, so search results show it, and structured
+// data tells search engines each game to keep is free (a $0 offer) until when. Free weekends are
+// named but aren't offers: you don't keep the game. structuredData is "" when nothing is free to keep.
+function homeHead(live) {
+  const { ends } = site();
+  const keep = live.filter((g) => g.kind === "keep");
+  const weekends = live.filter((g) => g.kind === "weekend");
+  const until = keep.find((g) => g.endsAt)?.endsAt;
+  const parts = [];
+  if (keep.length) parts.push(`Free to keep on Steam right now: ${listOf(keep.map((g) => clean(g.title)))}${until ? `, until ${ends(until).split(",")[0]}` : ""}.`);
+  if (weekends.length) parts.push(`Free to play this weekend: ${listOf(weekends.slice(0, 3).map((g) => clean(g.title)))}${weekends.length > 3 ? ` and ${weekends.length - 3} more` : ""}.`);
+  const description = parts.length ? `${parts.join(" ")} Get an email when a paid Steam game is free to keep.` : DEFAULT_DESCRIPTION;
+  if (!keep.length) return { description, structuredData: "" };
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Free to keep on Steam right now",
+    numberOfItems: keep.length,
+    itemListElement: keep.map((g, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "VideoGame",
+        name: clean(g.title),
+        url: g.url,
+        ...(g.image && { image: g.image }),
+        gamePlatform: "PC",
+        offers: {
+          "@type": "Offer",
+          price: "0.00",
+          priceCurrency: "USD",
+          url: g.url,
+          availability: "https://schema.org/InStock",
+          validFrom: `${g.firstSeen}T00:00:00Z`,
+          ...(g.endsAt && { validThrough: new Date(g.endsAt).toISOString() }),
+        },
+      },
+    })),
+  };
+  return { description, structuredData: JSON.stringify(data).replace(/</g, "\\u003c") };
+}
+
+// On the home page: the games free most often, linking to their pages, so search engines reach
+// them from there. The same panel as "Latest free games" (site.js), so no new CSS classes.
+const TOP = 8;
+function repeatLinks(games) {
+  const { esc } = site();
+  const top = [...gamePages(games).values()]
+    .sort((a, b) => b.giveaways.length - a.giveaways.length || b.giveaways[0].firstSeen.localeCompare(a.giveaways[0].firstSeen))
+    .slice(0, TOP);
+  if (!top.length) return "";
+  return `
+          <div class="mt-6 w-full md:max-w-md">
+            <h3 class="font-bold text-steam-ink">Free more than once</h3>
+            <p class="text-sm text-steam-muted">Steam gives some games away, or a free weekend, again and again.</p>
+            <ul class="mt-3 divide-y divide-white/5 overflow-hidden rounded-xl border border-steam-panel bg-[#1d2c3d]">${top
+              .map((p) => `
+              <li><a href="${p.path}" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#233649]">
+                <span class="min-w-0 flex-1">
+                  <span class="block truncate font-semibold text-steam-ink transition-colors group-hover:text-steam-link">${esc(clean(p.title))}</span>
+                  <span class="block truncate text-sm text-steam-muted">${esc(tally(p.giveaways))}</span>
+                </span>
+              </a></li>`)
+              .join("")}
+            </ul>
+          </div>`;
+}
+
+module.exports = { gamePages, updateInfo, readInfo, render, slugify, clean, homeHead, repeatLinks, INFO_FILE };
