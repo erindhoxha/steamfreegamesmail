@@ -6,6 +6,18 @@
     <title>Advertise in Steam Free Games Mail</title>
     <meta name="description" content="Sponsor Steam Free Games Mail: one sponsored spot in every email for a week, sent to PC gamers who want to know when Steam games go free." />
     <link rel="canonical" href="https://steamfreegamesmail.com/advertise" />
+    <link rel="alternate" hreflang="en" href="https://steamfreegamesmail.com/advertise" />
+    <link rel="alternate" hreflang="es" href="https://steamfreegamesmail.com/es/advertise" />
+    <link rel="alternate" hreflang="pt-BR" href="https://steamfreegamesmail.com/pt-br/advertise" />
+    <link rel="alternate" hreflang="de" href="https://steamfreegamesmail.com/de/advertise" />
+    <link rel="alternate" hreflang="tr" href="https://steamfreegamesmail.com/tr/advertise" />
+    <link rel="alternate" hreflang="pl" href="https://steamfreegamesmail.com/pl/advertise" />
+    <link rel="alternate" hreflang="ru" href="https://steamfreegamesmail.com/ru/advertise" />
+    <link rel="alternate" hreflang="ar" href="https://steamfreegamesmail.com/ar/advertise" />
+    <link rel="alternate" hreflang="hi" href="https://steamfreegamesmail.com/hi/advertise" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://steamfreegamesmail.com/zh/advertise" />
+    <link rel="alternate" hreflang="ja" href="https://steamfreegamesmail.com/ja/advertise" />
+    <link rel="alternate" hreflang="x-default" href="https://steamfreegamesmail.com/advertise" />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#171a21" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -31,6 +43,7 @@
     <meta name="twitter:description" content="Sponsor Steam Free Games Mail: one sponsored spot in every email for a week, sent to PC gamers who want to know when Steam games go free." />
     <meta name="twitter:image" content="https://steamfreegamesmail.com/img/og-image.jpg?v=5" />
     <meta name="twitter:image:alt" content="Steam Free Games Mail: email alerts for free Steam games" />
+    <link href="/styles/lang-menu.css" rel="stylesheet" />
   </head>
   <body class="bg-steam-bg text-steam-text overflow-x-hidden">
     <nav class="border-b border-steam-panel/60 bg-steam-header/40 text-[15px] font-semibold max-[360px]:text-sm" aria-label="Main">
@@ -38,8 +51,19 @@
         <a href="/" class="flex items-center gap-2 whitespace-nowrap rounded-md font-bold text-steam-ink outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link"><img src="/favicon.svg" alt="" width="24" height="24" class="h-6 w-6 flex-none" /><span class="max-[560px]:sr-only">Steam Free Games Mail</span></a>
         <div class="flex items-center gap-1 max-[360px]:gap-0">
           <a href="/free-games" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link max-[560px]:px-2 max-[360px]:px-1.5 hover:bg-steam-panel hover:text-steam-ink">All free games</a>
-          <a href="/advertise" aria-current="page" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link max-[560px]:px-2 max-[360px]:px-1.5 bg-steam-panel text-steam-ink">Advertise</a>
+          <a href="/advertise" aria-current="page" class="site-nav-advertise rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link max-[560px]:px-2 max-[360px]:px-1.5 bg-steam-panel text-steam-ink">Advertise</a>
           <a href="/#subscribe" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link max-[560px]:px-2 max-[360px]:px-1.5 ml-1 bg-steam-buy text-white hover:bg-[#4c690d]">Subscribe</a>
+          <!-- lang-menu:start --><details class="lang-menu">
+            <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span aria-hidden="true">EN</span><span class="visually-hidden">Languages: English</span></summary>
+            <ul><li><a href="/advertise" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="/es/advertise" hreflang="es" lang="es">Español</a></li><li><a href="/pt-br/advertise" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/de/advertise" hreflang="de" lang="de">Deutsch</a></li><li><a href="/tr/advertise" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/pl/advertise" hreflang="pl" lang="pl">Polski</a></li><li><a href="/ru/advertise" hreflang="ru" lang="ru">Русский</a></li><li><a href="/ar/advertise" hreflang="ar" lang="ar">العربية</a></li><li><a href="/hi/advertise" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/zh/advertise" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="/ja/advertise" hreflang="ja" lang="ja">日本語</a></li></ul>
+          </details>
+          <script>
+            (function () {
+              var menu = document.currentScript.previousElementSibling;
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
+              document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
+            })();
+          </script><!-- lang-menu:end -->
         </div>
       </div>
     </nav>
