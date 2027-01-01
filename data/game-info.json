@@ -35,14 +35,32 @@
     "developer": "Oddworld Inhabitants",
     "publisher": "Oddworld Inhabitants",
     "price": "$2.99",
-    "t": {}
+    "t": {
+      "es": "Elegido por el caprichoso dedo del destino, Abe™, un limpiasuelos de las Granjas Hostiles, fue catapultado a una vida de aventuras cuando fue testigo de los planes que su jefe, Molluck el Glukkon™, tenía para convertir a Abe y sus camaradas Mudokons en delicias de carne, como parte de un desesperado…",
+      "pt-br": "",
+      "de": "Durch einen Fingerzeig des Schicksals wurde Abe™, seines Zeichens erstklassiker Bodenpolierer in einer Fleischfabri, in ein unglaubliches Abenteuer katapultiert, als er zufällig von den Plänen seines Bosses, einem Molluck der Glukkon™, erfährt, dass Abe und seine Mudokons in wohlschmeckende Tasty…",
+      "tr": "",
+      "pl": "Wybrany przez kapryśny palec przeznaczenia, Abe™, czyściciel pierwszej klasy w RuptureFarms, został rzucony w życie pełne przygody po tym, jak podsłuchał plany swojego szefa Mollucka Glukkona™, na przerobienie Abe'a i innych Mudokonów na smaczny poczęstunek jako ostatnia deska ratunku na ocalenie…",
+      "ru": "",
+      "ar": ""
+    }
   },
   "24010": {
     "description": "The ultimate railway hobby for more than 15 years! From historic steam locomotives to modern high-speed and heavy freight trains, and routes around the world, Train Simulator Classic is the simulation made by railfans for railfans.",
     "developer": "Dovetail Games",
     "publisher": "Dovetail Games - Trains, Dovetail Games",
     "price": "$29.99",
-    "t": {}
+    "t": {
+      "es": "¡Lo mejor en la afición ferroviaria durante más de 15 años! Con todo lo que hay entre locomotoras a vapor históricas, trenes modernos de alta velocidad y de mercancías pesadas, y rutas por todo el mundo, Train Simulator Classic es el simulador hecho por aficionados y para aficionados.",
+      "pt-br": "",
+      "de": "Seit über 15 Jahren das ultimative Hobby für Eisenbahnliebhaber! Von historischen Dampflokomotiven bis hin zu modernen Hochgeschwindigkeits- und Schwergüterzügen sowie Strecken rund um die Welt – Train Simulator Classic ist die Simulation von Eisenbahnfans für Eisenbahnfans.",
+      "tr": "",
+      "pl": "Nasza kolejowa pasja trwa już ponad 15 lat! Od historycznych lokomotyw parowych przez nowoczesne pociągi pospieszne i towarowe, aż po trasy w różnych zakątkach świata – Train Simulator Classic został stworzony przez fanów kolei dla fanów kolei.",
+      "ru": "Ваш спутник в лучшем железнодорожном хобби вот уже более 15 лет! От исторических паровозов до современных высокоскоростных и грузовых поездов — Train Simulator Classic создан любителями поездов для любителей поездов.",
+      "ar": "",
+      "zh": "15 余年来的终极铁路爱好！从经典的蒸汽机车到现代的高速列车与重载货运列车，以及世界各地的铁路线路，《经典模拟列车》是铁道迷为同好们制作的模拟游戏。",
+      "ja": ""
+    }
   },
   "24240": {
     "description": "Take on the role of a hardened career criminal executing intense, dynamic heists in constant pursuit of the next “big score”",
@@ -232,7 +250,17 @@
     "developer": "New World Interactive",
     "publisher": "New World Interactive",
     "price": "$14.99",
-    "t": {}
+    "t": {
+      "es": "Sumérgete en una experiencia de combate en espacios cerrados en la que el éxito de tu equipo dependerá de su capacidad para asaltar puntos estratégicos o destruir arsenales, entre otros objetivos. Toma las calles en este título multijugador y cooperativo basado en el motor Source.",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "В этой многопользовательской и кооперавтивной игре Вы сражаетесь в кровавых боях на улицах, лицом к лицу с врагом, где выживание Вашей команды зависит от контроля важных точек и уничтожения вражеских боеприпасов, все оперирующее на движке Source.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "231430": {
     "description": "Experience the ultimate WWII RTS platform with COH2 and its standalone expansions. This package includes the base game, which you can then upgrade by purchasing The Western Front Armies, Ardennes Assault and/or The British Forces. More info in the \"About This Game\" section below.",
@@ -409,7 +437,17 @@
     "developer": "Ubisoft Montreal",
     "publisher": "Ubisoft",
     "price": "",
-    "t": {}
+    "t": {
+      "es": "Tom Clancy's Rainbow Six Siege es un shooter táctico, de élite y por equipos donde una planificación y una ejecución cuidadosas son la clave para ganar.",
+      "pt-br": "Tom Clancy's Rainbow Six Siege é um jogo de tiro de elite, tático e em equipe. Triunfa quem planejar e executar melhor a estratégia.",
+      "de": "Tom Clancy‘s Rainbow Six Siege ist ein taktischer, teambasierter Elite-Shooter, bei dem die bessere Planung und Durchführung den Sieg bringen.",
+      "tr": "Tom Clancy’s Rainbow Six Siege, başarılı bir planlamanın ve planları gerçekleştirmenin zafer kazandırdığı seçkin, taktiksel bir takım tabanlı nişancıdır.",
+      "pl": "Tom Clancy's Rainbow Six Siege to elitarna, taktyczna, drużynowa gra akcji, w której kluczem do sukcesu jest właściwy plan i jego skuteczna realizacja.",
+      "ru": "Tom Clancy's Rainbow Six Осада – элитный тактический командный шутер, где побеждает сторона, которая лучше продумает и исполнит свой план.",
+      "ar": "Tom Clancy's Rainbow Six Siege هي الجزء القادم من ألعاب التصويب من منظور الشخص الأول التي طورها ستوديو Ubisoft Montreal الشهير.",
+      "zh": "《彩虹六号：围攻》是一款精英团队战术射击游戏，高超的策略和行动力是制胜关键。",
+      "ja": "「レインボーシックス シージ」は、優れた計画とその遂行が勝利をもたらす、戦術的なチームベースの素晴らしいシューターゲームだ。"
+    }
   },
   "365590": {
     "description": "A tactical open world third-person shooter set in New York after a deadly pandemic. Team up or go solo to restore order against deadly factions, secure loot, and conquer high-risk endgame challenges.",
@@ -419,7 +457,13 @@
     "t": {
       "es": "Un shooter táctico en tercera persona de mundo abierto ambientado en la ciudad de Nueva York tras una pandemia letal. Forma equipo o lucha en solitario contra facciones letales para restaurar el orden, asegurar el botín y superar desafíos finales sumamente arriesgados.",
       "pt-br": "Um jogo de tiro de mundo aberto em terceira pessoa ambientado em Nova York após uma pandemia mortal. Jogue em equipe ou solo para restaurar a ordem contra facções mortais, garanta o seu saque e supere desafios de alto risco do cenário avançado.",
-      "de": "Ein taktischer Third-Person-Shooter mit offener Spielwelt, der in einem New York spielt, das von einer tödlichen Pandemie heimgesucht wurde. Bilde Teams oder kämpfe allein gegen tödliche Fraktionen, sammle Beute und meistere hochriskante Endgame-Herausforderungen."
+      "de": "Ein taktischer Third-Person-Shooter mit offener Spielwelt, der in einem New York spielt, das von einer tödlichen Pandemie heimgesucht wurde. Bilde Teams oder kämpfe allein gegen tödliche Fraktionen, sammle Beute und meistere hochriskante Endgame-Herausforderungen.",
+      "tr": "Ölümcül bir salgın sonrası New York'ta geçen taktiksel açık dünya üçüncü şahıs nişancı oyunu. Takım kurun veya tek başınıza ölümcül gruplara karşı düzeni yeniden sağlayın, ganimetleri güvence altına alın ve yüksek riskli zorlukları aşın.",
+      "pl": "Taktyczna trzecioosobowa strzelanka osadzona w otwartym świecie, której akcja rozgrywa się w Nowym Jorku po wybuchu zabójczej pandemii. Działając w grupie lub solo postaraj się przywrócić porządek, walcząc z niebezpiecznymi frakcjami, zdobywaj łupy i realizuj wyzwania w trybie gry końcowej.",
+      "ru": "Тактический шутер от третьего лица в открытом мире, показывающем Нью-Йорк после страшной пандемии. С друзьями или в одиночку восстановите порядок, сражаясь с опасными фракциями, собирайте трофеи и проходите рискованные испытания для персонажей высокого уровня.",
+      "ar": "في يوم الجمعة الأسود انتشر وباء مدمر في أرجاء مدينة نيويورك كانتشار النار في الهشيم، وبدأت شبكات الخدمات العامة في التساقط واحدة تلو الأخرى. خلال أيام معدودة، مع نقص الماء والغذاء، انفرطت عرى المجتمع وأصبحت الفوضى سيدة الموقف. وفي خضم كل هذا، تم تفعيل مجموعة مستقلة من العملاء المقاتلين الذين يعرفون باسم The Division.",
+      "zh": "这是一款战术性的开放世界第三人称射击游戏，故事背景设定在致命疫情爆发后的纽约。你可以选择孤身奋战或团队协作，对抗致命派系，恢复城市秩序，还可以搜刮战利品，完成高风险的终局挑战。",
+      "ja": "壊滅的なパンデミック後のニューヨークを舞台にした、戦術性の高いオープンワールド・サードパーソンシューター。仲間と協力する、または単独で挑み、凶悪な勢力に対抗して秩序を取り戻せ。戦利品を手に入れ、ハイリスクなエンドゲームチャレンジを制覇せよ。"
     }
   },
   "368230": {
