@@ -344,7 +344,7 @@ function render(page, pages, now, info, years) {
       ${answer(page, now)}
       ${image ? `<img class="hero" src="${esc(image)}" alt="${esc(name)}" decoding="async" onerror="this.remove()">` : ""}
       ${about ? `<p class="about">${esc(about.description)}</p>
-      <p class="by">${by ? `${esc(by)}. ` : ""}Description from Steam.</p>` : ""}
+      <p class="by">${by ? `${esc(by.replace(/\.$/, ""))}. ` : ""}Description from Steam.</p>` : ""}
       ${price ? `<p>Normally ${esc(price)} on Steam.</p>` : ""}
       <a class="store" href="${store}" target="_blank" rel="noopener">See ${esc(name)} on Steam <span aria-hidden="true">&rarr;</span></a>
 
