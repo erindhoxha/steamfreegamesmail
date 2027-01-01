@@ -322,7 +322,17 @@
     "developer": "Studio Wildcard, Instinct Games, Efecto Studios, Virtual Basement LLC",
     "publisher": "Studio Wildcard, Snail Games USA",
     "price": "$14.99",
-    "t": {}
+    "t": {
+      "es": "Juega como un hombre o una mujer desnudo, congelándote y muriéndote de hambre en una isla misteriosa. Debes cazar, cosechar, crear objetos, cultivar, y construir refugios para sobrevivir. Usa tu habilidad y astucia para matar, domesticar, criar y cabalgar dinosaurios y otras criaturas primitivas.",
+      "pt-br": "Como um homem ou mulher abandonado nu, congelando e morrendo de fome numa ilha misteriosa, você precisa caçar, colher, construir itens, cultivar e construir abrigos para sobreviver.",
+      "de": "Stell dir vor, du strandest ohne Essen oder Kleidung auf einer geheimnisvollen Insel. Um zu überleben, musst du jagen, Früchte anpflanzen und ernten, Gegenstände herstellen und dir einen Unterschlupf bauen.",
+      "tr": "Çıplak bir şekilde ARK adında esrarengiz bir adanın kıyılarında donan ve açlıktan ölmek üzere olan bir adam veya kadın olarak hayatta kalmak için avlanmalı, malzemeler yapmalı, yiyecek ürünler yetiştirmeli ve barınaklar inşa etmelisiniz.",
+      "pl": "Jako mężczyzna lub kobieta pozostawiony nagi, wychłodzony i umierający z głodu na tajemniczej wyspie, musisz polować, zbierać plony, wykonywać przedmioty, uprawiać ziemię i budować schronienia do przetrwania.",
+      "ru": "Будучи выброшенным голым на берег таинственного острова, голодая и замерзая, вам придется заниматься ремеслом, охотой и строительством, чтобы выжить. Используйте опыт и ловкость, чтобы приручать, разводить и ездить на первобытных существах, живущих в ARK.",
+      "ar": "",
+      "zh": "由虚幻4引擎打造的一款多人在线生存竞技网游，在一个超高自由度的开放世界里，可以体验采集、制造、打猎、收获、建造、研究以及驯服恐龙等超多自由内容，感受酷热白昼、冰冷夜晚的动态天气系统以及饥饿口渴等现实中的生存挑战，还要面对其它生存者的威胁，合作生存还是竞技厮杀，由你决定！",
+      "ja": ""
+    }
   },
   "359550": {
     "description": "Tom Clancy's Rainbow Six Siege is an elite, tactical team-based shooter where superior planning and execution triumph.",
@@ -460,7 +470,17 @@
     "developer": "Blacklight Interactive, Team17",
     "publisher": "Team17",
     "price": "$14.99",
-    "t": {}
+    "t": {
+      "es": "¿Para qué son los amigos si no es para jugar al golf? En Golf With Your Friends podrás jugar partidas de minigolf rápidas y emocionantes de hasta 12 jugadores a la vez.",
+      "pt-br": "De que serve ter amigos se não for para jogar golfe com eles...? Vale tudo nos campos de minigolfe frenéticos de até 12 jogadores de Golf With Your Friends!",
+      "de": "Was gibt es schöneres, als mit Freunden Golf zu spielen?! Spiel dich bloß nicht ins Aus, während du Kurse voll schnellem, aufregendem Minigolf für bis zu 12 Spieler gleichzeitig erlebst!",
+      "tr": "Arkadaşlarınla Golf oynamayacaksan arkadaşlarının olmasının ne önemi var! Hareketli, heyecan verici, 12'ye kadar oyuncunun aynı anda mini golf oynayabildiği sahalarda hiçbir atış başarısız değildir!",
+      "pl": "Znajomi są po to, żeby grać w Golfa... Ze znajomymi! Nic nie jest poza zasięgiem, gdy mierzysz się z polami golfowymi pełnymi żywiołowego, ekscytującego golfa do jednoczesnej gry dla nawet 12 graczy!",
+      "ru": "Для чего нужны друзья, как не для того, чтобы играть с ними в гольф... в Golf With Your Friends! Забудьте о границах и почувствуйте драйв, играя в захватывающий динамичный синхронный мини-гольф компанией до 12 игроков!",
+      "ar": "لماذا تمتلك أصدقاء إذا لم تلعب الغولف... معهم! لا يوجد شيء خارج عن نطاق اللعبة، حيث يمكنك اللعب على ملاعب غولف مصغرة وسريعة ومثيرة ومتزامنة لما يصل إلى 12 لاعبًا!",
+      "zh": "不打高尔夫，要朋友何用... 邀请朋友们一起来吧！最多可有 12 名玩家同时于球场上游玩精彩刺激的快节奏迷你高尔夫，在这里一切充满无限可能！",
+      "ja": "友達がいるなら…「みんなでゴルフ」をやらなきゃ意味がない！最大12人で楽しめる、ハイペースでエキサイティングな同時進行の9つのコースでのミニゴルフなら、OBなんてありません！パーティーはまだまだ続きます。早期アクセス中、追加のコースやコンテンツを皆様にお届けする予定予定です！"
+    }
   },
   "440900": {
     "description": "Conan Exiles Enhanced is an open world survival game set in the mythical lands of Hyboria, now fully upgraded to Unreal Engine 5 with stunning visuals and improved performance. SURVIVE, BUILD, and DOMINATE alone or with friends in a world brimming with adventure!",
@@ -604,7 +624,17 @@
     "developer": "Barrel Roll Games",
     "publisher": "Barrel Roll Games",
     "price": "$19.99",
-    "t": {}
+    "t": {
+      "es": "Witch It es un juego del escondite multijugador situado en un mundo mágico y simpático. ¡Valientes cazadores tienen la tarea de buscar a las brujas que hechizan sus aldeas!",
+      "pt-br": "Witch It é um jogo multijogador de esconde-esconde, ambientado em um mundo mágico e bem-humorado. Nele, você encontrará caçadores corajosos perseguindo bruxas que amaldiçoam suas aldeias!",
+      "de": "Witch It ist ein Multiplayer \"Hide & Seek\" Spiel in einer lebendigen, magischen Welt. Tapfere Jäger versuchen die Hexen zu erwischen, die ihre Dörfer heimsuchen!",
+      "tr": "Witch It, komik ve sihirli bir dünyada geçen çok oyunculu bir saklambaç oyunudur. Cesur avcılar köylerini lanetleyen cadıları bulmakla görevlendirilmiştir!",
+      "pl": "Witch It to wieloosobowa gra w chowanego osadzona w zabawnym magicznym świecie. Odważni łowcy muszą odnaleźć wiedźmy, które rzuciły klątwy na ich wioski!",
+      "ru": "Witch It — игра в прятки по сети. Здесь отважные охотники гоняются за ведьмами, те проклинают их деревни, а вокруг царит веселье и волшебство!",
+      "ar": "",
+      "zh": "《Witch It女巫来了》是一款多人捉迷藏游戏。在幽默神奇的世界中，勇敢的猎人寻找隐藏的女巫。",
+      "ja": "『Witch It』は、ユーモアたっぷりの魔法世界で繰り広げられる、マルチプレイヤーのかくれんぼゲームです。勇敢なハンターの使命は、村に呪いをかける魔女たちを見つけること！"
+    }
   },
   "569610": {
     "description": "Distant Space are present the arcade game of cosmic fights in arcade style of the 80's, this is a game where you can control the spaceship and forced to destroy extraterrestrials, which are moving in the certain order.",
@@ -653,7 +683,15 @@
     "publisher": "Flashbulb",
     "price": "$24.99",
     "t": {
-      "es": "Crea y desátate en el mundo abierto de Trailmakers. Desarrolla tu habilidad para crear e innovar en Trailmakers. Un sandbox de ingeniería nunca visto, potenciado por la comunidad de jugadores más creativa del mundo."
+      "es": "Crea y desátate en el mundo abierto de Trailmakers. Desarrolla tu habilidad para crear e innovar en Trailmakers. Un sandbox de ingeniería nunca visto, potenciado por la comunidad de jugadores más creativa del mundo.",
+      "pt-br": "Crie e libere no mundo aberto de Trailmakers. Desbloqueie sua própria habilidade para criar e inovar em Trailmakers. Uma sandbox de engenharia inédita abastecida pela comunidade de jogos mais criativa do mundo.",
+      "de": "Lass deiner Kreativität freien Lauf und erschaffe eine Vielzahl von Fahrzeugen, mit denen du die Welt von Trailmakers erkunden kannst. Oder du trittst gegen deine Freunde an – wer ist der Schnellste, Ausdauerndste oder Vielseitigste. Du hast die Wahl.",
+      "tr": "Bir şeyler oluştur ve Trailmakers'ın açık dünyasına bırak. Trailmakers'ta tasarım ve yenilik yapma becerilerini açığa çıkar. Dünyanın en yaratıcı oyun topluluğu, mühendisliği ve serbest dünyayı hiç görülmemiş bir şekilde bir araya getiriyor.",
+      "pl": "Twórz i działaj w otwartym świecie Trailmakers. Odkryj w sobie zdolności do tworzenia i wprowadzania innowacji w Trailmakers. Nowy sandbox konstrukcyjny wspierany przez najbardziej kreatywną społeczność graczy na świecie.",
+      "ru": "Строй машины и врывайся в открытый мир Trailmakers! Найди в себе таланты к созданию невероятных механизмов! Уникальная песочница для строительства и удивительно творческое игровое сообщество.",
+      "ar": "",
+      "zh": "释放你的创造力，打造各式各样的载具，探索Trailmakers的开放世界，或者与你的朋友比试各自载具的速度、耐久度和多用性。你是想造一辆豪华跑车？一架直升机？还是一种从飞机变成船，再变成汽车的载具？选择权尽在你的手中。",
+      "ja": "Trailmakersのオープンワールドで生み出し、解き放とう。あなただけの創造と革新の力を解放しよう。世界で最もクリエイティブなゲーミングコミュニティが支援する、これまでにないエンジニアリング・サンドボックス。"
     }
   },
   "640890": {
@@ -906,7 +944,13 @@
     "developer": "Redcatpig Studio",
     "publisher": "Redcatpig Studio",
     "price": "$9.99",
-    "t": {}
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": ""
+    }
   },
   "1448030": {
     "description": "This video game realized how boring it had been and now is trying its best to fix that.",
