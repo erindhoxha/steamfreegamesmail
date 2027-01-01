@@ -4,7 +4,17 @@
     "developer": "Valve",
     "publisher": "Valve",
     "price": "$9.99",
-    "t": {}
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1250": {
     "description": "6-player co-op survival horror at its finest! Free updates, free special events and a ridiculous amount of fun!",
@@ -81,7 +91,17 @@
     "developer": "Gearbox Software, Aspyr (Mac), Aspyr (Linux)",
     "publisher": "2K, Aspyr (Mac), Aspyr (Linux)",
     "price": "$19.99",
-    "t": {}
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "Дополнение Ultimate Vault Hunter’s Upgrade позволит вам выжать из Borderlands 2 максимум.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "55230": {
     "description": "Get ready for the most out-landish gameplay scenarios ever seen as the Third Street Saints take on the Syndicate!",
@@ -220,14 +240,27 @@
     "developer": "Paradox Development Studio, Paradox Tinto",
     "publisher": "Paradox Interactive",
     "price": "$59.99",
-    "t": {}
+    "t": {
+      "es": "Gobierna tu territorio y domina el mundo con libertad, profundidad y rigor histórico sin precedentes. Reescribe la historia del mundo y construye un imperio para la posteridad.",
+      "pt-br": "Governe as suas terras e domine o mundo com níveis sem precedentes de liberdade, profundidade e precisão histórica. Escreva uma nova história do mundo e construa um império para a eternidade."
+    }
   },
   "239140": {
     "description": "First-person action survival game set in a post-apocalyptic open world overrun by flesh-hungry zombies. Roam a city devastated by a mysterious virus epidemic. Scavenge for supplies, craft weapons, and face hordes of the infected.",
     "developer": "Techland",
     "publisher": "Techland",
     "price": "$24.99",
-    "t": {}
+    "t": {
+      "es": "Juego de supervivencia ambientado en un mundo abierto postapocalíptico cubierto de zombis hambrientos. Explora una ciudad arrasada por una misteriosa epidemia vírica. Busca suministros, fabrica armas y enfréntate a hordas de muertos.",
+      "pt-br": "Um jogo de ação e sobrevivência em primeira pessoa em um mundo aberto pós-apocalíptico tomado por zumbis comedores de carne humana. Atravesse uma cidade devastada por um vírus misterioso. Procure por suprimentos, crie armas e enfrente os infectados.",
+      "de": "Ein Ego-Action-Survival-Spiel in einer postapokalyptischen Welt, die von fleischfressenden Zombies heimgesucht wird. Erkunden Sie eine Stadt, die von einer mysteriösen Virenepidemie verwüstet wurde. Suchen Sie nach Vorräten, stellen Sie Waffen her und kämpfen Sie gegen infizierte Horden.",
+      "tr": "Et peşindeki zombilerin istila ettiği açık dünyada, kıyamet sonrası dönemde geçen, birinci şahıs aksiyon hayatta kalma oyunu. Gizemli bir virüs salgınıyla perişan olmuş şehri keşfet. Erzak ara, silah üret ve marazlı ordularıyla çarpış.",
+      "pl": "Pierwszoosobowa gra action-survival osadzona w otwartym, postapokaliptycznym świecie opanowanym przez krwiożercze zombie. Przemierzaj miasto zniszczone przez epidemię tajemniczego wirusa. Szukaj zasobów, twórz broń i staw czoła hordom zarażonych.",
+      "ru": "Боевик от первого лица с элементами выживания, действие которого разворачиваются в постапокалиптическом мире, кишащем кровожадными зомби. Изучите город, уничтоженный загадочным вирусом: собирайте ресурсы, создавайте оружие и сражайтесь с полчищами мутантов.",
+      "ar": "لعبة حركة وبقاء على قيد الحياة من منظور الشخص الأول تدور أحداثها في عالم مفتوح منكوب اجتاحته كائنات الزومبي آكلة اللحوم. تجول في مدينة دمرها وباء فيروس غامض. وابحث عن المؤن واصنع الأسلحة وواجه جحافل المصابين.",
+      "zh": "以丧尸横行的末世为背景的开放世界第一人称动作生存游戏。在一个被神秘病毒摧残过后的城市里漫游。收集物资，制作武器并迎战成群的感染者。",
+      "ja": "血肉に飢えたゾンビがはびこるポストアポカリプスの世界で、一人称視点のオープンワールド・アクションサバイバルゲームに飛び込もう。未知のウイルスの蔓延により崩壊した都市を探索しよう。物資をあさって武器を作成し、無数の感染者に立ち向かえ。"
+    }
   },
   "244850": {
     "description": "Space Engineers is a sandbox engineering game where you design and build ships, stations, and planetary bases in a fully destructible environment. Explore planets and space, mine resources, survive hazards, and engage in combat alone or with friends in Creative or Survival modes.",
@@ -241,7 +274,9 @@
       "tr": "",
       "pl": "Space Engineers to sandbox sci-fi, w którym budujesz statki, stacje i bazy w całkowicie destrukcyjnym świecie. Eksploruj kosmos, zbieraj surowce, walcz o przetrwanie i angażuj się w starcia solo lub z ekipą, w trybie Kreatywnym lub Przetrwania.",
       "ru": "Space Engineers — это космический sandbox, где ты строишь корабли, станции и базы, всё разрушается и перестраивается. Исследуй миры, добывай ресурсы, выживай и сражайся — сам или с друзьями, в Creative или Survival.",
-      "ar": ""
+      "ar": "",
+      "zh": "Space Engineers 是一款硬核 Sandbox 工程建造 游戏。你可以在一个“完全可破坏”的宇宙中设计、建造各种飞船、空间站与星球基地。探索行星与太空、挖矿采集、躲避危险，还能在 Creative 或 Survival 模式中，与朋友一起作战或独自生存。",
+      "ja": ""
     }
   },
   "282800": {
@@ -498,7 +533,17 @@
     "developer": "Black Lab Games",
     "publisher": "Slitherine Ltd.",
     "price": "",
-    "t": {}
+    "t": {
+      "es": "En Battlestar Galactica Deadlock ™ tomarás el mando de la Flota Colonial en defensa de las Doce Colonias durante la Primera Guerra Cylon. Dirige todo tipo de naves en este juego táctico en 3D. Cada decisión cuenta, tu estrategia será un factor decisivo - ¿podrás asegurar la supervivencia de la humanidad?",
+      "pt-br": "",
+      "de": "In Battlestar Galactica Deadlock™ übernehmen Sie die Kontrolle über die koloniale Flotte und sind für die Verteidigung der Zwölf Kolonien im Ersten Zylonenkrieg verantwortlich. Kommandieren Sie in diesem 3D-Taktikspiel zahlreiche unterschiedliche Schiffstypen.",
+      "tr": "",
+      "pl": "",
+      "ru": "В игре Battlestar Galactica Deadlock™ вы возьмете на себя командование Колониальным флотом и защиту Двенадцати колоний во время Первой сайлонской войны. В этой трехмерной тактической игре в вашем распоряжении окажутся самые разные типы кораблей.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "552500": {
     "description": "The End Times are upon us. The critically acclaimed Vermintide 2 is a 1-4 player co-op action game with groundbreaking melee combat set in the Warhammer Fantasy Universe. Fend off hordes of enemies across three game modes pushing the boundaries of first-person co-op.",
