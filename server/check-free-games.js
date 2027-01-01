@@ -5,7 +5,9 @@ const { fetchFreeToKeep, fetchFreeWeekends, checkFreeWeekends, fetchFreeAddons }
 const { readState, writeState, gameKey } = require("./state");
 const { readHistory, writeHistory, recentWeekends, recordFound } = require("./history");
 const { readExtras, writeExtras, refreshExtras } = require("./extras");
-const { buildSite } = require("./site");
+const fs = require("fs");
+const { buildSite, allGames, PAST_FILES } = require("./site");
+const { updateInfo } = require("./game-pages");
 const { buildSubject, buildHtml, buildText } = require("./email");
 const { sponsorFor } = require("./sponsor");
 const { createDraft, sendReminder, isUrgent, isExpired, nextDigestAt, requireEnv } = require("./draft-digest");
@@ -99,6 +101,9 @@ async function main() {
     writeHistory(history);
     const addons = await fetchFreeAddons().catch(() => null);
     writeExtras(await refreshExtras(readExtras(), addons, now));
+    // Steam's details (description, developer) for games that just got a page of their own.
+    const past = PAST_FILES.filter((f) => fs.existsSync(f)).flatMap((f) => JSON.parse(fs.readFileSync(f, "utf8")));
+    await updateInfo(allGames(history, past), now);
     const { listChanged, homeChanged } = buildSite(now);
     console.log(`history: ${added} new, ${history.length} total; site ${listChanged || homeChanged ? "updated" : "unchanged"}`);
   } catch (error) {
