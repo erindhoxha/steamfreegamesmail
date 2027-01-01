@@ -464,7 +464,7 @@ ${
         ${esc(t.since)}
       </p>
 `
-      }      <p class="mt-2 text-sm text-steam-muted">${esc(t.updated(updated))}</p>
+      }      <p class="mt-2 text-sm text-steam-muted" data-updated>${esc(t.updated(updated))}</p>
       <nav class="years" aria-label="${esc(t.byYear)}">
         ${yearLinks}
       </nav>
@@ -550,11 +550,11 @@ ${
 `;
 }
 
-// Writes the file only if it changed. The list page shows "Updated <date>", which would
-// change every day on its own, so that line is ignored when comparing.
+// Writes the file only if it changed. The list pages show "Updated <date>" (in their language),
+// which would change every day on its own, so that line is ignored when comparing.
 function writeIfChanged(file, content) {
   const old = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
-  const strip = (s) => s.replace(/Updated [A-Z][a-z]+ \d+, \d{4}/, "");
+  const strip = (s) => s.replace(/<p [^>]*data-updated>[^<]*<\/p>|Updated [A-Z][a-z]+ \d+, \d{4}/, "");
   if (strip(old) === strip(content)) return false;
   fs.writeFileSync(file, content);
   return true;
