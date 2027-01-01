@@ -19,6 +19,7 @@ const slugify = (title) =>
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
+    .replace(/(\d),(\d)/g, "$1$2")
     .replace(/&/g, " and ")
     .replace(/\+/g, " plus ")
     .replace(/['’.]/g, "")
