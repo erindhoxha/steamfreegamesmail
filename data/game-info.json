@@ -80,7 +80,15 @@
     "publisher": "Starbreeze Entertainment",
     "price": "$9.99",
     "t": {
-      "es": "Toma el papel de un duro criminal profesional ejecutando atracos intensos y dinámicos, persiguiendo constantemente el siguiente “gran golpe”."
+      "es": "Toma el papel de un duro criminal profesional ejecutando atracos intensos y dinámicos, persiguiendo constantemente el siguiente “gran golpe”.",
+      "pt-br": "",
+      "de": "Schlüpfen Sie in die Rolle eines hartgesottenen Kriminellen und führen Sie turbulente Raubzüge auf der Jagd nach dem nächsten “großen Fang” durch.",
+      "tr": "",
+      "pl": "",
+      "ru": "Возьмите на себя роль закоренелого преступника, выполняя интенсивные, динамичные налеты в погоне за очередным кушем",
+      "ar": "",
+      "zh": "开启硬派的职业犯罪生涯，在充满变数的掠夺中不断追求下一笔“大买卖”",
+      "ja": ""
     }
   },
   "35450": {
@@ -88,14 +96,34 @@
     "developer": "Tripwire Interactive",
     "publisher": "Tripwire Interactive",
     "price": "$19.99",
-    "t": {}
+    "t": {
+      "es": "¡Nuevos campos de batalla te esperan! ¡Descubre y descarga nuevos mapas, mods y mucho más! Experimenta la brutal batalla de Stalingrado, desde los rápidos tiroteos hasta las misiones tácticas más desafiantes.",
+      "pt-br": "",
+      "de": "Neue Schlachtfelder erwarten Sie! Finden Sie neue Karten, Mods und vieles mehr und laden Sie diese herunter! Erleben Sie die brutale Schlacht um Stalingrad von schnellen Feuergefechten bis hin zu fordernden, taktischen Missionen.",
+      "tr": "",
+      "pl": "",
+      "ru": "Включает в себя весь контент для «Rising Storm»!",
+      "ar": "",
+      "zh": "也包含Rising Storm的全部内容！",
+      "ja": ""
+    }
   },
   "42910": {
     "description": "Magicka is a satirical action-adventure game set in a rich fantasy world based on Norse mythology. The player assumes the role of a wizard from a sacred order tasked with stopping an evil sorcerer who has thrown the world into turmoil, his foul creations besieging the forces of good.",
     "developer": "Arrowhead Game Studios",
     "publisher": "Paradox Interactive",
     "price": "$9.99",
-    "t": {}
+    "t": {
+      "es": "¡Pack de cuatro ya disponible!",
+      "pt-br": "",
+      "de": "Vierpaket jetzt erhältlich!",
+      "tr": "Dörtlü Paket Yayınlandı!",
+      "pl": "Czteropak już dostępny!",
+      "ru": "Комплект для четверых уже доступен!",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "43110": {
     "description": "Set in the shattered subway of a post apocalyptic Moscow, Metro 2033 is a story of intensive underground survival where the fate of mankind rests in your hands. In 2013 the world was devastated by an apocalyptic event, annihilating almost all mankind and turning the earth’s surface into a poisonous wasteland.",
@@ -187,7 +215,13 @@
     "developer": "DANKIE",
     "publisher": "DANKIE",
     "price": "$9.99",
-    "t": {}
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": ""
+    }
   },
   "107410": {
     "description": "Experience true combat gameplay in a massive military sandbox. Deploy with a wide variety of single- and multiplayer content, a massive arsenal of modern weapons and vehicles, and limitless opportunities for content creation. Authentic, diverse, open - Arma 3 sends you to war.",
@@ -286,7 +320,17 @@
     "developer": "Sumo Digital",
     "publisher": "SEGA",
     "price": "$19.99",
-    "t": {}
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "Промчитесь по земле, воде и воздуху на невероятных трансформирующихся машинах, которые могут превращаться в лодки и самолеты прямо во время гонки.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "214340": {
     "description": "In Deponia, the world has degenerated into a vast garbage dump, in which the crotchety Rufus ekes out his sorry existence.",
