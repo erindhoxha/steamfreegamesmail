@@ -404,7 +404,8 @@ function homeHead(live, lang = "en") {
   const parts = [];
   if (keep.length) parts.push(t.keepNow(i18n.and(keep.map((g) => clean(g.title)), t.and), until ? day(until) : ""));
   if (weekends.length) parts.push(t.weekendNow(i18n.and(weekends.slice(0, 3).map((g) => clean(g.title)), t.and), weekends.length > 3 ? weekends.length - 3 : 0));
-  const description = parts.length ? `${parts.join(" ")} ${t.tail}` : t.defaultDescription;
+  const gap = ["zh", "ja"].includes(lang) ? "" : " "; // no spaces between sentences in Chinese and Japanese
+  const description = parts.length ? [...parts, t.tail].join(gap) : t.defaultDescription;
   if (!keep.length) return { description, structuredData: "" };
   const data = {
     "@context": "https://schema.org",
