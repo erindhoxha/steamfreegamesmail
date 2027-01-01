@@ -234,7 +234,15 @@
     "developer": "Keen Software House",
     "publisher": "Keen Software House",
     "price": "$19.99",
-    "t": {}
+    "t": {
+      "es": "Space Engineers es un sandbox espacial donde creas naves, estaciones y bases en un mundo 100% destructible. Explora planetas y el espacio, extrae recursos, sobrevive y combate solo o en multijugador, en modos Creativo o Supervivencia.",
+      "pt-br": "Space Engineers é um sandbox espacial onde você constrói naves, estações e bases em um mundo totalmente destrutível. Explore, colete recursos, sobreviva e lute sozinho ou com amigos nos modos Criativo ou Sobrevivência.",
+      "de": "Space Engineers ist ein Sci-Fi-Sandbox, in dem du Raumschiffe, Stationen und Basen baust. In einer komplett zerstörbaren Welt erkundest du Planeten, sammelst Ressourcen, überlebst Gefahren und kämpfst – solo oder im Multiplayer, in Creative oder Survival.",
+      "tr": "",
+      "pl": "Space Engineers to sandbox sci-fi, w którym budujesz statki, stacje i bazy w całkowicie destrukcyjnym świecie. Eksploruj kosmos, zbieraj surowce, walcz o przetrwanie i angażuj się w starcia solo lub z ekipą, w trybie Kreatywnym lub Przetrwania.",
+      "ru": "Space Engineers — это космический sandbox, где ты строишь корабли, станции и базы, всё разрушается и перестраивается. Исследуй миры, добывай ресурсы, выживай и сражайся — сам или с друзьями, в Creative или Survival.",
+      "ar": ""
+    }
   },
   "282800": {
     "description": "100% Orange Juice is a digital multiplayer board game populated by developer Orange Juice's all-star cast. Characters from Flying Red Barrel, QP Shooting, Suguri and Sora come together with all-new characters to duke it out... with dice.",
@@ -373,7 +381,17 @@
     "developer": "Pilgrim Adventures, GrabTheGames Studios",
     "publisher": "GrabTheGames, WhisperGames, TheGamesFortress",
     "price": "$0.99",
-    "t": {}
+    "t": {
+      "es": "Agregando un oscuro twist al genero de misterio, The Deed es un juego de Aventura/RPG sobre cómo hacer un asesinato y salir libre. Arran Bruce, el legítimo heredero de la Casa Dunshiel, regresa a casa para cobrar cuentas con su familia separada.",
+      "pt-br": "",
+      "de": "Eine kühne, dunkle Version der traditionellen Mordgeheimnis Geschichten, The Deed ist ein Abenteuer / RPG-Spiel in dem man mit Mord ungestraft davon kommt.",
+      "tr": "",
+      "pl": "",
+      "ru": "Удивительно темный и нестандартный взгляд на историю классического убийства. The Deed – приключенческая ролевая игра, в которой вам предстоит скрыть следы вашего преступления.",
+      "ar": "",
+      "zh": "基于一个曲折而又黑暗的传统谋杀故事，《恶果》是一部关于谋杀与逃脱的冒险/RPG游戏。艾伦. 布鲁斯，这个邓谢尔家族的合法继承人回到家中，要解决与这个疏远的家庭的积怨。",
+      "ja": ""
+    }
   },
   "431240": {
     "description": "Why have friends if not to play Golf... With Your Friends! Nothing is out of bounds as you take on courses filled with fast paced, exciting, simultaneous mini golf for up to 12 players!",
@@ -514,7 +532,13 @@
     "t": {
       "es": "",
       "pt-br": "",
-      "de": ""
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
     }
   },
   "581320": {
@@ -751,7 +775,17 @@
     "developer": "FuturLab",
     "publisher": "FuturLab",
     "price": "$24.99",
-    "t": {}
+    "t": {
+      "es": "PowerWash Simulator va de lavar a presión, ¡pero presión no tendrás ninguna! Haz que los relajantes sonidos del agua se lleven todas tus preocupaciones. Enciente tu hidrolimpiadora y elimina hasta la última mota de suciedad y mugre que encuentres para dejarlo todo como los chorros del oro.",
+      "pt-br": "",
+      "de": "Lass mit PowerWash Simulator den Druck ab! Spül deine Sorgen mit den beruhigenden Geräuschen von Hochdruck-Wasser weg. Starte deinen Hochdruckreiniger und sprenge jeden Schmutzfleck weg, den du finden kannst – alles mit dem einfachen, aber befriedigenden Ergebnis einer glänzenden Oberfläche.",
+      "tr": "",
+      "pl": "",
+      "ru": "Сбросьте давление вместе с игрой PowerWash Simulator! Смойте свои проблемы под успокаивающий звук водяной струи. Включите автоматическую мойку и с облегчением избавьтесь от грязи и старых пятен - насладитесь простым удовольствием, которое возникает, когда отчищаешь вещь до блеска.",
+      "ar": "",
+      "zh": "用《PowerWash Simulator》冲走压力！在高压水枪那令人宽慰的水声冲走你的烦恼！起动高能清洗器，用高压水流除净每一寸顽固污垢。看着强力冲洗后一切都亮闪闪的，心理满足就是这么简单。",
+      "ja": "PowerWash Simulatorで高圧水を放水しよう！高圧水の心地よい音で悩みを洗い流しましょう。高圧洗浄でピカピカに洗う素朴な満足感から始まり、パワーウォッシャーのスイッチを入れて、あらゆる泥や油汚れをすべて吹き飛ばしましょう。"
+    }
   },
   "1424910": {
     "description": "KEO is a team-based online multiplayer vehicle combat game set in a sci-fi post-apocalyptic world. Build your loadout to suit your playstyle and balance your team to dominate the battlefield using futuristic remote controlled vehicles!",
@@ -765,7 +799,17 @@
     "developer": "Eugene Zubko",
     "publisher": "Eugene Zubko",
     "price": "$1.99",
-    "t": {}
+    "t": {
+      "es": "Este video juego se dio cuenta de lo aburrido que había sido y ahora hace su mejor esfuerzo para arreglar eso.",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "Видеоигра, которая осознала, какая она скучная, и решила это исправить.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1551360": {
     "description": "Explore the vibrant open world landscapes of Mexico with limitless, fun driving action in the world’s greatest cars.",
