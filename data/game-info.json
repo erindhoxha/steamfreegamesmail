@@ -318,14 +318,29 @@
     "developer": "Nik Nak Studios",
     "publisher": "Nik Nak Studios",
     "price": "",
-    "t": {}
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Plündere, schieße, wirke Zauber und fahre in diesem chaotischen PvP-Roguelite. Level schnell auf, wähle wilde Skills im Draft und baue verrückte Kombos spontan zusammen. Teste dein Build in knackigem PvP ohne Warteschlangen oder Downtime – nur kompromisslose, nonstop Action.",
+      "tr": ""
+    }
   },
   "325180": {
     "description": "AppGameKit Classic is a powerful game development engine, ideal for Hobbyist and Indie developers. Choose to code in the easy to learn AppGameKit BASIC or use our libraries in C++ & XCode. Write your code once and deploy easily to multiple mobile & desktop platforms.",
     "developer": "TheGameCreators",
     "publisher": "TheGameCreators",
     "price": "",
-    "t": {}
+    "t": {
+      "es": "AppGameKit es un poderoso motor de desarrollo de juegos, ideal para aficionados y desarrolladores independientes. Elija codificar en el lenguaje fácil de aprender AppGameKit BASIC o use nuestras bibliotecas en C++ y XCode.",
+      "pt-br": "",
+      "de": "AppGameKit ist eine leistungsstarke Spielentwicklungs-Engine, ideal für Hobby- und Indie-Entwickler. Entscheiden Sie sich für das einfach zu lernende AppGameKit BASIC oder verwenden Sie unsere Bibliotheken in C++ oder/und XCode.",
+      "tr": "",
+      "pl": "",
+      "ru": "AppGameKit - мощный движок для разработки игр, идеально подходящий для разработчиков Hobbyist и Indie. Выберите код в легко узнаваемом AppGameKit BASIC или используйте наши библиотеки в C ++ и XCode. Напишите свой код один раз и легко разверните его на нескольких мобильных и настольных платформах.",
+      "ar": "",
+      "zh": "AppGameKit是一款功能强大的游戏开发引擎，非常适合Hobbyist和Indie开发者。选择在易于学习的AppGameKit BASIC中编码，或者在C ++＆XCode中使用我们的库。编写一次代码并轻松部署到多个移动和桌面平台。",
+      "ja": "AppGameKitは、HobbyistとIndieの開発者にとって理想的な強力なゲーム開発エンジンです。簡単にAppGameKit BASICを学習するか、C ++およびXCodeでライブラリを使用するかを選択してください。コードを一度書いて、複数のモバイル＆デスクトッププラットフォームに簡単に展開できます。"
+    }
   },
   "346110": {
     "description": "Stranded on the shores of a mysterious island, you must learn to survive. Use your cunning to kill or tame the primeval creatures roaming the land, and encounter other players to survive, dominate... and escape!",
@@ -404,7 +419,17 @@
     "developer": "Behaviour Interactive Inc.",
     "publisher": "Behaviour Interactive Inc.",
     "price": "$19.99",
-    "t": {}
+    "t": {
+      "es": "10 años de terror. 10 años de sustos y huidas. 10 años de sacrificios brutales y escapatorias emocionantes. Dead by Daylight es un juego de horror de multijugador (4 contra 1) en el que un jugador representa el rol del asesino despiadado y los 4 restantes juegan como supervivientes",
+      "pt-br": "10 anos de terror. 10 anos de sustos e situações perigosas. 10 anos de sacrifícios brutais e fugas emocionantes. Presos para sempre em um mundo abominável onde nem a morte é uma escapatória, quatro Sobreviventes determinados enfrentam um Assassino sanguinário em um jogo perverso de coragem e astúcia",
+      "de": "10 Jahre voller Horror. 10 Jahre voller Schreckmomente und spannender Begegnungen. 10 Jahre voller brutaler Opfer und adrenalingeladener Fluchtversuche Wähle eine Seite und betritt eine Welt voller Spannung und Grauen mit dem besten asymmetrischen Multiplayer-Spiel, das das Horrorgenre zu bieten hat",
+      "tr": "Dehşet dolu 10 yıl. Korkunç ve ucuz atlatılan anlarla dolu 10 yıl. Acımasızca kurban edilenler ve kıl payı kurtulanlarla dolu 10 yıl. Ölümün bile kaçış olmadığı bir kötülük diyarında sonsuza dek hapsolmuş dört kararlı Kurban, acımasız bir metanet ve zekâ oyununda kana susamış bir Katil ile yüzleşir.",
+      "pl": "",
+      "ru": "10 лет ужаса. 10 лет дрожи от внезапного испуга и рискованных моментов. 10 лет жестоких жертвоприношений и захватывающих дух побегов. Застряв во владениях неумолимого зла, где даже смерть не дарует избавление, четверо решительных выживших сталкиваются с кровожадным убийцей.",
+      "ar": "",
+      "zh": "10年恐惧相伴。10年的惊吓与刺激体验。10年的残暴献祭与惊险逃脱。 永久困于邪恶的幻境之中，即使死亡也无法逃脱，这是一场需要勇气和智慧的较量，四名意志坚定的逃生者在残忍对局中面对嗜血杀手。选择一方，进入多人非对称竞技游戏世界，获得最佳恐怖游戏体验。",
+      "ja": "恐怖に満ちた10年。ジャンプスケアに間一髪の回避、残酷な処刑に手に汗握る脱出劇…それは死と隣り合わせの10年。 不気味な悪が支配する領域に、永遠に閉じ込められた生存者たち…その死にさえ救済のない世界で、粘り強い生存者4人と血に飢えた殺人鬼1人が知恵と度胸の試される残酷なゲームに挑む。最高の非対称マルチプレイホラーゲームで生存者または殺人鬼となり、スリルと恐怖に満ちた世界を堪能しよう。"
+    }
   },
   "383120": {
     "description": "Build and explore in a true space sandbox survival adventure. Construct mighty capital vessels, sprawling planetary settlements, and vast space stations in your galactic journey to discover the mysteries of Empyrion!",
@@ -517,7 +542,17 @@
     "developer": "Funcom, Inflexion Games",
     "publisher": "Funcom",
     "price": "$39.99",
-    "t": {}
+    "t": {
+      "es": "Conan Exiles Enhanced es un juego de supervivencia en un mundo abierto ambientado en las tierras de Hiboria, ahora en Unreal Engine 5 con mejoras visuales. ¡SOBREVIVE, CONSTRUYE y DOMINA solo o con amigos en un mundo lleno de aventuras!",
+      "pt-br": "Conan Exiles Enhanced é um jogo de sobrevivência em mundo aberto ambientado nas terras míticas de Hyboria, agora com Unreal Engine 5. SOBREVIVA, CONSTRUA e DOMINE sozinho ou com amigos em um mundo cheio de aventuras!",
+      "de": "Conan Exiles Enhanced ist ein Open-World-Survival-Spiel in den mythischen Ländern von Hyboria, jetzt auf Unreal Engine 5 aufgerüstet. ÜBERLEBE, BAUE und DOMINIERE allein oder mit Freunden in einer abenteuerlichen Welt!",
+      "tr": "",
+      "pl": "Conan Exiles Enhanced to gra survivalowa w otwartym świecie osadzona w Hyborii, teraz na Unreal Engine 5 z oszałamiającą grafiką. PRZETRWAJ, BUDUJ i DOMINUJ sam lub ze znajomymi w świecie pełnym przygód!",
+      "ru": "Conan Exiles Enhanced — это игра на выживание в открытом мире в землях Хайбории, теперь на Unreal Engine 5 с потрясающей графикой. ВЫЖИВАЙТЕ, СТРОЙТЕ и ДОМИНИРУЙТЕ в мире, полном приключений!",
+      "ar": "",
+      "zh": "《流放者柯南：增强版》是一款设定在神秘海玻瑞亚大陆的开放世界生存游戏。现已全面升级至虚幻引擎5，为您呈现令人惊叹的视觉效果与更为流畅的性能。在这个充满无尽冒险的世界里，与好友并肩或独自一人，生存、建造并征服一切！",
+      "ja": "Conan Exiles Enhancedはハイボリアの神話的な土地を舞台にしたオープンワールド・サバイバルゲームです。Unreal Engine 5にアップグレードされ、驚異的なビジュアルに進化しました。冒険に満ちた世界で、生き残り、構築し、支配しましょう！"
+    }
   },
   "447820": {
     "description": "Experience close-quarters battles in iconic WWII settings. Defend the line, storm the beach, torch the enemy, or use a radio to call in fire support. Day of Infamy is a teamwork-oriented shooter that will keep you on your toes and coming back for more with its diverse game modes and authentic arsenal.",
@@ -613,7 +648,17 @@
     "developer": "Two Point Studios",
     "publisher": "SEGA",
     "price": "$29.99",
-    "t": {}
+    "t": {
+      "es": "Diseña hospitales increíbles, cura enfermedades extrañas y gestiona al problemático personal mientras extiendes tus ramas sanitarias por el condado de Two Point.",
+      "pt-br": "",
+      "de": "Verbreite dein neues Gesundheitsunternehmen in ganz Two Point County! Entwirf atemberaubende Krankenhäuser, heile seltsame Krankheiten und verwalte anstrengende Mitarbeiter.",
+      "tr": "",
+      "pl": "Projektuj funkcjonalne szpitale, lecz najdziwniejsze choroby i zarządzaj humorzastym personelem, tworząc prężnie rozwijającą się sieć placówek medycznych w całym Two Point.",
+      "ru": "Создавайте шикарные больницы, лечите диковинные болезни и разбирайтесь с ненадёжными сотрудниками, расширяя охват своего медицинского учреждения в округе Две Вершины.",
+      "ar": "",
+      "zh": "打造一流医院、治疗稀奇古怪的病症、管理各种棘手的医护人员，将你刚起步的医疗机构规模扩大至整个双点县。",
+      "ja": ""
+    }
   },
   "544610": {
     "description": "In Battlestar Galactica Deadlock™ you’ll take command of the Colonial Fleet in defense of the Twelve Colonies during the First Cylon War. Lead many different types of ships in this 3D tactical game. Every decision counts, your strategy will be vital – can you ensure mankind’s survival?",
