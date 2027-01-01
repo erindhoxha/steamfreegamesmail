@@ -242,7 +242,14 @@
     "price": "$59.99",
     "t": {
       "es": "Gobierna tu territorio y domina el mundo con libertad, profundidad y rigor histórico sin precedentes. Reescribe la historia del mundo y construye un imperio para la posteridad.",
-      "pt-br": "Governe as suas terras e domine o mundo com níveis sem precedentes de liberdade, profundidade e precisão histórica. Escreva uma nova história do mundo e construa um império para a eternidade."
+      "pt-br": "Governe as suas terras e domine o mundo com níveis sem precedentes de liberdade, profundidade e precisão histórica. Escreva uma nova história do mundo e construa um império para a eternidade.",
+      "de": "Beherrsche dein Land – und vielleicht die Welt – mit unvergleichlicher Freiheit, Tiefe und historischer Genauigkeit. Schreibe die Geschichte der Welt neu und errichte ein Reich, das die Zeitalter überdauert.",
+      "tr": "Ülkeni yönet ve eşi benzeri görülmemiş özgürlük, derinlik ve tarihsel tutarlılıkla dünyanın hakimi ol. Dünyanın tarihini yeniden yaz ve çağlara meydan okuyacak bir imparatorluk inşa et.",
+      "pl": "Sprawuj rządy nad swoją ziemią i zawładnij światem, korzystając z niezrównanej swobody, głębi rozgrywki i realizmu historycznego. Napisz historię świata na nowo i zbuduj imperium, które przetrwa wieki.",
+      "ru": "Управляйте своими землями и миром с полной свободой действий, проработанным игровым процессом и исторической точностью.",
+      "ar": "تمنحك Europa Universalis IV السيطرة على دولة عبر أربعة قرون درامية مثيرة. احكم أرضك، وسيطر على العالم بحرية، وتعمُّق، ودقة تاريخية لا مثيل لها. اكتب تاريخًا جديدًا للعالم، وابنِ إمبراطورية يشهد لها التاريخ.",
+      "zh": "以前所未见的自由、深度及历史真实性统治您的领土，最终称霸世界。撰写全新的世界历史，建立经久不衰的伟大帝国。",
+      "ja": "他に例を見ないレベルの自由度、奥深さ、歴史的正確さを備えたこのゲームで、自分の国を統治し、世界を征服しましょう。世界の歴史を書き換え、歴史に名を残す帝国を作り上げるのです。"
     }
   },
   "239140": {
@@ -350,7 +357,17 @@
     "developer": "Warhorse Studios",
     "publisher": "Warhorse Studios, Deep Silver",
     "price": "$29.99",
-    "t": {}
+    "t": {
+      "es": "Kingdom Come: Deliverance es un RPG de mundo abierto basado en la historia que te sumerge en una aventura épica en el Sacro Imperio Romano. Venga la muerte de tus padres mientras luchas contra fuerzas invasoras, haz misiones dinámicas y haz elecciones influyentes.",
+      "pt-br": "Kingdom Come: Deliverance é um RPG histórico onde você embarca em uma aventura épica pelo mundo aberto e gigantesco da Boêmia medieval. Vingue a morte de seus pais enquanto enfrenta hordas invasoras e se envolva em missões onde suas escolhas influenciam o mundo à sua volta.",
+      "de": "Kingdom Come: Deliverance ist ein Rollenspiel mit offener Spielwelt, das euch auf eine abenteuerliche Reise ins Heilige Römische Reich entführt. Bekämpft die feindlichen Horden, die in euer Land einfallen, trefft richtungsweisende Entscheidungen, welche den Verlauf des Spiels verändern, und rächt den Tod eurer Eltern.",
+      "tr": "Kingdom Come: Deliverance Kutsal Roma İmparatorluğu topraklarında destansı bir maceraya katılabileceğin hikâye odaklı, açık dünya bir rol yapma oyunudur. İstilacılarla savaş, yenilikçi görevlere çık, etkili kararlar ver ve ailenin intikamını al.",
+      "pl": "Kingdom Come: Deliverance to narracyjna RPG z otwartym światem, w której przeniesiesz się do Świętego Cesarstwa Rzymskiego, by przeżyć niezwykłą przygodę. Pomścij śmierć swoich rodziców, walcząc z nadciągającymi siłami wroga, rozwiązując zadania, zmieniające przebieg gry czy podejmując strategiczne decyzje.",
+      "ru": "Kingdom Come: Deliverance – это захватывающая РПГ с открытым миром, которая перенесёт вас в эпическое приключение в Священную Римскую империю. Отомстите за смерть ваших родителей, сражаясь с силами вторжения, выполняйте квесты, изменяйте мир своими решениями.",
+      "ar": "Kingdom Come: Deliverance هي لعبة تقمص أدوار في عالم مفتوح مبنية على قصة تغمرك في مغامرة ملحمية في الإمبراطورية الرومانية المقدسة. انتقم لموت والديك في الوقت الذي تقاتل فيه القوات الغازية وانطلق في مهام تغير من مسار اللعبة واتخذ قرارات مؤثرة.",
+      "zh": "《天国：拯救》是一个能让你沉浸于在神圣罗马帝国的史诗冒险的剧情向、开放世界角色扮演游戏。与入侵的敌人战斗以为你死去的双亲报仇。完成能改变剧情走向的任务，并做好每个能影响剧情的选择。",
+      "ja": "貴方はヘンリー、鍛冶屋のひとり息子。穏やかだった生活は、ボヘミア王国の混乱に巻き込まれ、傭兵部隊が彼の村を焼き落とすことで一変しました。残忍な攻撃を狭く避けて、貴方は剣をつかんで戦う。 貴方の両親の死に復讐し、侵略軍を撃退するのを手伝ってください！"
+    }
   },
   "381210": {
     "description": "10 years of horror. 10 years of jump scares and close calls. 10 years of brutal sacrifices and thrilling escapes. Trapped forever in a realm of eldritch evil where even death is not an escape, four determined Survivors face a bloodthirsty Killer in a vicious game of nerve and wits.",
@@ -388,7 +405,17 @@
     "developer": "Offworld",
     "publisher": "Offworld",
     "price": "$39.99",
-    "t": {}
+    "t": {
+      "es": "Squad es un FPS táctico que ofrece experiencias de combate auténticas a través del trabajo en equipo, la comunicación y el combate realista. Cierra la brecha entre el shooter arcade y el realismo militar con batallas de 100 jugadores, guerra con armas combinadas y construcción de bases.v",
+      "pt-br": "Squad é um jogo em primeira pessoa de 50 jogadores contra 50 que tem como objetivo capturar o realismo em combate através da comunicação e equipe. As principais características incluem jogabilidade de armas combinadas com veículos mapas em larga escala construção de base e comunicação por voz (VoIP)",
+      "de": "Squad ist ein taktischer FPS, der authentische Kampferlebnisse durch Teamarbeit, Kommunikation und realistische Gefechte bietet. Es überbrückt die Lücke zwischen Arcade-Shooter und militärischem Realismus mit 100-Spieler-Schlachten, kombinierter Kriegsführung und Basisbau.",
+      "tr": "Squad, iletişim ve takım çalışması ile muharebe gerçekçiliğini yakalamayı hedefleyen 50 vs 50 kişilik çok oyunculu birinci şahıs nişancı oyundur. Özellikleri ise araç bazlı kombine silah oyunu olması, büyük ölçekli ortamlar, üs inşası ve pozisyonunuza göre konuşabildiğiniz radyo.",
+      "pl": "Squad to sieciowy fps dla 100 osób, którego celem jest realistyczne ukazanie bitew. Gra stawia na komunikację oraz współpracę między piechotą i pojazdami. Oferuje wielkie mapy, wznoszenie umocnień oraz wbudowany komunikator głosowy do rozmowy z pobliskimi graczami lub przez radio.",
+      "ru": "Squad — это тактический FPS, предлагающий аутентичный боевый опыт: реалистичные сражения, командная работа и коммуникация. Squad объединяет элементы аркадных шутеров и военого реализма в битвах на 100 игроков с участием техники и строительством укреплений.",
+      "ar": "المجموعة هي لعبة جماعية 50 ضد 50 اطلاق نار من المنظور الاول تهدف لتحقيق الواقعية القتالية من خلال التواصل والعمل الجماعي, الميزات الأساسية هي لعب مشترك بين الآليات والمشاة, بيئات بمقياس كبير, بناء قواعد, و تواصل صوتي موضعي مدمج من أجل التكلم القريب و الراديو.",
+      "zh": "Squad（战术小队）是一款战术第一人称射击，通过团队合作、持续沟通和逼真的游戏玩法提供真实的战斗体验。旨在通过 100 人大型战场、步兵与载具联合作战、基地建设和集成的 VOIP语音沟通系统拉近射击游戏与军事模拟体验之间的距离。",
+      "ja": ""
+    }
   },
   "397540": {
     "description": "The original shooter-looter returns, packing bazillions of guns and a mayhem-fueled adventure! Blast through new worlds and enemies as one of four new Vault Hunters.",
@@ -512,7 +539,14 @@
     "developer": "10 Chambers",
     "publisher": "10 Chambers",
     "price": "$39.99",
-    "t": {}
+    "t": {
+      "es": "GTFO es un shooter cooperativo extremo con tintes de terror que alterna entre el suspense y la acción más explosiva. El sigilo, la estrategia y el trabajo en equipo serán fundamentales para sobrevivir en esta letal prisión subterránea. Trabaja en equipo... o muere con tu equipo.",
+      "pt-br": "GTFO é um jogo de tiro de horror cooperativo hardcore que leva você do suspense eletrizante à ação explosiva num piscar de olhos. É preciso furtividade, estratégia e trabalho em equipe para sobreviver em sua mortal prisão subterrânea. Trabalhem juntos ou morram juntos.",
+      "de": "GTFO ist ein Hardcore-Horror-Koop-Shooter, bei dem sich Nervenkitzel und explosive Action im Sekundentakt abwechseln. Strategie, List und Teamarbeit sind nötig, um im tödlichen unterirdischen Gefängnis zu überleben. Arbeitet zusammen - oder sterbt zusammen.",
+      "tr": "",
+      "pl": "GTFO to ekstremalna kooperacyjna strzelanka w konwencji horroru, która przyśpiesza bicie serca pełnymi napięcia chwilami i dynamiczną walką. Aby przetrwać, trzeba się skradać, planować działania i współpracować z innymi. Bez tego wszyscy zginiecie.",
+      "ru": "В жестоком командном шутере GTFO вы должны сражаться как единое целое – или все поляжете в этой жуткой подземной тюрьме. А чтобы преуспеть, помните о правиле «четырех С»: скорость, скрытность, стратегия, слаженная командная работа."
+    }
   },
   "504370": {
     "description": "BATTLERITE​ ​is​ ​an​ ​action-packed​ ​team​ ​arena​ ​brawler.​ ​Experience​ ​the​ ​unique​ ​combination​ ​of​ top-down​ ​shooter​ meets​ ​fast-paced​ ​fighting​ ​game and challenge ​friends​ ​and​ foes​ ​in​ ​a​ ​battle​ ​of reaction. The Arena awaits!",
@@ -861,7 +895,17 @@
     "developer": "Playground Games",
     "publisher": "Xbox Game Studios",
     "price": "$59.99",
-    "t": {}
+    "t": {
+      "es": "Explora los coloridos paisajes del mundo abierto de México con una acción de conducción ilimitada y divertida en los mejores coches del mundo.",
+      "pt-br": "Explore as paisagens vibrantes de mundo aberto do México com diversão e velocidade sem limites com os melhores carros do mundo.",
+      "de": "Erkunden Sie die pulsierenden Open-World-Landschaften Mexikos mit grenzenlosem Fahrspaß in den besten Autos der Welt.",
+      "tr": "Dünyanın en harika araçlarında sınırsız ve eğlenceli sürüş aksiyonuyla Meksika'nın canlı açık dünya manzaralarını keşfedin.",
+      "pl": "Eksploruj tętniące życiem otwarte krajobrazy Meksyku poprzez wciągającą jazdę najwspanialszymi samochodami świata bez ograniczeń.",
+      "ru": "Исследуйте яркие пейзажи Мексики в открытом мире с безграничным, захватывающим движением на лучших в мире автомобилях.",
+      "ar": "مغامرتك الفائقة في Horizon بانتظارك! استكشف مناظر العالم المفتوح النابضة بالحياة والمتطورة دومًا في المكسيك مع أساليب الحركة الممتعة بلا حدود أثناء قيادة مئات من أعظم السيارات في العالم. ابدأ مغامرتك في Horizon اليوم وأضف إلى قائمة رغباتك!",
+      "zh": "驾驶世界上最棒的赛车，探索墨西哥生机勃勃的开放世界景观，体验无限的驾驶乐趣。",
+      "ja": "メキシコの活気に満ちたオープン ワールドの風景を探索し、世界最高のマシンで無限で楽しいドライビング アクションをお楽しみください。"
+    }
   },
   "1621690": {
     "description": "Explore a vast cavern of creatures, relics and resources in a mining sandbox adventure for 1-8 players. Mine, build, fight, craft and farm to unravel the mystery of the ancient Core.",
