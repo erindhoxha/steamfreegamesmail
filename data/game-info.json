@@ -545,7 +545,10 @@
       "de": "GTFO ist ein Hardcore-Horror-Koop-Shooter, bei dem sich Nervenkitzel und explosive Action im Sekundentakt abwechseln. Strategie, List und Teamarbeit sind nötig, um im tödlichen unterirdischen Gefängnis zu überleben. Arbeitet zusammen - oder sterbt zusammen.",
       "tr": "",
       "pl": "GTFO to ekstremalna kooperacyjna strzelanka w konwencji horroru, która przyśpiesza bicie serca pełnymi napięcia chwilami i dynamiczną walką. Aby przetrwać, trzeba się skradać, planować działania i współpracować z innymi. Bez tego wszyscy zginiecie.",
-      "ru": "В жестоком командном шутере GTFO вы должны сражаться как единое целое – или все поляжете в этой жуткой подземной тюрьме. А чтобы преуспеть, помните о правиле «четырех С»: скорость, скрытность, стратегия, слаженная командная работа."
+      "ru": "В жестоком командном шутере GTFO вы должны сражаться как единое целое – или все поляжете в этой жуткой подземной тюрьме. А чтобы преуспеть, помните о правиле «четырех С»: скорость, скрытность, стратегия, слаженная командная работа.",
+      "ar": "",
+      "zh": "《GTFO》是一款极端讲求合作的硬核恐怖射击游戏，能让你前一秒还在提心吊胆，下一秒就激烈开战。唯有靠潜行、策略和团队配合，方可在致命的地下监狱中搏得一线生机。不同心协力，就等着同归于尽吧。",
+      "ja": "GTFOは、極限の緊迫から突然激しいアクションへと展開する、協力型ホラーFPSだ。ステルス、戦略、そしてチームワークを駆使し、危険な地底監獄から脱出せよ。共に生き延びろ、さもなくば全滅だ。"
     }
   },
   "504370": {
@@ -649,7 +652,9 @@
     "developer": "Flashbulb",
     "publisher": "Flashbulb",
     "price": "$24.99",
-    "t": {}
+    "t": {
+      "es": "Crea y desátate en el mundo abierto de Trailmakers. Desarrolla tu habilidad para crear e innovar en Trailmakers. Un sandbox de ingeniería nunca visto, potenciado por la comunidad de jugadores más creativa del mundo."
+    }
   },
   "640890": {
     "description": "Navigate through psychadelic mazes to chill electornic beats. Imagine a mix between Super Meat Boy and Geometry Wars.",
@@ -714,21 +719,51 @@
     "developer": "Other Ocean Interactive",
     "publisher": "Other Ocean Group",
     "price": "$9.99",
-    "t": {}
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Project Winter ist ein Multiplayer-Spiel für 8 Personen, in dem es umsÜberleben und um Täuschung geht. Kommunikation und Teamarbeit sind für die Überlebenden entscheidend, wenn sie entkommen wollen. Sammelt Ressourcen, repariert Anlagen und trotzt gemeinsam der Wildnis.",
+      "tr": "",
+      "pl": "",
+      "ru": "Project Winter — многопользовательская игра для 8 игроков, основанная на социальной маскировке и выживании. Чтобы спастись, выжившим необходимо общаться и работать в команде. Собирайте ресурсы, ремонтируйте постройки и покоряйте дикую природу плечом к плечу.",
+      "ar": "",
+      "zh": "在《冬日计划》中，生存只是开始。与伙伴合作，在冰雪荒原中求生并逃离，但不要掉以轻心。背叛者早已潜伏在你们身边，准备撒谎、破坏，让最亲密的朋友反目成仇。《冬日计划》2.0版本将于9月18日发布，敬请关注！",
+      "ja": "『Project Winter』ソーシャルな騙し合いとサバイは8人のプレイヤーによる、バルにフォーカスしたマルチプレイヤーゲームです。「サバイバー」側の究極の目標は「生き延びる」ことであり、そのためにはコミュニケーションとチームワークが何よりも重要です。リソースを集め、建物などを修理し、危険な荒野を共に生き延びていかなければなりません。"
+    }
   },
   "805550": {
     "description": "Assetto Corsa Competizione, the official GT World Challenge videogame. Thanks to the extraordinary quality of simulation, you will experience the atmosphere of the GT3 championship. Compete against official drivers, teams, cars and official circuits reproduced to the highest quality ever seen.",
     "developer": "Kunos Simulazioni",
     "publisher": "505 Games",
     "price": "$39.99",
-    "t": {}
+    "t": {
+      "es": "Assetto Corsa Competizione es el nuevo juego oficial de la GT World Challenge. La excelente simulación del juego te permitirá experimentar la auténtica atmósfera de un campeonato homologado por la FIA GT3, en el que te enfrentarás a circuitos, vehículos, equipos y pilotos oficiales.",
+      "pt-br": "Assetto Corsa Competizione é o novo jogo oficial do GT World Challenge. Graças à qualidade extraordinária da simulação, o jogo permitirá que você experimente a atmosfera real do campeonato homologado pela FIA GT3, competindo contra motoristas, equipes, carros e circuitos oficiais.",
+      "de": "Das neue offizielle Videospiel der GT World Challenge. Dank der außergewöhnlichen Qualität der Simulation kann man mit diesem Spiel die echte Atmosphäre der FIA GT3-Meisterschaft erleben und gegen die Fahrer, Teams und Autos auf den Rennstrecken antreten.",
+      "tr": "",
+      "pl": "",
+      "ru": "Assetto Corsa Competizione — новая видеоигра, выпущенная самим чемпионатом GT World Challenge. Выдающееся качество симуляции позволяет прочувствовать атмосферу гонок FIA GT3 и вступить в борьбу против официальных пилотов на автомобилях и трассах реального чемпионата.",
+      "ar": "",
+      "zh": "Assetto Corsa Competizione是最新的宝珀GT系列赛官方授权游戏。该作优异的拟真水平能让玩家感受FIA GT3系列赛的独特氛围，游戏内有官方赛车手、车队、车辆与赛道，这些内容将以高水准的精确细节呈现。",
+      "ja": "公式 GT World Challenge レーシング・ゲーム『Assetto Corsa Competizione』 GT3チャンピオンシップの臨場感をそのまま体験せよ。公式ドライバー、チーム、マシン、サーキットが、史上最高の精度で完全再現。"
+    }
   },
   "962130": {
     "description": "The world is a vast, beautiful and dangerous place – especially when you have been shrunk to the size of an ant. Can you thrive alongside the hordes of giant insects, fighting to survive the perils of the backyard?",
     "developer": "Obsidian Entertainment",
     "publisher": "Xbox Game Studios",
     "price": "$39.99",
-    "t": {}
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1134700": {
     "description": "MMORPG full of details that create a unique immersion and the spirit of adventure! Play your role in the life-filled medieval world controlled by players.",
@@ -946,7 +981,17 @@
     "developer": "Torn Banner Studios",
     "publisher": "Tripwire Presents",
     "price": "$39.99",
-    "t": {}
+    "t": {
+      "es": "Vuelve al campo de batalla medieval definitivo. Chivalry 2 es un juego multijugador de batallas en primera persona inspiradas en las películas de estilo medieval.",
+      "pt-br": "Volte para o campo de batalha medieval definitivo. Chivalry 2 é um jogo multijogador de combate em primeira pessoa inspirado em batalhas épicas de filmes medievais. Os jogadores são levados para a ação de todos os momentos icônicos da época, desde choque de espadas, cercos de castelo e muito mais.",
+      "de": "Kehre auf das ultimative mittelalterliche Schlachtfeld zurück. Chivalry 2 ist ein Mehrspieler-Slasher in der Egoperspektive, inspiriert von epischen Schlachten aus Mittelalterfilmen. Spieler erleben all die legendären Momente dieser Ära – großen Burgbelagerungen und mehr.",
+      "tr": "Chivalry 2 ortaçağ filmlerindeki savaşlardan ilham alarak ortaya çıkmış çevrimiçi bir birinci şahıs 'slasher' oyunudur. Oyuncular, çarpışan kılıçlardan alev oku yağmurlarına ve büyük kale kuşatmalarına kadar.",
+      "pl": "Powrót na najlepsze średniowieczne pole bitwy. Chivalry 2 to wieloosobowa walka z perspektywy pierwszej osoby, zainspirowana średniowiecznymi bitwami z filmów. Gracze są rzucani w wir niezapomnianych widoków tej epoki – od walki na miecze czy ogromne oblężenia zamków.",
+      "ru": "Возвращение на уникальное средневековое поле боя. Chivalry 2 — это многопользовательский слэшер от первого лица, вдохновленный средневековыми битвами из фильмов.",
+      "ar": "Chivalry 2 هي لعبة قتال بالأسلحة الحادة من منظور الشخص الأول متعددة اللاعبين مستوحاه من معارك الأفلام الملحمية عن العصور الوسطى. يُقحم اللاعبون في إثارة كل لحظة مميزة للعصر - من السيوف المتصاعدة إلى عواصف السهام المشتعلة حتى حصار القلاع المترامية الأطراف والمزيد.",
+      "zh": "回到终极中世纪战场。 《Chivalry 2》是一款灵感源于中世纪战争史诗电影的多人第一人称砍杀游戏。玩家们将体验到这个时代的所有标志性时刻——从剑刃交锋，到燃烧箭雨，再到铺天盖地的城堡围攻等等，应有尽有。",
+      "ja": "究極の中世の戦場へ回帰しよう。 Chivalry 2は、中世を舞台にした映画の壮大なバトルにインスパイアされた、マルチプレイヤーの一人称視点スラッシャーです。プレイヤーは、この時代に起こったすべての象徴的な瞬間へ入り込むことができます。"
+    }
   },
   "2399830": {
     "description": "ARK is reimagined from the ground-up into the next-generation of video game technology with Unreal Engine 5! Form a tribe, tame & breed hundreds of unique dinosaurs and primeval creatures, explore, craft, build, and fight your way to the top of the food-chain. Your new world awaits!",
