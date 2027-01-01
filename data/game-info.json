@@ -243,7 +243,16 @@
     "developer": "Fatshark",
     "publisher": "Fatshark",
     "price": "$29.99",
-    "t": {}
+    "t": {
+      "es": "Vive Warhammer Fantasy como nunca lo habías visto en Warhammer: End Times – Vermintide, el juego de acción cooperativo para 1-4 jugadores que dio origen a la serie Tide. Juega con uno de los cinco héroes y contén a los skaven antes de que roan la ciudad de Ubersreik hasta los huesos.",
+      "pt-br": "",
+      "de": "In Warhammer: End Times – Vermintide, dem Koop-Actionspiel für 1–4 Spieler, das die Tide-Reihe begründet hat, erlebst du Warhammer Fantasy, wie du es noch nie gesehen hast. Spiele einen von fünf Helden und halte die Skaven auf, bevor sie die Stadt Ubersreik bis auf die Knochen abnagen.",
+      "tr": "",
+      "pl": "",
+      "ru": "Откройте для себя Warhammer Fantasy таким, каким вы его ещё не видели, в Warhammer: End Times – Vermintide — кооперативном экшене на 1–4 игроков, положившем начало серии Tide. Играйте за одного из пяти героев и сдержите скавенов, пока они не обглодали город Убершрайк до костей.",
+      "ar": "",
+      "zh": ""
+    }
   },
   "236850": {
     "description": "Rule your land and dominate the world with unparalleled freedom, depth and historical accuracy. Write a new history of the world and build an empire for the ages.",
@@ -322,7 +331,12 @@
       "es": "",
       "pt-br": "",
       "de": "Plündere, schieße, wirke Zauber und fahre in diesem chaotischen PvP-Roguelite. Level schnell auf, wähle wilde Skills im Draft und baue verrückte Kombos spontan zusammen. Teste dein Build in knackigem PvP ohne Warteschlangen oder Downtime – nur kompromisslose, nonstop Action.",
-      "tr": ""
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "在这款混乱的PVP Roguelite游戏中掠夺物资、射击敌人、施放技能并驾驶车辆。快速升级，抽选狂野技能，自由打造疯狂组合。在这个GTA风格的大逃杀混战中，没有排队或死亡等待时间，你必须随时准备为最终胜利而战。",
+      "ja": ""
     }
   },
   "325180": {
@@ -453,7 +467,17 @@
     "developer": "AMPLITUDE Studios",
     "publisher": "AMPLITUDE Studios",
     "price": "$39.99",
-    "t": {}
+    "t": {
+      "es": "Endless Space 2 es un juego estratégico de ciencia ficción espacial que incluye la fórmula “solo un turno más” y se ambienta en el misterioso universo Endless. Como líder de tu civilización, ¿impondrás tu visión y levantarás el imperio estelar más poderoso?",
+      "pt-br": "Endless Space 2 é uma envolvente e viciante ópera espacial estratégica, ambientada no misterioso universo dos Endless. No comando de sua civilização, será você capaz de impor sua visão e criar o maior império entre as estrelas?",
+      "de": "Endless Space 2 ist ein rundenbasiertes Space Opera Strategiespiel, die in der mysteriösen Endless Universe nimmt. Als Anführer Ihrer Zivilisation erlegen Sie Ihre Vision, das grösste stellare Reich zu entwickeln?",
+      "tr": "",
+      "pl": "Endless Space 2 to epicka, turowa strategia science fiction, która pozwoli ci się wcielić w fascynującą rolę przywódcy cywilizacji stawiającej pierwsze kroki w otchłaniach międzygwiezdnej przestrzeni. Twoja wizja − ich przyszłość.",
+      "ru": "Endless Space 2 - это пошаговая военно-политическая sci-fi стратегия, в которой вам выпадет уникальная возможность стать правителем целой цивилизации и повести ее к холодным глубинам космоса. Ваши амбиции - залог ее будущего.",
+      "ar": "",
+      "zh": "《Endless Space 2》是一款讲求策略的宇宙史诗游戏，让您在神秘的无尽宇宙中，禁不住就会“再玩一个回合就好”。作为一个文明的领导者，您是否能够大展经纶，实现愿景，建立起最伟大的星际帝国？",
+      "ja": ""
+    }
   },
   "393380": {
     "description": "Squad is a tactical FPS that provides authentic combat experiences through teamwork, communication, and realistic combat. It bridges the gap between arcade shooter and military realism with 100-player battles, combined-arms warfare, and base building.",
@@ -494,7 +518,17 @@
     "developer": "ComonGames",
     "publisher": "ComonGames",
     "price": "$9.99",
-    "t": {}
+    "t": {
+      "es": "The Uncertain es un juego de aventura basado en una historia, y ambientado en un mundo postapocalíptico. Experimenta el ambiente misterioso de cada lugar cuidadosamente explorado, resuelve rompecabezas, toma decisiones trascendentales y analiza temas fascinantes para descubrir toda la verdad oculta.",
+      "pt-br": "The Uncertain é um jogo de aventura, com foco no enredo, ambientado em pós-apocalíptico. Sinta a vibração misteriosa de cada um dos locais explorados com detalhes, solucione diversos quebra-cabeças, tome decisões fatídicas e discuta assuntos intrigantes para revelar toda a verdade que está sendo escondida de você.",
+      "de": "The Uncertain ist ein storybasiertes Adventure in einer postapokalyptischen Welt.",
+      "tr": "",
+      "pl": "The Uncertain to gra przygodowa osadzona w postapokaliptycznym świecie. Poczuj atmosferę tajemnicy, przemierzając wszystkie zakątki świata gry, rozwiązuj rozmaite łamigłówki, podejmuj ważne decyzje, omawiaj intrygujące tematy i poznaj całą prawdę, którą trzymano przed tobą w tajemnicy.",
+      "ru": "The Uncertain – сюжетная игра в жанре adventure, действие которой происходит в постапокалиптическом мире. Окунитесь в загадочную атмосферу и примите решения, от которых будет зависеть судьба вашего героя.",
+      "ar": "",
+      "zh": "",
+      "ja": "Uncertainは、終末後の世界を舞台にしたストーリー主導のアドベンチャーゲームです。慎重に探索された各々の場所の神秘的な雰囲気を体験し、多様なパズルを解き、運命的な決定を下し、興味ある事柄について話し合い、隠された真実の全貌を突き止めましょう。"
+    }
   },
   "418460": {
     "description": "Red Orchestra Series' take on Vietnam: 64-player MP matches; 20+ maps; US Army & Marines, PAVN/NVA, NLF/VC; Australians and ARVN forces; 50+ weapons; 4 flyable helicopters; mines, traps and tunnels; Brutal. Authentic. Gritty. Character customization. And napalm in the morning.",
@@ -801,7 +835,17 @@
     "developer": "Ivory Tower",
     "publisher": "Ubisoft",
     "price": "$29.99",
-    "t": {}
+    "t": {
+      "es": "Adéntrate en la escena de los deportes de motor norteamericanos mientras exploras y dominas Estados Unidos por tierra, mar y aire. Novedad: ¡juega a The Crew 2 en línea o sin conexión con el nuevo modo Híbrido, ya disponible!",
+      "pt-br": "Enfrente o cenário dos esportes automotivos americanos enquanto explora e domina a terra, o ar e o mar pelos Estados Unidos. Novo: jogue The Crew 2 offline ou online com o novo modo Híbrido, já disponível!",
+      "de": "Erkunde die gesamten USA zu Land, zu Luft und zu Wasser und beherrsche die amerikanische Motorsportszene. Jetzt neu: Spiele The Crew 2 offline oder online mit dem neuen Hybridmodus – jetzt erhältlich!",
+      "tr": "ABD'nin dört bir yanında keşifler yapıp karada, havada ve denizde hükmederek Amerikan motor sporları sahnesine çıkın. Yeni: Şimdi mevcut olan yeni Hibrit mod ile The Crew 2'yi çevrim dışı veya çevrim içi oynayın!",
+      "pl": "Zmierz się z amerykańską sceną sportów motorowych, eksplorując i dominując nad ziemią, powietrzem i wodą Stanów Zjednoczonych. Nowość: Graj w The Crew 2 w trybie offline lub sieciowym dzięki nowej opcji hybrydowej, dostępnej już teraz!",
+      "ru": "Приобщитесь к американскому гоночному спорту. Покоряйте дороги, властвуйте на море и господствуйте в небе на просторах одного из самых потрясающих открытых миров в истории. Новинка: играйте в The Crew 2 как онлайн, так и офлайн в новом гибридном режиме, который доступен прямо сейчас!",
+      "ar": "كن جزءًا من مشهد سباقات السيارات الأمريكية حيث يمكنك الاستكشاف والسيطرة على الأرض والجو والبحر في كل الولايات المتحدة الأمريكية. مع مجموعة كبيرة من السيارات، والدراجات، والقوارب، والطائرات، خض المنافسة ضمن مجموعة كبيرة من ضوابط القيادة.",
+      "zh": "你将在这里探索并统御美国的大地、高空与海洋，挑战美国赛车界。 全新推出：现在即可通过全新的混合模式，在线或离线畅玩《飙酷车神2》！",
+      "ja": "アメリカのモータースポーツの世界に挑み、アメリカ全土の陸、海、空を制覇しよう。 新機能：『ザ クルー2』をオンラインでもオフラインでも楽しめるハイブリッドモードが登場！"
+    }
   },
   "686810": {
     "description": "Join the ever expanding experience of Hell Let Loose - a hardcore World War Two first person shooter with epic battles of 100 players with infantry, tanks, artillery, a dynamically shifting front line and a unique resource based RTS-inspired meta-game.",
