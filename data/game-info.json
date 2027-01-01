@@ -21,7 +21,17 @@
     "developer": "Tripwire Interactive",
     "publisher": "Tripwire Interactive",
     "price": "$19.99",
-    "t": {}
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "10180": {
     "description": "The most-anticipated game of the year and the sequel to the best-selling first-person action game of all time, Modern Warfare 2 continues the gripping and heart-racing action as players face off against a new threat dedicated to bringing the world to the brink of collapse.",
@@ -69,7 +79,9 @@
     "developer": "OVERKILL - a Starbreeze Studio.",
     "publisher": "Starbreeze Entertainment",
     "price": "$9.99",
-    "t": {}
+    "t": {
+      "es": "Toma el papel de un duro criminal profesional ejecutando atracos intensos y dinámicos, persiguiendo constantemente el siguiente “gran golpe”."
+    }
   },
   "35450": {
     "description": "Contains full Rising Storm content as well!",
@@ -107,14 +119,34 @@
     "developer": "Capcom",
     "publisher": "Capcom",
     "price": "$29.99",
-    "t": {}
+    "t": {
+      "es": "El juego de lucha más grande del mundo ha evolucionado hasta un nuevo nivel con Ultra Street Fighter IV.",
+      "pt-br": "O maior jogo de luta do mundo evolui a um patamar totalmente novo com o Ultra Street Fighter IV.",
+      "de": "Das beste Kampfspiel der Welt erreicht mit Ultra Street Fighter IV",
+      "tr": "",
+      "pl": "Najlepsza bijatyka świata przechodzi na zupełnie nowy poziom w Ultra Street Fighter IV.",
+      "ru": "Величайшая в мире игра о рукопашном бое выходит на новый уровень: встречайте Ultra Street Fighter IV!",
+      "ar": "",
+      "zh": "凭借《Ultra Street Fighter IV》把世界上最伟大的格斗游戏发展到全新水平。",
+      "ja": "スパIVがウルトラに進化！"
+    }
   },
   "48700": {
     "description": "In a land torn asunder by incessant warfare, it is time to assemble your own band of hardened warriors and enter the fray. Lead your men into battle, expand your realm, and claim the ultimate prize: the throne of Calradia!",
     "developer": "TaleWorlds Entertainment",
     "publisher": "TaleWorlds Entertainment",
     "price": "$19.99",
-    "t": {}
+    "t": {
+      "es": "En una tierra dividida por una guerra continua, ha llegado el momento de formar tu propia banda de duros guerreros y participar en la lucha. Dirige a tus hombres en la batalla, extiende tu reino, y reclama el premio definitivo: ¡el trono de Calradia!",
+      "pt-br": "",
+      "de": "Das Land wurde durch ständige Kriege auseinander gerissen und es ist an der Zeit, dass Sie Ihre eigene Truppe an hart gesottenen Kriegern zusammenstellen und sich mitten in die Schlacht begeben. Führen Sie Ihre Männer in die Schlacht, vergrößern Sie Ihr Reich und erobern Sie letztendlich den Thron von Calradia!",
+      "tr": "Ardı arkası kesilmeyen savaşlar tarafından parçalanmış bir diyarda, tecrübeli askerlerden oluşan ordunuzu toplayıp mücadeleye girme zamanı geldi. Adamlarınızı savaşa sokun, topraklarınızı genişletin ve Kalradya Tahtı için düşmanlarınıza meydan okuyun!",
+      "pl": "Zbierz własny oddział zaprawionych w bojach wojowników i dołącz do walki w krainie rozdartej przez niekończąca się wojnę. Poprowadź ludzi w bój, rozwijaj krainę i zdobądź ostateczną nagrodę: tron Calradii!",
+      "ru": "В мире, разоренном непрерывными войнами, пришло время вам собрать собственную группу храбрых воинов и вступить в бой. Возглавляйте ваших людей в битвах, расширяйте ваше государство и заполучите главную награду: престол Кальрадии!",
+      "ar": "",
+      "zh": "在一块被无尽的战争所四分五裂的土地上，是时候该建立一个属于您自己的的战团，并投入战斗了。统领您的那些经验老道的将士们披挂上阵，扩充您的疆域并获取终极的权力：登上卡拉迪亚大陆的宝座！《骑马与砍杀：战团》是一款备受期待的独立资料片，它通过栩栩如生的骑马战斗和详细的战斗系统向玩家重现了中世纪的战场。画面提升：支持增加了 HDR（高动态光照渲染）、FSAA（全屏抗锯齿）、景深、柔和粒子、色调映射以及许多其他的特效。带有更多的细节和高质量纹理的新模型最多 64 名玩家的多人对战。",
+      "ja": "終わりなき戦いで引き裂かれた地にて、熟練の戦士たちを集めて従え、争いの中へと飛び込め。戦場へと従者を率い、自身の領土を拡大し、この世の至宝たるカルラディアの王位を手に入れろ！Mount & Blade: Warband はリアルな馬上戦闘と精密な戦闘システムを通じて、中世の戦場を現代に蘇らせた作品の拡張パックです。グラフィック全面改修：HDR、FSAA、被写界深度、ソフト パーティクル、トーン マッピング、その他多数のエフェクトに新たに対応 高ディテール＆高品質テクスチャを使用した新規モデル最大 64 人のマルチプレイ・バトル。"
+    }
   },
   "49520": {
     "description": "The Ultimate Vault Hunter’s Upgrade lets you get the most out of the Borderlands 2 experience.",
@@ -138,7 +170,17 @@
     "developer": "Volition",
     "publisher": "Deep Silver",
     "price": "$9.99",
-    "t": {}
+    "t": {
+      "es": "¡Prepárate para los escenarios de juego más extravagantes mientras los Third Street Saints se hacen con el Sindicato!",
+      "pt-br": "Prepare-se para as situações mais loucas já vistas quando os Third Street Saints decidem enfrentar o Syndicate!",
+      "de": "Bereiten Sie sich auf eines der seltsamsten Spielerlebnisse vor, denn die 'Third Street Saints' nehmen es mit dem Syndicate auf!",
+      "tr": "",
+      "pl": "",
+      "ru": "Приготовьтесь стать участником самых нелепых событий из когда-либо виденных в играх, помогая Святым 3-й улицы в борьбе с Синдикатом!",
+      "ar": "",
+      "zh": "准备好作为第三街圣徒取代辛迪加，体验有史以来最为古怪的剧情！",
+      "ja": ""
+    }
   },
   "104900": {
     "description": "Work together to survive the devastating Dinosaur horde in huge, endless environments.",
@@ -182,7 +224,10 @@
       "de": "",
       "tr": "",
       "pl": "",
-      "ru": "Конфликт, распространивший на звезды, в котором огромные армии роботов скованы долгой битвой. Выходите на поле боя со своими друзьями в этом динамичном платформере с игрой 3 на 3."
+      "ru": "Конфликт, распространивший на звезды, в котором огромные армии роботов скованы долгой битвой. Выходите на поле боя со своими друзьями в этом динамичном платформере с игрой 3 на 3.",
+      "ar": "",
+      "zh": "《王牌英雄》是一款融入了MOBA元素的在线3对3 横版动作游戏。无论是在线团队，还是和敌方团队分屏，你都可以和你的朋友一起前往在线战场！",
+      "ja": ""
     }
   },
   "204450": {
