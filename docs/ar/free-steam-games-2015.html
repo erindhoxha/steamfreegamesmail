@@ -109,7 +109,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -147,7 +147,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>عطلات نهاية أسبوع مجانية</span><span class="count">1</span></h3>
           <ul>
             <li data-name="killing floor 2">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/killing-floor-2">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/killing-floor-2">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">K<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/232090/header.jpg?t=1774538987" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink"><bdi>Killing Floor 2</bdi></span>
@@ -166,7 +166,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>عطلات نهاية أسبوع مجانية</span><span class="count">2</span></h3>
           <ul>
             <li data-name="chivalry: medieval warfare">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/chivalry-medieval-warfare">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/chivalry-medieval-warfare">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219640/header.jpg?t=1710276094" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink"><bdi>Chivalry: Medieval Warfare</bdi></span>
@@ -176,7 +176,7 @@
               </a>
             </li>
             <li data-name="speedrunners">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/speedrunners">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/speedrunners">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/207140/header.jpg?t=1785515932" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink"><bdi>SpeedRunners</bdi></span>
@@ -195,7 +195,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>مجانية للاحتفاظ بها</span><span class="count">2</span></h3>
           <ul>
             <li data-name="oddworld: abe&#39;s oddysee®">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/oddworld-abes-oddysee">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/oddworld-abes-oddysee">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">O<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/15700/header.jpg?t=1728644292" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink"><bdi>Oddworld: Abe&#39;s Oddysee®</bdi></span>
@@ -218,7 +218,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>عطلات نهاية أسبوع مجانية</span><span class="count">2</span></h3>
           <ul>
             <li data-name="chivalry: medieval warfare">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/chivalry-medieval-warfare">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/chivalry-medieval-warfare">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219640/header.jpg?t=1710276094" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink"><bdi>Chivalry: Medieval Warfare</bdi></span>
@@ -228,7 +228,7 @@
               </a>
             </li>
             <li data-name="killing floor 2">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/killing-floor-2">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/killing-floor-2">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">K<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/232090/header.jpg?t=1774538987" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink"><bdi>Killing Floor 2</bdi></span>
@@ -247,7 +247,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>عطلات نهاية أسبوع مجانية</span><span class="count">3</span></h3>
           <ul>
             <li data-name="ark: survival evolved">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/ark-survival-evolved">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/ark-survival-evolved">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">A<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/346110/header.jpg?t=1793226330" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink"><bdi>ARK: Survival Evolved</bdi></span>
@@ -257,7 +257,7 @@
               </a>
             </li>
             <li data-name="mount &amp; blade: warband">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/mount-and-blade-warband">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/mount-and-blade-warband">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">M<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/48700/header.jpg?t=1750147149" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink"><bdi>Mount &amp; Blade: Warband</bdi></span>
@@ -267,7 +267,7 @@
               </a>
             </li>
             <li data-name="payday 2">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/payday-2">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/payday-2">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">P<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/218620/c44949287e8ffa2518f01b5033b8431dd0f984e4/header.jpg?t=1796304878" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink"><bdi>PAYDAY 2</bdi></span>
@@ -286,7 +286,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>عطلات نهاية أسبوع مجانية</span><span class="count">1</span></h3>
           <ul>
             <li data-name="ultra street fighter® iv">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/ultra-street-fighter-iv">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/ultra-street-fighter-iv">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">U<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/45760/header.jpg?t=1793843026" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink"><bdi>Ultra Street Fighter® IV</bdi></span>
@@ -354,7 +354,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>عطلات نهاية أسبوع مجانية</span><span class="count">1</span></h3>
           <ul>
             <li data-name="ultra street fighter® iv">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/ultra-street-fighter-iv">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/ultra-street-fighter-iv">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">U<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/45760/header.jpg?t=1793843026" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink"><bdi>Ultra Street Fighter® IV</bdi></span>
@@ -402,7 +402,7 @@
               </a>
             </li>
             <li data-name="killing floor">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/killing-floor">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/killing-floor">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">K<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1250/header.jpg?t=1789667388" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink"><bdi>Killing Floor</bdi></span>
@@ -421,7 +421,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>عطلات نهاية أسبوع مجانية</span><span class="count">1</span></h3>
           <ul>
             <li data-name="europa universalis iv">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/europa-universalis-iv">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/europa-universalis-iv">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">E<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/236850/header.jpg?t=1790873960" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink"><bdi>Europa Universalis IV</bdi></span>
@@ -440,7 +440,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>عطلات نهاية أسبوع مجانية</span><span class="count">2</span></h3>
           <ul>
             <li data-name="saints row iv: re-elected">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/saints-row-iv-re-elected">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/saints-row-iv-re-elected">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/206420/header.jpg?t=1764670979" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink"><bdi>Saints Row IV: Re-Elected</bdi></span>
@@ -450,7 +450,7 @@
               </a>
             </li>
             <li data-name="saints row: the third">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/saints-row-the-third">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/saints-row-the-third">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/55230/header.jpg?t=1764671029" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink"><bdi>Saints Row: The Third</bdi></span>
@@ -475,7 +475,7 @@
       // The menu of older years closes on a click elsewhere or Escape.
       var older = document.querySelector(".years details");
       if (older) {
-        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("pointerdown", function (e) { if (!older.contains(e.target)) older.open = false; }); // not "click": iPhones send none for a tap on the page itself
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
       }
       // Search covers every year. The list of names is fetched once, on the first search.

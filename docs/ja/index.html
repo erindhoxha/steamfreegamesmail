@@ -62,7 +62,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script><!-- lang-menu:end -->
@@ -89,7 +89,7 @@
         </div>
         <!-- The Mailjet form has its own space inside its frame; the negative margins cancel it
              so the gap above and below matches the other sections. -->
-        <div id="subscribe" class="w-full scroll-mt-6 md:max-w-md">
+        <div id="subscribe" class="-mt-4 -mb-6 w-full scroll-mt-6 md:max-w-md">
           <!-- Shown only if the Mailjet form doesn't appear (ad blocker, Pi-hole, slow network). See signup.js. -->
           <div id="backup">
             <form id="backup-form" aria-label="Steam Free Games Mail に登録">
@@ -198,49 +198,49 @@
             <h3 class="font-bold text-steam-ink">複数回無料になったゲーム</h3>
             <p class="text-sm text-steam-muted">Steam では、同じゲームの無料配布や無料ウィークエンドが何度も行われます。</p>
             <ul class="mt-3 divide-y divide-white/5 overflow-hidden rounded-xl border border-steam-panel bg-[#1d2c3d]">
-              <li><a href="/game/dead-by-daylight" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#233649]">
+              <li><a href="/ja/game/dead-by-daylight" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#233649]">
                 <span class="min-w-0 flex-1">
                   <span class="block truncate font-semibold text-steam-ink transition-colors group-hover:text-steam-link">Dead by Daylight</span>
                   <span class="block truncate text-sm text-steam-muted">9回の無料ウィークエンド</span>
                 </span>
               </a></li>
-              <li><a href="/game/chivalry-medieval-warfare" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#233649]">
+              <li><a href="/ja/game/chivalry-medieval-warfare" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#233649]">
                 <span class="min-w-0 flex-1">
                   <span class="block truncate font-semibold text-steam-ink transition-colors group-hover:text-steam-link">Chivalry: Medieval Warfare</span>
                   <span class="block truncate text-sm text-steam-muted">1回の無料配布 と 8回の無料ウィークエンド</span>
                 </span>
               </a></li>
-              <li><a href="/game/squad" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#233649]">
+              <li><a href="/ja/game/squad" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#233649]">
                 <span class="min-w-0 flex-1">
                   <span class="block truncate font-semibold text-steam-ink transition-colors group-hover:text-steam-link">Squad</span>
                   <span class="block truncate text-sm text-steam-muted">8回の無料ウィークエンド</span>
                 </span>
               </a></li>
-              <li><a href="/game/squad-44" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#233649]">
+              <li><a href="/ja/game/squad-44" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#233649]">
                 <span class="min-w-0 flex-1">
                   <span class="block truncate font-semibold text-steam-ink transition-colors group-hover:text-steam-link">Squad 44</span>
                   <span class="block truncate text-sm text-steam-muted">7回の無料ウィークエンド</span>
                 </span>
               </a></li>
-              <li><a href="/game/warhammer-vermintide-2" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#233649]">
+              <li><a href="/ja/game/warhammer-vermintide-2" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#233649]">
                 <span class="min-w-0 flex-1">
                   <span class="block truncate font-semibold text-steam-ink transition-colors group-hover:text-steam-link">Warhammer: Vermintide 2</span>
                   <span class="block truncate text-sm text-steam-muted">2回の無料配布 と 5回の無料ウィークエンド</span>
                 </span>
               </a></li>
-              <li><a href="/game/killing-floor-2" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#233649]">
+              <li><a href="/ja/game/killing-floor-2" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#233649]">
                 <span class="min-w-0 flex-1">
                   <span class="block truncate font-semibold text-steam-ink transition-colors group-hover:text-steam-link">Killing Floor 2</span>
                   <span class="block truncate text-sm text-steam-muted">7回の無料ウィークエンド</span>
                 </span>
               </a></li>
-              <li><a href="/game/tom-clancys-rainbow-six-siege" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#233649]">
+              <li><a href="/ja/game/tom-clancys-rainbow-six-siege" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#233649]">
                 <span class="min-w-0 flex-1">
                   <span class="block truncate font-semibold text-steam-ink transition-colors group-hover:text-steam-link">Tom Clancy&#39;s Rainbow Six Siege</span>
                   <span class="block truncate text-sm text-steam-muted">7回の無料ウィークエンド</span>
                 </span>
               </a></li>
-              <li><a href="/game/ark-survival-evolved" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#233649]">
+              <li><a href="/ja/game/ark-survival-evolved" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#233649]">
                 <span class="min-w-0 flex-1">
                   <span class="block truncate font-semibold text-steam-ink transition-colors group-hover:text-steam-link">ARK: Survival Evolved</span>
                   <span class="block truncate text-sm text-steam-muted">1回の無料配布 と 5回の無料ウィークエンド</span>

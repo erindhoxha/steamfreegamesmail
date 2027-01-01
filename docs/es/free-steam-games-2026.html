@@ -109,7 +109,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -170,7 +170,7 @@
               </a>
             </li>
             <li data-name="call of juarez: gunslinger">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/call-of-juarez-gunslinger">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/es/game/call-of-juarez-gunslinger">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204450/header.jpg?t=1794323968" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Call of Juarez: Gunslinger</span>
@@ -193,7 +193,7 @@
               </a>
             </li>
             <li data-name="ark: survival ascended">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/ark-survival-ascended">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/es/game/ark-survival-ascended">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">A<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2399830/d934813ca531af0fce69fe36bc972f1c90d1aa19/header.jpg?t=1793226168" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">ARK: Survival Ascended</span>
@@ -273,7 +273,7 @@
               </a>
             </li>
             <li data-name="starship troopers: extermination">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/starship-troopers-extermination">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/es/game/starship-troopers-extermination">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1268750/869a9503fbce71bc1bdf9e8d9daddaf968cfbad3/header_alt_assets_5.jpg?t=1796748218" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Starship Troopers: Extermination</span>
@@ -283,7 +283,7 @@
               </a>
             </li>
             <li data-name="fallout 76">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/fallout-76">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/es/game/fallout-76">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">F<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1151340/3af8a3ccfb301d46baf5a3b6e0c59c4380bf55b9/header.jpg?t=1796144842" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Fallout 76</span>
@@ -315,7 +315,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>Fines de semana gratis</span><span class="count">5</span></h3>
           <ul>
             <li data-name="crusader kings iii">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/crusader-kings-iii">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/es/game/crusader-kings-iii">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1158310/8a7e814d13f8e73c0d40471f585ece908f9be282/header.jpg?t=1796026637" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Crusader Kings III</span>
@@ -335,7 +335,7 @@
               </a>
             </li>
             <li data-name="company of heroes 3">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/company-of-heroes-3">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/es/game/company-of-heroes-3">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677280/header.jpg?t=1795631043" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Company of Heroes 3</span>
@@ -427,7 +427,7 @@
               </a>
             </li>
             <li data-name="core keeper">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/core-keeper">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/es/game/core-keeper">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1621690/header.jpg?t=1796725517" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Core Keeper</span>
@@ -437,7 +437,7 @@
               </a>
             </li>
             <li data-name="squad 44">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/squad-44">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/es/game/squad-44">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/736220/header.jpg?t=1790967343" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Squad 44</span>
@@ -518,7 +518,7 @@
               </a>
             </li>
             <li data-name="deponia">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/deponia">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/es/game/deponia">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">D<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/214340/header.jpg?t=1793896446" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Deponia</span>
@@ -561,7 +561,7 @@
               </a>
             </li>
             <li data-name="tom clancy&#39;s ghost recon® wildlands">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/tom-clancys-ghost-recon-wildlands">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/es/game/tom-clancys-ghost-recon-wildlands">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">T<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460930/36ca0e082902bb8b6f4f0f3ae20de41b1a3c54c6/header.jpg?t=1790268185" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Tom Clancy&#39;s Ghost Recon® Wildlands</span>
@@ -613,7 +613,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>Fines de semana gratis</span><span class="count">4</span></h3>
           <ul>
             <li data-name="necesse">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/necesse">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/es/game/necesse">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">N<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1169040/f174a1bf95172169ec5822676e56428fe3201b23/header_alt_assets_8.jpg?t=1796831983" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Necesse</span>
@@ -623,7 +623,7 @@
               </a>
             </li>
             <li data-name="ark: survival ascended">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/ark-survival-ascended">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/es/game/ark-survival-ascended">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">A<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2399830/d934813ca531af0fce69fe36bc972f1c90d1aa19/header.jpg?t=1793226168" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">ARK: Survival Ascended</span>
@@ -643,7 +643,7 @@
               </a>
             </li>
             <li data-name="empyrion - galactic survival">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/empyrion-galactic-survival">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/es/game/empyrion-galactic-survival">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">E<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/383120/header.jpg?t=1777493934" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Empyrion - Galactic Survival</span>
@@ -672,7 +672,7 @@
               </a>
             </li>
             <li data-name="wild terra 2: new lands">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/wild-terra-2-new-lands">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/es/game/wild-terra-2-new-lands">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">W<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1134700/4d16c9087b2bfe12d7fa8176ef084631e00761d6/header_alt_assets_11.jpg?t=1793623567" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Wild Terra 2: New Lands</span>
@@ -732,7 +732,7 @@
               </a>
             </li>
             <li data-name="tell me why">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/tell-me-why">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/es/game/tell-me-why">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">T<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1180660/header.jpg?t=1780349055" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Tell Me Why</span>
@@ -814,7 +814,7 @@
               </a>
             </li>
             <li data-name="warhammer 40,000: gladius - relics of war">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/warhammer-40000-gladius-relics-of-war">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/es/game/warhammer-40000-gladius-relics-of-war">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">W<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/489630/3222d08a9992bd35d64d51cb308270af3c276428/header.jpg?t=1796915712" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Warhammer 40,000: Gladius - Relics of War</span>
@@ -887,7 +887,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>Fines de semana gratis</span><span class="count">1</span></h3>
           <ul>
             <li data-name="total war: warhammer iii">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/total-war-warhammer-iii">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/es/game/total-war-warhammer-iii">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">T<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1142710/header.jpg?t=1795791045" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Total War: WARHAMMER III</span>
@@ -1085,7 +1085,7 @@
               </a>
             </li>
             <li data-name="deponia">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/deponia">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/es/game/deponia">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">D<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/214340/header.jpg?t=1793896446" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Deponia</span>
@@ -1187,7 +1187,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>Fines de semana gratis</span><span class="count">1</span></h3>
           <ul>
             <li data-name="hell let loose">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/hell-let-loose">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/es/game/hell-let-loose">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">H<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686810/7655099ca004b09198b83713ad0d8215b98f7d5f/header_alt_assets_6.jpg?t=1790181050" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Hell Let Loose</span>
@@ -1324,7 +1324,7 @@
       // The menu of older years closes on a click elsewhere or Escape.
       var older = document.querySelector(".years details");
       if (older) {
-        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("pointerdown", function (e) { if (!older.contains(e.target)) older.open = false; }); // not "click": iPhones send none for a tap on the page itself
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
       }
       // Search covers every year. The list of names is fetched once, on the first search.

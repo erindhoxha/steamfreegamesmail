@@ -21,3 +21,8 @@ test("plurals and dates follow each language", () => {
   assert.equal(LANGS.pl.weekends(3), "3 darmowe weekendy");
   assert.equal(seenIn("ja", { firstSeen: "2026-12-18", lastSeen: "2026-12-20" }), "2026年12月18日～12月20日");
 });
+
+test("the game pages have every string in every language", () => {
+  const { GS } = require("../server/game-i18n");
+  for (const code of CODES) assert.deepEqual(Object.keys(GS[code]).sort(), Object.keys(GS.en).sort(), code);
+});

@@ -109,7 +109,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -187,7 +187,7 @@
               </a>
             </li>
             <li data-name="100% orange juice">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/100-orange-juice">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/100-orange-juice">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">1<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/282800/74b8f808c2ea623f9aee9ed20c6d76c7e536e137/header.jpg?t=1795889738" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">100% Orange Juice</span>
@@ -217,7 +217,7 @@
               </a>
             </li>
             <li data-name="wild terra 2: new lands">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/wild-terra-2-new-lands">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/wild-terra-2-new-lands">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">W<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1134700/4d16c9087b2bfe12d7fa8176ef084631e00761d6/header_alt_assets_11.jpg?t=1793623567" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Wild Terra 2: New Lands</span>
@@ -247,7 +247,7 @@
               </a>
             </li>
             <li data-name="black desert">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/black-desert">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/black-desert">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">B<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/582660/3c4172635738d9e5901e340b28136745fd9e491a/header_alt_assets_27.jpg?t=1786645008" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Black Desert</span>
@@ -279,7 +279,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>無料でずっと遊べる</span><span class="count">7</span></h3>
           <ul>
             <li data-name="warhammer: vermintide 2">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/warhammer-vermintide-2">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/warhammer-vermintide-2">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">W<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/552500/d82d41d91f84794b7bf44ef4e35df13640a1ef55/header.jpg?t=1796740737" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Warhammer: Vermintide 2</span>
@@ -309,7 +309,7 @@
               </a>
             </li>
             <li data-name="will glow the wisp">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/will-glow-the-wisp">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/will-glow-the-wisp">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">W<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/640890/header.jpg?t=1759283772" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Will Glow the Wisp</span>
@@ -372,7 +372,7 @@
               </a>
             </li>
             <li data-name="legion td 2 - multiplayer tower defense">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/legion-td-2-multiplayer-tower-defense">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/legion-td-2-multiplayer-tower-defense">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">L<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/469600/c479d6518d32066b33ed4d7451bc6fa569b35904/header.jpg?t=1786564865" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Legion TD 2 - Multiplayer Tower Defense</span>
@@ -411,7 +411,7 @@
               </a>
             </li>
             <li data-name="distant space">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/distant-space">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/distant-space">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">D<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/569610/header.jpg?t=1761081429" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Distant Space</span>
@@ -454,7 +454,7 @@
               </a>
             </li>
             <li data-name="powerwash simulator">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/powerwash-simulator">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/powerwash-simulator">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">P<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1290000/header.jpg?t=1795772985" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">PowerWash Simulator</span>
@@ -483,7 +483,7 @@
               </a>
             </li>
             <li data-name="the deed">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/the-deed">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/the-deed">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">T<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/420740/header.jpg?t=1795380984" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">The Deed</span>
@@ -513,7 +513,7 @@
               </a>
             </li>
             <li data-name="press any button">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/press-any-button">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/press-any-button">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">P<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1448030/header.jpg?t=1774906572" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Press Any Button</span>
@@ -638,7 +638,7 @@
               </a>
             </li>
             <li data-name="space engineers">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/space-engineers">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/space-engineers">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/244850/315370aa8bd35ad8dcf37987df5eccf2a4a975e2/header.jpg?t=1794852618" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Space Engineers</span>
@@ -648,7 +648,7 @@
               </a>
             </li>
             <li data-name="dying light">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/dying-light">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/dying-light">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">D<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/239140/9d1b810b85ae46a0acbdfddf583ccbb81271183e/header.jpg?t=1793627304" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Dying Light</span>
@@ -687,7 +687,7 @@
               </a>
             </li>
             <li data-name="battlestar galactica deadlock">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/battlestar-galactica-deadlock">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/battlestar-galactica-deadlock">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">B<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/544610/0ac8c3c9455c6d6de0749d8d99ad3329ecfada99/header.jpg?t=1763401354" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Battlestar Galactica Deadlock</span>
@@ -727,7 +727,7 @@
               </a>
             </li>
             <li data-name="black desert">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/black-desert">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/black-desert">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">B<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/582660/3c4172635738d9e5901e340b28136745fd9e491a/header_alt_assets_27.jpg?t=1786645008" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Black Desert</span>
@@ -750,7 +750,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>無料ウィークエンド</span><span class="count">2</span></h3>
           <ul>
             <li data-name="starship troopers: extermination">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/starship-troopers-extermination">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/starship-troopers-extermination">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1268750/869a9503fbce71bc1bdf9e8d9daddaf968cfbad3/header_alt_assets_5.jpg?t=1796748218" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Starship Troopers: Extermination</span>
@@ -760,7 +760,7 @@
               </a>
             </li>
             <li data-name="squad 44">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/squad-44">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/squad-44">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/736220/header.jpg?t=1790967343" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Squad 44</span>
@@ -859,7 +859,7 @@
               </a>
             </li>
             <li data-name="borderlands 2">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/borderlands-2">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/borderlands-2">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">B<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/49520/header.jpg?t=1795638461" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Borderlands 2</span>
@@ -911,7 +911,7 @@
               </a>
             </li>
             <li data-name="warhammer 40,000: gladius - relics of war">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/warhammer-40000-gladius-relics-of-war">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/warhammer-40000-gladius-relics-of-war">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">W<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/489630/3222d08a9992bd35d64d51cb308270af3c276428/header.jpg?t=1796915712" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Warhammer 40,000: Gladius - Relics of War</span>
@@ -1123,7 +1123,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>無料ウィークエンド</span><span class="count">1</span></h3>
           <ul>
             <li data-name="necesse">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/necesse">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/necesse">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">N<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1169040/f174a1bf95172169ec5822676e56428fe3201b23/header_alt_assets_8.jpg?t=1796831983" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Necesse</span>
@@ -1148,7 +1148,7 @@
       // The menu of older years closes on a click elsewhere or Escape.
       var older = document.querySelector(".years details");
       if (older) {
-        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("pointerdown", function (e) { if (!older.contains(e.target)) older.open = false; }); // not "click": iPhones send none for a tap on the page itself
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
       }
       // Search covers every year. The list of names is fetched once, on the first search.

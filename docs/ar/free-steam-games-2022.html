@@ -109,7 +109,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -157,7 +157,7 @@
               </a>
             </li>
             <li data-name="chivalry 2">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/chivalry-2">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/chivalry-2">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1824220/header.jpg?t=1744201613" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink"><bdi>Chivalry 2</bdi></span>
@@ -167,7 +167,7 @@
               </a>
             </li>
             <li data-name="witch it">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/witch-it">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/witch-it">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">W<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/559650/header.jpg?t=1775747238" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink"><bdi>Witch It</bdi></span>
@@ -186,7 +186,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>مجانية للاحتفاظ بها</span><span class="count">1</span></h3>
           <ul>
             <li data-name="warhammer: vermintide 2">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/warhammer-vermintide-2">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/warhammer-vermintide-2">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">W<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/552500/d82d41d91f84794b7bf44ef4e35df13640a1ef55/header.jpg?t=1796740737" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink"><bdi>Warhammer: Vermintide 2</bdi></span>
@@ -260,7 +260,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>عطلات نهاية أسبوع مجانية</span><span class="count">1</span></h3>
           <ul>
             <li data-name="golf with your friends">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/golf-with-your-friends">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/golf-with-your-friends">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">G<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/431240/header.jpg?t=1789740480" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink"><bdi>Golf With Your Friends</bdi></span>
@@ -327,7 +327,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>مجانية للاحتفاظ بها</span><span class="count">2</span></h3>
           <ul>
             <li data-name="ark: survival evolved">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/ark-survival-evolved">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/ark-survival-evolved">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">A<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/346110/header.jpg?t=1793226330" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink"><bdi>ARK: Survival Evolved</bdi></span>
@@ -392,7 +392,7 @@
               </a>
             </li>
             <li data-name="assetto corsa competizione">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/assetto-corsa-competizione">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/assetto-corsa-competizione">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">A<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/805550/header.jpg?t=1793287213" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink"><bdi>Assetto Corsa Competizione</bdi></span>
@@ -440,7 +440,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>مجانية للاحتفاظ بها</span><span class="count">1</span></h3>
           <ul>
             <li data-name="keo">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/keo">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/keo">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">K<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1424910/header.jpg?t=1685448827" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink"><bdi>KEO</bdi></span>
@@ -482,7 +482,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>عطلات نهاية أسبوع مجانية</span><span class="count">3</span></h3>
           <ul>
             <li data-name="golf with your friends">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/golf-with-your-friends">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/golf-with-your-friends">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">G<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/431240/header.jpg?t=1789740480" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink"><bdi>Golf With Your Friends</bdi></span>
@@ -492,7 +492,7 @@
               </a>
             </li>
             <li data-name="grounded">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/grounded">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/grounded">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">G<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/962130/header.jpg?t=1768264530" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink"><bdi>Grounded</bdi></span>
@@ -502,7 +502,7 @@
               </a>
             </li>
             <li data-name="witch it">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/witch-it">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/witch-it">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">W<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/559650/header.jpg?t=1775747238" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink"><bdi>Witch It</bdi></span>
@@ -527,7 +527,7 @@
       // The menu of older years closes on a click elsewhere or Escape.
       var older = document.querySelector(".years details");
       if (older) {
-        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("pointerdown", function (e) { if (!older.contains(e.target)) older.open = false; }); // not "click": iPhones send none for a tap on the page itself
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
       }
       // Search covers every year. The list of names is fetched once, on the first search.

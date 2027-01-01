@@ -109,7 +109,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -170,7 +170,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>無料ウィークエンド</span><span class="count">1</span></h3>
           <ul>
             <li data-name="the crew™ 2">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/the-crew-2">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/the-crew-2">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">T<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/646910/header.jpg?t=1787130932" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">The Crew™ 2</span>
@@ -189,7 +189,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>無料でずっと遊べる</span><span class="count">3</span></h3>
           <ul>
             <li data-name="company of heroes 2">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/company-of-heroes-2">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/company-of-heroes-2">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/231430/header.jpg?t=1750947634" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Company of Heroes 2</span>
@@ -222,7 +222,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>無料ウィークエンド</span><span class="count">3</span></h3>
           <ul>
             <li data-name="warhammer: end times - vermintide">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/warhammer-end-times-vermintide">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/warhammer-end-times-vermintide">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">W<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/235540/27acad277d2820c818471ef415209c36c924b3dd/header.jpg?t=1796807924" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Warhammer: End Times - Vermintide</span>
@@ -232,7 +232,7 @@
               </a>
             </li>
             <li data-name="warhammer: vermintide 2">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/warhammer-vermintide-2">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/warhammer-vermintide-2">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">W<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/552500/d82d41d91f84794b7bf44ef4e35df13640a1ef55/header.jpg?t=1796740737" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Warhammer: Vermintide 2</span>
@@ -274,7 +274,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>無料ウィークエンド</span><span class="count">1</span></h3>
           <ul>
             <li data-name="hell let loose">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/hell-let-loose">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/hell-let-loose">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">H<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686810/7655099ca004b09198b83713ad0d8215b98f7d5f/header_alt_assets_6.jpg?t=1790181050" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Hell Let Loose</span>
@@ -316,7 +316,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>無料ウィークエンド</span><span class="count">4</span></h3>
           <ul>
             <li data-name="conan exiles enhanced">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/conan-exiles-enhanced">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/conan-exiles-enhanced">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/710f42dec831fa88bcf736d0715152822231505f/header.jpg?t=1794495825" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Conan Exiles Enhanced</span>
@@ -336,7 +336,7 @@
               </a>
             </li>
             <li data-name="endless space™ 2">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/endless-space-2">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/endless-space-2">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">E<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/392110/header.jpg?t=1789465620" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">ENDLESS Space™ 2</span>
@@ -346,7 +346,7 @@
               </a>
             </li>
             <li data-name="kingdom come: deliverance">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/kingdom-come-deliverance">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/kingdom-come-deliverance">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">K<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/379430/43b72106345687f4a2bf94d5f98335e52c1cd598/header.jpg?t=1770998376" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Kingdom Come: Deliverance</span>
@@ -365,7 +365,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>無料ウィークエンド</span><span class="count">1</span></h3>
           <ul>
             <li data-name="two point hospital">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/two-point-hospital">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/two-point-hospital">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">T<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/535930/header.jpg?t=1763648286" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Two Point Hospital</span>
@@ -397,7 +397,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>無料ウィークエンド</span><span class="count">2</span></h3>
           <ul>
             <li data-name="squad">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/squad">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/squad">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/393380/3445a0c71551c7c56827e5c5cb5f9ddb20513933/header_alt_assets_10.jpg?t=1796937244" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Squad</span>
@@ -407,7 +407,7 @@
               </a>
             </li>
             <li data-name="rising storm 2: vietnam">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/rising-storm-2-vietnam">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/rising-storm-2-vietnam">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">R<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/418460/header.jpg?t=1789745392" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Rising Storm 2: Vietnam</span>
@@ -449,7 +449,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>無料ウィークエンド</span><span class="count">3</span></h3>
           <ul>
             <li data-name="killing floor 2">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/killing-floor-2">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/killing-floor-2">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">K<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/232090/header.jpg?t=1774538987" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Killing Floor 2</span>
@@ -459,7 +459,7 @@
               </a>
             </li>
             <li data-name="insurgency: sandstorm">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/insurgency-sandstorm">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/insurgency-sandstorm">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">I<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/581320/5cea6f39f733394deda9f85e36722d4ca5e3db5f/header.jpg?t=1791994390" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Insurgency: Sandstorm</span>
@@ -469,7 +469,7 @@
               </a>
             </li>
             <li data-name="squad 44">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/squad-44">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/squad-44">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/736220/header.jpg?t=1790967343" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Squad 44</span>
@@ -498,7 +498,7 @@
               </a>
             </li>
             <li data-name="appgamekit classic: easy game development">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/appgamekit-classic-easy-game-development">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/appgamekit-classic-easy-game-development">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">A<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/325180/header.jpg?t=1717089765" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">AppGameKit Classic: Easy Game Development</span>
@@ -541,7 +541,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>無料ウィークエンド</span><span class="count">5</span></h3>
           <ul>
             <li data-name="europa universalis iv">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/europa-universalis-iv">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/europa-universalis-iv">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">E<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/236850/header.jpg?t=1790873960" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Europa Universalis IV</span>
@@ -561,7 +561,7 @@
               </a>
             </li>
             <li data-name="dead by daylight">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/dead-by-daylight">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/dead-by-daylight">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">D<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/381210/header.jpg?t=1796752952" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Dead by Daylight</span>
@@ -571,7 +571,7 @@
               </a>
             </li>
             <li data-name="endless space™ 2">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/endless-space-2">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/endless-space-2">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">E<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/392110/header.jpg?t=1789465620" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">ENDLESS Space™ 2</span>
@@ -581,7 +581,7 @@
               </a>
             </li>
             <li data-name="project winter">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/project-winter">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/project-winter">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">P<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/774861/6f25285a73c7aa9c652ee701f8080dca790c1961/header.jpg?t=1759330361" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Project Winter</span>
@@ -600,7 +600,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>無料ウィークエンド</span><span class="count">3</span></h3>
           <ul>
             <li data-name="the crew™ 2">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/the-crew-2">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/the-crew-2">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">T<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/646910/header.jpg?t=1787130932" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">The Crew™ 2</span>
@@ -610,7 +610,7 @@
               </a>
             </li>
             <li data-name="witch it">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/witch-it">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/witch-it">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">W<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/559650/header.jpg?t=1775747238" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Witch It</span>
@@ -620,7 +620,7 @@
               </a>
             </li>
             <li data-name="dead by daylight">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/dead-by-daylight">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/dead-by-daylight">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">D<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/381210/header.jpg?t=1796752952" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Dead by Daylight</span>
@@ -652,7 +652,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>無料ウィークエンド</span><span class="count">1</span></h3>
           <ul>
             <li data-name="warhammer: vermintide 2">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/warhammer-vermintide-2">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/warhammer-vermintide-2">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">W<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/552500/d82d41d91f84794b7bf44ef4e35df13640a1ef55/header.jpg?t=1796740737" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Warhammer: Vermintide 2</span>
@@ -684,7 +684,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>無料ウィークエンド</span><span class="count">1</span></h3>
           <ul>
             <li data-name="arma 3">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/arma-3">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/arma-3">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">A<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/107410/header.jpg?t=1786458620" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Arma 3</span>
@@ -736,7 +736,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>無料ウィークエンド</span><span class="count">2</span></h3>
           <ul>
             <li data-name="endless space™ 2">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/endless-space-2">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/endless-space-2">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">E<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/392110/header.jpg?t=1789465620" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">ENDLESS Space™ 2</span>
@@ -746,7 +746,7 @@
               </a>
             </li>
             <li data-name="dead by daylight">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/dead-by-daylight">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/dead-by-daylight">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">D<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/381210/header.jpg?t=1796752952" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Dead by Daylight</span>
@@ -771,7 +771,7 @@
       // The menu of older years closes on a click elsewhere or Escape.
       var older = document.querySelector(".years details");
       if (older) {
-        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("pointerdown", function (e) { if (!older.contains(e.target)) older.open = false; }); // not "click": iPhones send none for a tap on the page itself
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
       }
       // Search covers every year. The list of names is fetched once, on the first search.

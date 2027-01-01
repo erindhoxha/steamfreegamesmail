@@ -3,522 +3,833 @@
     "description": "Set in the zombie apocalypse, Left 4 Dead 2 is a co-operative action horror FPS takes you and your friends through the cities, swamps and cemeteries of the Deep South, from Savannah to New Orleans across five expansive campaigns.",
     "developer": "Valve",
     "publisher": "Valve",
-    "price": "$9.99"
+    "price": "$9.99",
+    "t": {}
   },
   "1250": {
     "description": "6-player co-op survival horror at its finest! Free updates, free special events and a ridiculous amount of fun!",
     "developer": "Tripwire Interactive",
     "publisher": "Tripwire Interactive",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {}
   },
   "10180": {
     "description": "The most-anticipated game of the year and the sequel to the best-selling first-person action game of all time, Modern Warfare 2 continues the gripping and heart-racing action as players face off against a new threat dedicated to bringing the world to the brink of collapse.",
     "developer": "Infinity Ward",
     "publisher": "Activision",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {}
   },
   "15700": {
     "description": "Selected by the fickle finger of fate, Abe™, floor-waxer first class for RuptureFarms, was catapulted into a life of adventure when he overheard plans by his boss, Molluck the Glukkon™, to turn Abe and his fellow Mudokons into Tasty Treats as part of a last-ditch effort to rescue Molluck's failing meat-packing empire.",
     "developer": "Oddworld Inhabitants",
     "publisher": "Oddworld Inhabitants",
-    "price": "$2.99"
+    "price": "$2.99",
+    "t": {}
   },
   "24010": {
     "description": "The ultimate railway hobby for more than 15 years! From historic steam locomotives to modern high-speed and heavy freight trains, and routes around the world, Train Simulator Classic is the simulation made by railfans for railfans.",
     "developer": "Dovetail Games",
     "publisher": "Dovetail Games - Trains, Dovetail Games",
-    "price": "$29.99"
+    "price": "$29.99",
+    "t": {}
   },
   "24240": {
     "description": "Take on the role of a hardened career criminal executing intense, dynamic heists in constant pursuit of the next “big score”",
     "developer": "OVERKILL - a Starbreeze Studio.",
     "publisher": "Starbreeze Entertainment",
-    "price": "$9.99"
+    "price": "$9.99",
+    "t": {}
   },
   "35450": {
     "description": "Contains full Rising Storm content as well!",
     "developer": "Tripwire Interactive",
     "publisher": "Tripwire Interactive",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {}
   },
   "42910": {
     "description": "Magicka is a satirical action-adventure game set in a rich fantasy world based on Norse mythology. The player assumes the role of a wizard from a sacred order tasked with stopping an evil sorcerer who has thrown the world into turmoil, his foul creations besieging the forces of good.",
     "developer": "Arrowhead Game Studios",
     "publisher": "Paradox Interactive",
-    "price": "$9.99"
+    "price": "$9.99",
+    "t": {}
   },
   "43110": {
     "description": "Set in the shattered subway of a post apocalyptic Moscow, Metro 2033 is a story of intensive underground survival where the fate of mankind rests in your hands. In 2013 the world was devastated by an apocalyptic event, annihilating almost all mankind and turning the earth’s surface into a poisonous wasteland.",
     "developer": "4A Games",
     "publisher": "Deep Silver",
-    "price": ""
+    "price": "",
+    "t": {}
   },
   "45760": {
     "description": "The world’s greatest fighting game evolves to a whole new level with Ultra Street Fighter IV.",
     "developer": "Capcom",
     "publisher": "Capcom",
-    "price": "$29.99"
+    "price": "$29.99",
+    "t": {}
   },
   "48700": {
     "description": "In a land torn asunder by incessant warfare, it is time to assemble your own band of hardened warriors and enter the fray. Lead your men into battle, expand your realm, and claim the ultimate prize: the throne of Calradia!",
     "developer": "TaleWorlds Entertainment",
     "publisher": "TaleWorlds Entertainment",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {}
   },
   "49520": {
     "description": "The Ultimate Vault Hunter’s Upgrade lets you get the most out of the Borderlands 2 experience.",
     "developer": "Gearbox Software, Aspyr (Mac), Aspyr (Linux)",
     "publisher": "2K, Aspyr (Mac), Aspyr (Linux)",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {}
   },
   "55230": {
     "description": "Get ready for the most out-landish gameplay scenarios ever seen as the Third Street Saints take on the Syndicate!",
     "developer": "Volition",
     "publisher": "Deep Silver",
-    "price": "$9.99"
+    "price": "$9.99",
+    "t": {}
   },
   "104900": {
     "description": "Work together to survive the devastating Dinosaur horde in huge, endless environments.",
     "developer": "DANKIE",
     "publisher": "DANKIE",
-    "price": "$9.99"
+    "price": "$9.99",
+    "t": {}
   },
   "107410": {
     "description": "Experience true combat gameplay in a massive military sandbox. Deploy with a wide variety of single- and multiplayer content, a massive arsenal of modern weapons and vehicles, and limitless opportunities for content creation. Authentic, diverse, open - Arma 3 sends you to war.",
     "developer": "Bohemia Interactive",
     "publisher": "Bohemia Interactive",
-    "price": "$29.99"
+    "price": "$29.99",
+    "t": {}
   },
   "202970": {
     "description": "Pushing the boundaries of what fans have come to expect from the record-setting entertainment franchise, Call of Duty®: Black Ops II propels players into a near future Cold War",
     "developer": "Treyarch",
     "publisher": "Activision",
-    "price": "$39.99"
+    "price": "$39.99",
+    "t": {}
   },
   "204300": {
     "description": "Use your power, show your might! Play this Multiplayer Online Battle Arena (MOBA) game! AWESOMENAUTS combines 2D platforming with team-based strategy and hero based action. Whether you are a new recruit or an intergalactic legend, play AWESOMENAUTS!",
     "developer": "Ronimo Games",
     "publisher": "Atari",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {}
   },
   "204450": {
     "description": "From the dust of a gold mine to the dirt of a saloon, Call of Juarez® Gunslinger is a real homage to the Wild West tales. Live the epic and violent journey of a ruthless bounty hunter on the trail of the West’s most notorious outlaws.",
     "developer": "Techland",
     "publisher": "Techland Publishing",
-    "price": "$14.99"
+    "price": "$14.99",
+    "t": {
+      "es": "Desde el polvo de una mina de oro hasta la mugre de un saloon, Call of Juarez®: Gunslinger es todo un homenaje a las historias del Lejano Oeste. Vive la épica y violenta historia de un cazarrecompensas implacable y captura a los forajidos más famosos del Oeste.",
+      "pt-br": "Desde a poeira das minas de ouro até a sujeira dos salões, Call of Juarez® Gunslinger é uma verdadeira homenagem às histórias de Velho Oeste. Viva a jornada épica e brutal de um caçador de recompensas desalmado atrás dos bandidos mais notórios de todos.",
+      "de": "Von den staubigen Goldminen bis hin zu den Saloons ist Call of Juarez®: Gunslinger eine wahre Hommage an den Wilden Westen. Erlebe die epische und brutale Reise eines ruchlosen Kopfgeldjägers, der die berüchtigtsten Banditen des Westens verfolgt.",
+      "tr": "Call of Juarez® Gunslinger, altın madeni tozundan salonun pisliğine, Vahşi Batı hikayelerine gerçek bir saygı duruşu niteliğindedir. Acımasız bir ödül avcısının Batı'nın en kötü şöhretli kanun kaçaklarının izindeki destansı ve şiddetli yolculuğunu yaşa.",
+      "pl": "Od opuszczonych kopalni złota aż po brudne saloony, Call of Juarez Gunslinger składa hołd legendom o Dzikim Zachodzie. Przeżyj pełną niebezpieczeństw przygodę jako nieustraszony łowca nagród ścigający najsłynniejszych złoczyńców.",
+      "ru": "Золотые прииски и грязь салунов: Call of Juarez®: Gunslinger отдает дань почета историям о Диком Западе. Совершите эпическое путешествие по диким землям в роли безжалостного охотника за головами самых отъявленных преступников.",
+      "ar": "",
+      "zh": "从金矿的尘土到酒馆的泥土，《Call of Juarez® Gunslinger》是对狂野西部轶事致敬的作品。玩家将扮演一名冷酷无情的赏金猎人，踏上充满暴力元素的史诗级旅程，追捕西部最恶名昭彰的法外之徒。",
+      "ja": "作品説明 埃漂う金鉱から寂れた酒場まで雰囲気満点の舞台で繰り広げられるCall of Juarez®:Gunslingerは、西部劇へのオマージュにあふれた作品です。西部開拓時代にその名を轟かせる無法者を追う賞金稼ぎとして、壮大で苛烈を極める旅路を無事に生き残ろう。史実と伝説が入り交じる冒険の中で、かの西部開拓時代に名を馳せた人物たちの隠されたストーリーが明らかにされます。"
+    }
   },
   "206420": {
     "description": "Experience the insane antics of Saints Row IV. The Saints have gone from the Penthouse to the White House - but Earth has been invaded and it’s up to you to save it with an arsenal of superpowers and strange weapons, in the wildest open world game ever.",
     "developer": "Deep Silver Volition",
     "publisher": "Deep Silver",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {}
   },
   "207140": {
     "description": "Cut-throat multiplayer running game that pits 4 players against each other, locally and/or online. Run, jump, swing around, and use devious weapons and pick-ups to knock opponents off-screen! One of the most competitive games you'll ever play.",
     "developer": "DoubleDutch Games",
     "publisher": "tinyBuild",
-    "price": "$14.99"
+    "price": "$14.99",
+    "t": {}
   },
   "212480": {
     "description": "Compete across land, water and air in incredible transforming vehicles that change from cars to boats to planes mid-race.",
     "developer": "Sumo Digital",
     "publisher": "SEGA",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {}
   },
   "214340": {
     "description": "In Deponia, the world has degenerated into a vast garbage dump, in which the crotchety Rufus ekes out his sorry existence.",
     "developer": "Daedalic Entertainment",
     "publisher": "Daedalic Entertainment",
-    "price": "$9.99"
+    "price": "$9.99",
+    "t": {
+      "es": "En Deponia, el mundo ha degenerado en un inmenso vertedero de basura, en el que el malhumorado Rufus a duras penas se gana su lamentable existencia.",
+      "pt-br": "Em Deponia, o mundo degenerou-se a ponto de virar um grande lixão. Nele, o pobre Rufus é forçado a viver sua vida miserável.",
+      "de": "Soweit das Auge reicht – nur Müll. Deponia ist kein traumhaftes Urlaubsparadies, die Bewohner aber haben Träume.",
+      "tr": "Deponia’da dünya kocaman bir çöp yığınına dönüşmüştür ve huysuz Rufus bu dünyadaki saçma varlığına bir anlam aramaktadır.",
+      "pl": "Planeta Deponia to świat, który został zdegradowany do poziomu wielkiego wysypiska śmieci. Jednym z jej mieszkańców jest Rufus z trudem wiążący koniec z końcem swojej żałosnej egzystencji.",
+      "ru": "Добро пожаловать на гигантскую мусорную свалку под названием Депония! Среди огромного числа ее жителей есть один простой, но очень своенравный паренек Руфус, который никак не может смириться со своей жалкой судьбой.",
+      "ar": "",
+      "zh": "在德波尼亚，整个世界沦为一个巨大的垃圾场，住在那里的古怪男子鲁弗斯总是诸事不顺。",
+      "ja": "広大なゴミ捨て場に成り果てた世界「デポニア」では、気まぐれなルーファスがみじめな生活を送っています。"
+    }
   },
   "218620": {
     "description": "PAYDAY 2 is an action-packed, four-player co-op shooter that once again lets gamers don the masks of the original PAYDAY crew - Dallas, Hoxton, Wolf and Chains - as they descend on Washington DC for an epic crime spree.",
     "developer": "OVERKILL - a Starbreeze Studio., Sidetrack Games",
     "publisher": "Starbreeze Entertainment",
-    "price": "$9.99"
+    "price": "$9.99",
+    "t": {}
   },
   "219640": {
     "description": "Besiege castles and raid villages in Chivalry: Medieval Warfare, a fast-paced medieval first person slasher with a focus on multiplayer battles",
     "developer": "Torn Banner Studios",
     "publisher": "Torn Banner Studios",
-    "price": "$24.99"
+    "price": "$24.99",
+    "t": {}
   },
   "222880": {
     "description": "Take to the streets for intense close quarters combat, where a team's survival depends upon securing crucial strongholds and destroying enemy supply in this multiplayer and cooperative Source Engine based experience.",
     "developer": "New World Interactive",
     "publisher": "New World Interactive",
-    "price": "$14.99"
+    "price": "$14.99",
+    "t": {}
   },
   "231430": {
     "description": "Experience the ultimate WWII RTS platform with COH2 and its standalone expansions. This package includes the base game, which you can then upgrade by purchasing The Western Front Armies, Ardennes Assault and/or The British Forces. More info in the \"About This Game\" section below.",
     "developer": "Relic Entertainment, Feral Interactive (Mac), Feral Interactive (Linux)",
     "publisher": "Relic Entertainment, Feral Interactive (Mac), Feral Interactive (Linux)",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {}
   },
   "232090": {
     "description": "In KILLING FLOOR 2, players descend into continental Europe after it has been overrun by horrific, murderous clones called Zeds that were created by rogue elements of the Horzine Corporation. 6-player Co-Op & 12-player VS Zed-slaughtering mayhem.",
     "developer": "Tripwire Interactive",
     "publisher": "Tripwire Interactive",
-    "price": "$29.99"
+    "price": "$29.99",
+    "t": {}
   },
   "235540": {
     "description": "Experience Warhammer Fantasy like you have never seen it before in Warhammer: End Times – Vermintide, the 1-4 player co-op action game that founded the Tide series. Play as one of five heroes and hold back the Skaven before they gnaw the city of Ubersreik to the bone.",
     "developer": "Fatshark",
     "publisher": "Fatshark",
-    "price": "$29.99"
+    "price": "$29.99",
+    "t": {}
   },
   "236850": {
     "description": "Rule your land and dominate the world with unparalleled freedom, depth and historical accuracy. Write a new history of the world and build an empire for the ages.",
     "developer": "Paradox Development Studio, Paradox Tinto",
     "publisher": "Paradox Interactive",
-    "price": "$59.99"
+    "price": "$59.99",
+    "t": {}
   },
   "239140": {
     "description": "First-person action survival game set in a post-apocalyptic open world overrun by flesh-hungry zombies. Roam a city devastated by a mysterious virus epidemic. Scavenge for supplies, craft weapons, and face hordes of the infected.",
     "developer": "Techland",
     "publisher": "Techland",
-    "price": "$24.99"
+    "price": "$24.99",
+    "t": {}
   },
   "244850": {
     "description": "Space Engineers is a sandbox engineering game where you design and build ships, stations, and planetary bases in a fully destructible environment. Explore planets and space, mine resources, survive hazards, and engage in combat alone or with friends in Creative or Survival modes.",
     "developer": "Keen Software House",
     "publisher": "Keen Software House",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {}
   },
   "282800": {
     "description": "100% Orange Juice is a digital multiplayer board game populated by developer Orange Juice's all-star cast. Characters from Flying Red Barrel, QP Shooting, Suguri and Sora come together with all-new characters to duke it out... with dice.",
     "developer": "Orange_Juice, Fruitbat Factory",
     "publisher": "Fruitbat Factory",
-    "price": "$6.99"
+    "price": "$6.99",
+    "t": {
+      "es": "100% Orange Juice es un juego digital y multijugador poblado por una serie de personajes de los desarrolladores, Orange Juice. Los juegos como Flying Red Barrel, QP Shooting, Suguri y Sora harán nuevas apariciones con nuevas apariencias y personalidades para disputar quién será el mejor... con dados.",
+      "pt-br": "100% Orange Juice é um jogo de tabuleiro multi-jogador digital povoado pelo elenco de estrelas da desenvolvedora Orange Juice. Personagens de Flying Red Barrel, QP Shooting, Suguri e Sora se encontram com personagens completamente novas para brigarem... usando dados.",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "100%鲜橙汁是橙汁系列作品全明星登场的桌面游戏。与来自各个橙汁作品里的角色，以及在本作中出现的新角色们，一起以获胜为目标使用骰子对战吧！",
+      "ja": "「100％おれんじじゅ～すっ！」は橙汁作品のオールキャストが登場するボードゲームです。「空飛ぶ赤いワイン樽」、「きゅぴシュ～」、「スグリ」、「ソラ」といった作品のキャラクターに加えて、本作の新キャラクターたちがすごろくで対戦し勝利を目指します。"
+    }
   },
   "308600": {
     "description": "Skillshot City is a chaotic battle royale with roguelite skill builds and infinite revives. Level up fast, create ridiculous skill combos on the fly, and unleash them on cops, cars and other players. If you die, keep playing outside the circle and try to revive before the final fight!",
     "developer": "Nik Nak Studios",
     "publisher": "Nik Nak Studios",
-    "price": ""
+    "price": "",
+    "t": {}
   },
   "325180": {
     "description": "AppGameKit Classic is a powerful game development engine, ideal for Hobbyist and Indie developers. Choose to code in the easy to learn AppGameKit BASIC or use our libraries in C++ & XCode. Write your code once and deploy easily to multiple mobile & desktop platforms.",
     "developer": "TheGameCreators",
     "publisher": "TheGameCreators",
-    "price": ""
+    "price": "",
+    "t": {}
   },
   "346110": {
     "description": "Stranded on the shores of a mysterious island, you must learn to survive. Use your cunning to kill or tame the primeval creatures roaming the land, and encounter other players to survive, dominate... and escape!",
     "developer": "Studio Wildcard, Instinct Games, Efecto Studios, Virtual Basement LLC",
     "publisher": "Studio Wildcard, Snail Games USA",
-    "price": "$14.99"
+    "price": "$14.99",
+    "t": {}
   },
   "359550": {
     "description": "Tom Clancy's Rainbow Six Siege is an elite, tactical team-based shooter where superior planning and execution triumph.",
     "developer": "Ubisoft Montreal",
     "publisher": "Ubisoft",
-    "price": ""
+    "price": "",
+    "t": {}
   },
   "365590": {
     "description": "A tactical open world third-person shooter set in New York after a deadly pandemic. Team up or go solo to restore order against deadly factions, secure loot, and conquer high-risk endgame challenges.",
     "developer": "Massive Entertainment",
     "publisher": "Ubisoft",
-    "price": "$29.99"
+    "price": "$29.99",
+    "t": {}
   },
   "368230": {
     "description": "Kingdom is a 2D sidescrolling strategy/resource management hybrid with a minimalist feel wrapped in a beautiful, modern pixel art aesthetic.",
     "developer": "Noio, Licorice",
     "publisher": "Raw Fury",
-    "price": ""
+    "price": "",
+    "t": {}
   },
   "377160": {
     "description": "From Bethesda Game Studios, the award-winning creators of Starfield and The Elder Scrolls V: Skyrim, comes Fallout 4. A landmark in open-world RPG design and winner of over 200 ‘Best Of’ honors, including the DICE and BAFTA Game of the Year.",
     "developer": "Bethesda Game Studios",
     "publisher": "Bethesda Softworks",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {}
   },
   "379430": {
     "description": "Story-driven open-world RPG that immerses you in an epic adventure in the Holy Roman Empire. Avenge your parents' death as you battle invading forces, go on game-changing quests, and make influential choices. Explore castles, forests, villages and other realistic settings in medieval Bohemia!",
     "developer": "Warhorse Studios",
     "publisher": "Warhorse Studios, Deep Silver",
-    "price": "$29.99"
+    "price": "$29.99",
+    "t": {}
   },
   "381210": {
     "description": "10 years of horror. 10 years of jump scares and close calls. 10 years of brutal sacrifices and thrilling escapes. Trapped forever in a realm of eldritch evil where even death is not an escape, four determined Survivors face a bloodthirsty Killer in a vicious game of nerve and wits.",
     "developer": "Behaviour Interactive Inc.",
     "publisher": "Behaviour Interactive Inc.",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {}
   },
   "383120": {
     "description": "Build and explore in a true space sandbox survival adventure. Construct mighty capital vessels, sprawling planetary settlements, and vast space stations in your galactic journey to discover the mysteries of Empyrion!",
     "developer": "Eleon Game Studios",
     "publisher": "Eleon Game Studios",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "Empyrion - Galactic Survival es una aventura 3D de mundos abiertos en la que se pone en juego la capacidad de supervivencia mientras vuelas a través del espacio y sus planetas. Construye, explora, lucha y sobrevive en una galaxia hostil llena de peligros escondidos.",
+      "pt-br": "Empyrion - Sobrevivência Galáctica é uma aventura de sobrevivência espacial em mundo aberto 3D na qual pode voar pelo espaço e aterrar em planetas. Construa, explore, lute e sobreviva numa galáxia hostil cheia de perigos escondidos.",
+      "de": "Empyrion - Galactic Survival ist ein Weltraum-Überlebensabenteuer in einer offenen 3D-Welt, in der du durch den Raum und über Kontinente auf Planeten fliegen kannst. Baue, erkunde, kämpfe und überlebe in einer feindlichen Galaxis voller unbekannter Gefahren.",
+      "tr": "",
+      "pl": "Empyrion - Galactic Survival to rozgrywający się w otwartym, proceduralnie generowanym świecie kosmiczny sandbox. Niesamowita surwiwalowa przygoda w której eksplorujesz nieznane dotąd zakątki kosmosu. Buduj, odkrywaj, walcz o przetrwanie we wrogiej galaktyce pełnej nieznanych niebezpieczeństw.",
+      "ru": "Empyrion - Galactic Survival – это открытый трехмерный мир, космическое приключение с выживанием, в котором вы можете путешествовать в космосе и приземляться на планеты. Стройте, исследуйте, сражайтесь и выживайте во враждебной галактике, полной скрытых опасностей.",
+      "ar": "",
+      "zh": "帝国霸业-银河生存是一款3D开放世界、太空生存及冒险的游戏，而且你可以无缝穿梭于宇宙空间和星球表面。建造，探索，与陌生星球上的各种隐藏的危险战斗，并生存下去。",
+      "ja": "Empyrion - Galactic Survivalは、宇宙を飛行し惑星や陸上を飛び回ることができる、オープン・サンドボックス型のスペース・サバイバル・アドベンチャーです。 危険に満ち溢れた、驚異的（脅威的）な銀河の中を自由に探索し、拠点を築き守戦い生き残りましょう。"
+    }
   },
   "392110": {
     "description": "ENDLESS Space™ 2 is a Strategic Space Opera, featuring the compelling “just one more turn” gameplay, set in the mysterious ENDLESS Universe™. As the leader of your civilization, will you impose your vision and build the greatest stellar empire?",
     "developer": "AMPLITUDE Studios",
     "publisher": "AMPLITUDE Studios",
-    "price": "$39.99"
+    "price": "$39.99",
+    "t": {}
   },
   "393380": {
     "description": "Squad is a tactical FPS that provides authentic combat experiences through teamwork, communication, and realistic combat. It bridges the gap between arcade shooter and military realism with 100-player battles, combined-arms warfare, and base building.",
     "developer": "Offworld",
     "publisher": "Offworld",
-    "price": "$39.99"
+    "price": "$39.99",
+    "t": {}
   },
   "397540": {
     "description": "The original shooter-looter returns, packing bazillions of guns and a mayhem-fueled adventure! Blast through new worlds and enemies as one of four new Vault Hunters.",
     "developer": "Gearbox Software",
     "publisher": "2K",
-    "price": "$59.99"
+    "price": "$59.99",
+    "t": {}
   },
   "406970": {
     "description": "The Uncertain is an story-driven adventure game set in a post-apocalyptic world. Experience the mysterious vibe of each of carefully explored locations, solve diverse puzzles, make fateful decisions and discuss intriguing matters to find out the whole truth being kept from you.",
     "developer": "ComonGames",
     "publisher": "ComonGames",
-    "price": "$9.99"
+    "price": "$9.99",
+    "t": {}
   },
   "418460": {
     "description": "Red Orchestra Series' take on Vietnam: 64-player MP matches; 20+ maps; US Army & Marines, PAVN/NVA, NLF/VC; Australians and ARVN forces; 50+ weapons; 4 flyable helicopters; mines, traps and tunnels; Brutal. Authentic. Gritty. Character customization. And napalm in the morning.",
     "developer": "Antimatter Games, Tripwire Interactive",
     "publisher": "Tripwire Interactive",
-    "price": "$24.99"
+    "price": "$24.99",
+    "t": {}
   },
   "420740": {
     "description": "A keenly dark twist on the traditional murder mystery setting, The Deed is an Adventure/RPG game about getting away with murder. Arran Bruce, the rightful heir to Dunshiel House, returns home to settle a score with his estranged family.",
     "developer": "Pilgrim Adventures, GrabTheGames Studios",
     "publisher": "GrabTheGames, WhisperGames, TheGamesFortress",
-    "price": "$0.99"
+    "price": "$0.99",
+    "t": {}
   },
   "431240": {
     "description": "Why have friends if not to play Golf... With Your Friends! Nothing is out of bounds as you take on courses filled with fast paced, exciting, simultaneous mini golf for up to 12 players!",
     "developer": "Blacklight Interactive, Team17",
     "publisher": "Team17",
-    "price": "$14.99"
+    "price": "$14.99",
+    "t": {}
   },
   "440900": {
     "description": "Conan Exiles Enhanced is an open world survival game set in the mythical lands of Hyboria, now fully upgraded to Unreal Engine 5 with stunning visuals and improved performance. SURVIVE, BUILD, and DOMINATE alone or with friends in a world brimming with adventure!",
     "developer": "Funcom, Inflexion Games",
     "publisher": "Funcom",
-    "price": "$39.99"
+    "price": "$39.99",
+    "t": {}
   },
   "447820": {
     "description": "Experience close-quarters battles in iconic WWII settings. Defend the line, storm the beach, torch the enemy, or use a radio to call in fire support. Day of Infamy is a teamwork-oriented shooter that will keep you on your toes and coming back for more with its diverse game modes and authentic arsenal.",
     "developer": "New World Interactive",
     "publisher": "New World Interactive",
-    "price": "$14.99"
+    "price": "$14.99",
+    "t": {}
   },
   "460930": {
     "description": "Lead your elite team of Ghosts in this tactical third-person shooter. Explore a massive open world, infiltrate and destroy the deadly Santa Blanca cartel, and save Bolivia and its people.",
     "developer": "Ubisoft Paris, Ubisoft Annecy, Ubisoft Bucharest, Ubisoft Montpellier, Ubisoft Milan, Reflections, Ubisoft Belgrade",
     "publisher": "Ubisoft",
-    "price": "$49.99"
+    "price": "$49.99",
+    "t": {
+      "es": "Lidera a tu equipo de élite de Ghosts en este shooter táctico en tercera persona. Explora un mundo abierto enorme, infíltrate y destruye al mortífero cártel de Santa Blanca para salvar a Bolivia y su pueblo.",
+      "pt-br": "Lidere sua equipe de Ghosts de elite neste jogo de tiro tático em terceira pessoa. Explore um mundo aberto enorme, infiltre e destrua o perigoso cartel Santa Blanca e salve a Bolívia e sua população.",
+      "de": "Führe dein Eliteteam von Ghosts in diesem taktischen Third-Person-Shooter. Erkunde eine riesige und gefährliche offene Welt, infiltriere und neutralisiere das Santa-Blanca-Kartell und rette Bolivien und seine Einwohner.",
+      "tr": "Bu taktiksel üçüncü şahıs nişancı oyununda seçkin Ghost ekibinize liderlik edin. Devasa bir açık dünyayı keşfedin, ölümcül Santa Blanca karteline sızıp onu yok edin, Bolivya'yı ve halkını kurtarın.",
+      "pl": "Poprowadź elitarny oddział duchów w tej taktycznej strzelance trzecioosobowej. Odkryj ogromny otwarty świat, infiltruj i zniszcz zabójczy kartel Santa Blanca i ocal Boliwię oraz jej mieszkańców.",
+      "ru": "Возглавьте элитный отряд «Призраков» в тактическом шутере от третьего лица. Исследуйте огромный открытый мир. Сражайтесь с беспощадным картелем Санта-Бланка, чтобы спасти Боливию и ее народ.",
+      "ar": "Tom Clancy’s Ghost Recon® Wildlands هي أوّل لعبة مطلق نار عسكري في \"عالم مفتوح\" ضخم وخطير وسريع الاستجابة حيث يمكنك اللعب إمّا منفرداً تماما أو في لعبة تعاونيّة بين أربعة لاعبين.",
+      "zh": "在这款战术第三人称射击游戏中，率领你的精英幽灵小队。你将探索广阔的开放世界，渗透并摧毁致命的圣塔布兰卡贩毒集团，拯救玻利维亚及其人民。",
+      "ja": "このタクティカルTPSで、精鋭のゴースト部隊を率いて戦おう。ボリビアとそこに済む人々を救うため、広大なオープンワールドを探索し、凶悪なカルテル「サンタ・ブランカ」に潜入し、壊滅させよう。"
+    }
   },
   "469600": {
     "description": "An infinitely replayable multiplayer and single-player tower defense. Defend against waves of enemies and destroy the enemy's king before they destroy yours. Legion TD 2 is a one-of-a-kind game of tactics, teamwork, and prediction. Party as 1-8 players.",
     "developer": "AutoAttack Games",
     "publisher": "AutoAttack Games",
-    "price": "$24.99"
+    "price": "$24.99",
+    "t": {
+      "es": "Un juego en solitario y multijugador de defensa de torres con rejugabilidad infinita. Defiéndete contra oleadas infinitas y destruye el Rey enemigo antes de que destruyan el tuyo. Legion TD 2 es único en su género. Combina táctica, trabajo en equipo y predicción. Partidas de entre 1 y 8 jugadores.",
+      "pt-br": "Um jogo de estratégia tática no modelo tower defense multijogador e individual, com infinitas possibilidades de criação. Defenda ondas de inimigos e destrua o chefe inimigo antes que eles destruam o seu. Legion TD 2 é um jogo único de trabalho em equipe e previsão. Divirta-se com 1-8 jogadores.",
+      "de": "Ein Einzel- oder Mehrspieler (bis zu 8 Spielern) Tower Defense Spiel mit unendlichem Wiederspielwert. Verteidige dich gegen Wellen aus Feinden und zerstöre den gegnerischen König, bevor deiner zerstört wird. Legion TD 2 ist ein einzigartiges Spiel geprägt von Taktik, Teamwork und Präzision.",
+      "tr": "Sınırsız kombinasyona sahip çoklu oyunculu ve tek kişilik bir kule savunma oyunu. Düşman dalgalarına karşı savunun ve rakibin kralını sizinki yıkılmadan yok edin. Legion TD 2 eşi benzeri olmayan bir taktik, takım çalışması ve öngörü oyunudur. 1-8 kişilik gruplarla oynanabilir.",
+      "pl": "Gra typu tower defense. Każda rozgrywka jest inna. Graj sam lub w trybie wieloosobowym (aż do 8 osób). Broń się przed falami wrogów i pokonaj króla przeciwnika. Legion TD 2 to wyjątkowa gra, łącząca w sobie strategię, współpracę drużynową i umiejętność przewidywania wydarzeń.",
+      "ru": "Бесконечно воспроизводимый многопользовательский режим и однопользовательская защита башни. Защищайтесь от волн врагов и уничтожьте вражеского короля, прежде чем враги уничтожат вашего. Legion TD 2 - это игра, основанная на тактике, совместной работе и предсказаниях. В группе от 1 до 8 игроков.",
+      "ar": "لعبة أبراج دفاع تمتاز بمقدرة إعادة اللعب بشكل لامتناهي. دافع ضد جولات من الأعداء ودمر ملك الخصم قبل أن يدمروا ملكك. Legion TD 2 هي لعبة فريدة من نوعها تمتاز بتكتيكات وعمل جماعي والتنبؤ بحركة الخصم القادمة. تستطيع اللعب مع 8-1 من اللاعبين.",
+      "zh": "拥有无限重玩性的单人以及多人塔防游戏。在潮水般的怪物中抢先于对手之前击败敌方的国王。军团战争2是一款集战略，团队性，预判为一体，独一无二的游戏。可以1-8人游玩",
+      "ja": "何度だってリプレイ可能なマルチプレイヤー/シングルプレイヤー用タワーディフェンス。迫る敵のウェーブからあなたのキングを防衛しながら敵のキングを打倒せよ。Legion TD 2は戦略、チームワーク、予測が求められる唯一無二のゲームだ。1-8人までプレイ可能。"
+    }
   },
   "489630": {
     "description": "Warhammer 40,000: Gladius – Relics of War brings you to a world of terror and violence. Four factions will engage in a brutal war for dominance over the planet’s resources. In the first turn-based 4X strategy game set in Warhammer 40,000 you will lead one of four unique factions.",
     "developer": "Proxy Studios",
     "publisher": "Slitherine Ltd.",
-    "price": "$39.99"
+    "price": "$39.99",
+    "t": {
+      "es": "Warhammer 40,000: Gladius: Relics of War te lleva a un mundo de terror y violencia. Cuatro facciones participarán en una guerra brutal por dominar los recursos de los planetas. En el primer 4x de estrategia por turnos centrado en Warhammer 40,000, podrás dirigir a cualquiera de ellas..",
+      "pt-br": "",
+      "de": "Warhammer 40,000: Gladius – Relics of War versetzt Sie in eine Welt voller Schrecken und Gewalt. Vier Fraktionen kämpfen in einem erbarmungslosen Krieg um die Kontrolle der Rohstoffvorkommen auf dem Planeten.",
+      "tr": "",
+      "pl": "",
+      "ru": "Warhammer 40,000: Gladius – Relics of War перенесёт вас в мир ужаса и жестокости. Четыре фракции схлестнутся в кровопролитной войне за ресурсы планеты в первой пошаговой 4X-стратегии по вселенной Warhammer 40,000.",
+      "ar": "",
+      "zh": "战锤40,000: 格雷迪厄斯 – 遗迹之战将带你进入一个惊恐而野蛮的世界。四个种族为了争夺星球上的资源展开了残酷的战斗。在以战锤40,000为背景的首款4X回合制策略游戏中，你将引领自己所属的阵营走向最终的胜利。",
+      "ja": ""
+    }
   },
   "489830": {
     "description": "Winner of more than 200 Game of the Year Awards, The Elder Scrolls V: Skyrim Special Edition brings the epic fantasy to life in stunning detail. The Special Edition includes the critically acclaimed game and add-ons with all-new features.",
     "developer": "Bethesda Game Studios",
     "publisher": "Bethesda Softworks",
-    "price": "$39.99"
+    "price": "$39.99",
+    "t": {}
   },
   "493520": {
     "description": "GTFO is a hardcore cooperative horror shooter that throws you from gripping suspense to explosive action in a heartbeat. Stealth, strategy, and teamwork are necessary to survive in your deadly, underground prison. Work together or die together.",
     "developer": "10 Chambers",
     "publisher": "10 Chambers",
-    "price": "$39.99"
+    "price": "$39.99",
+    "t": {}
   },
   "504370": {
     "description": "BATTLERITE​ ​is​ ​an​ ​action-packed​ ​team​ ​arena​ ​brawler.​ ​Experience​ ​the​ ​unique​ ​combination​ ​of​ top-down​ ​shooter​ meets​ ​fast-paced​ ​fighting​ ​game and challenge ​friends​ ​and​ foes​ ​in​ ​a​ ​battle​ ​of reaction. The Arena awaits!",
     "developer": "Stunlock Studios",
     "publisher": "Stunlock Studios",
-    "price": ""
+    "price": "",
+    "t": {}
   },
   "535930": {
     "description": "Design stunning hospitals, cure peculiar illnesses and manage troublesome staff as you spread your budding healthcare organisation across Two Point County.",
     "developer": "Two Point Studios",
     "publisher": "SEGA",
-    "price": "$29.99"
+    "price": "$29.99",
+    "t": {}
   },
   "544610": {
     "description": "In Battlestar Galactica Deadlock™ you’ll take command of the Colonial Fleet in defense of the Twelve Colonies during the First Cylon War. Lead many different types of ships in this 3D tactical game. Every decision counts, your strategy will be vital – can you ensure mankind’s survival?",
     "developer": "Black Lab Games",
     "publisher": "Slitherine Ltd.",
-    "price": ""
+    "price": "",
+    "t": {}
   },
   "552500": {
     "description": "The End Times are upon us. The critically acclaimed Vermintide 2 is a 1-4 player co-op action game with groundbreaking melee combat set in the Warhammer Fantasy Universe. Fend off hordes of enemies across three game modes pushing the boundaries of first-person co-op.",
     "developer": "Fatshark",
     "publisher": "Fatshark",
-    "price": "$29.99"
+    "price": "$29.99",
+    "t": {
+      "es": "El Fin de los Tiempos ha llegado. El aclamado Vermintide 2 es un juego de acción cooperativo para 1-4 jugadores con un cuerpo a cuerpo innovador en el universo Warhammer Fantasy. Repele hordas enemigas en tres modos que amplían los límites del coop en primera persona.",
+      "pt-br": "O Fim dos Tempos chegou. Aclamado pela crítica, Vermintide 2 é um jogo de ação cooperativo para 1-4 jogadores com combate corpo a corpo inovador no universo Warhammer Fantasy. Enfrente hordas inimigas em três modos que expandem os limites do co-op em primeira pessoa.",
+      "de": "Die Endzeit ist da. Das hochgelobte Vermintide 2 ist ein Koop-Actionspiel für 1-4 Spieler mit bahnbrechendem Nahkampf im Warhammer-Fantasy-Universum. Wehre in drei Spielmodi, die die Grenzen von First-Person-Koop sprengen, Horden von Feinden ab.",
+      "tr": "Son Zamanlar geldi çattı. Eleştirmenlerce övülen Vermintide 2, Warhammer Fantasy evreninde geçen, çığır açan yakın dövüşe sahip 1-4 oyunculu bir co-op aksiyon oyunudur. Birinci şahıs co-op'un sınırlarını zorlayan üç oyun modunda düşman sürülerini püskürt.",
+      "pl": "Nadszedł Czas Końca. Doceniony przez krytyków Vermintide 2 to kooperacyjna gra akcji dla 1-4 graczy z przełomową walką wręcz, osadzona w uniwersum Warhammer Fantasy. Odpieraj hordy wrogów w trzech trybach gry, które przesuwają granice pierwszoosobowej kooperacji.",
+      "ru": "Конец Времён настал. Признанная критиками Vermintide 2 — кооперативный экшен для 1-4 игроков с революционным ближним боем во вселенной Warhammer Fantasy. Отбивайтесь от орд врагов в трёх игровых режимах, раздвигающих границы кооператива от первого лица.",
+      "ar": "يتميز هذا الجزء الجديد من لعبة Vermintide ذات التقييم المرتفع بالمناظر المذهلة ومتعة إثارة القتال البدني في ثوبه الجديد ليأخذك إلى آفاق جديدة في مجال الألعاب التعاونية من منظور اللاعب الأول. انضم إلى القتال الآن!",
+      "zh": "终焉之时已然降临。广受好评的《Vermintide 2》是一款1-4人合作动作游戏，以Warhammer Fantasy宇宙为背景，拥有突破性的近战战斗。在三种不断拓展第一人称合作玩法边界的游戏模式中，击退成群的敌人。",
+      "ja": "エンドタイムが、ついに到来。高い評価を受けた『Vermintide 2』は、Warhammer Fantasyの世界を舞台に、革新的な近接戦闘を備えた1～4人用協力アクションゲームです。一人称視点協力プレイの限界を押し広げる3つのゲームモードで、敵の大群を撃退しましょう。"
+    }
   },
   "559650": {
     "description": "Witch It is a multiplayer hide & seek game set in a vibrant, magical world. Brave hunters seek hidden witches that curse their villages!",
     "developer": "Barrel Roll Games",
     "publisher": "Barrel Roll Games",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {}
   },
   "569610": {
     "description": "Distant Space are present the arcade game of cosmic fights in arcade style of the 80's, this is a game where you can control the spaceship and forced to destroy extraterrestrials, which are moving in the certain order.",
     "developer": "PixelMouse",
     "publisher": "PixelMouse",
-    "price": "$0.99"
+    "price": "$0.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": ""
+    }
   },
   "581320": {
     "description": "Insurgency: Sandstorm is a hardcore tactical FPS built on lethal close-quarters combat and ruthless intensity. Every bullet count, every step matters, and teamwork is your only path to survival in the brutality of modern warfare.",
     "developer": "New World Interactive",
     "publisher": "Focus Entertainment",
-    "price": "$29.99"
+    "price": "$29.99",
+    "t": {}
   },
   "582660": {
     "description": "Played by over 20 million Adventurers - Black Desert Online is an open-world, action MMORPG. Experience intense, action-packed combat, battle massive world bosses, fight alongside friends to siege and conquer castles, and train in professions such as fishing, trading, crafting, cooking, and more!",
     "developer": "Pearl Abyss",
     "publisher": "Pearl Abyss",
-    "price": "$9.99"
+    "price": "$9.99",
+    "t": {
+      "es": "Con más de 20 millones de aventureros, black Desert Online es un MMORPG de acción de mundo abierto. ¡Experimenta su intenso combate, enfréntante a Jefes mundiales, asedia castillos junto a tus amigos y mejora en diversas profesiones como pesca, comercio, manufactura, y cocina, entre otras!",
+      "pt-br": "Um MMORPG à frente do seu tempo, com gráficos mais vivos e áudio mais realista. Batalhas e guerras, exploração e comércio, Pesca, treinamento, alquimia, culinária, coleta, caça e muito mais! Um mundo aberto com muitas possibilidades para você desfrutar. Black Desert, um MMORPG de Verdade!",
+      "de": "Mit mehr als 20 Millionen Abenteurern – Black Desert Online ist ein Open-World-Action-MMORPG. Erlebt spannende, action-geladene Kämpfe, mächtige Weltbosse, Burg- und Schlosseroberungen mit Euren Freunden, Arbeitstalente wie Angeln, Kochen, Handeln und noch vieles mehr.",
+      "tr": "Black Desert, bir kum sandığı, yaşayan bir dünya barındıran MMORPG'dir. Hızlı tempolu, aksiyon dolu dövüş deneyimini yaşayın, canavarları ve büyük bossları avlayın, bağlantı noktalarını kuşatmak ve kaleleri fethetmek için bir klanda arkadaşlarınızla birlikte savaşın. Balıkçılık, Ticaret,",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": "リマスタリングで躍動感あふれるグラフィックとリアリティあふれるサウンドを実装し MMORPGの限界に挑戦する黒い砂漠！迫力感あふれる戦闘と攻城戦、そして 探険と貿易、釣り、調教、錬金、料理、採集、狩猟など豊富なコンテンツを 広大なオープンワールドでお楽しみください。 The MMORPG、黒い砂漠。"
+    }
   },
   "585420": {
     "description": "Build the ultimate vehicle and explore a vast open world filled with challenges and adventure. Play solo or team up with friends in multiplayer to conquer the toughest obstacles. With a thrilling campaign mode and endless creative possibilities, Trailmakers is the ultimate sandbox for adventurers.",
     "developer": "Flashbulb",
     "publisher": "Flashbulb",
-    "price": "$24.99"
+    "price": "$24.99",
+    "t": {}
   },
   "640890": {
     "description": "Navigate through psychadelic mazes to chill electornic beats. Imagine a mix between Super Meat Boy and Geometry Wars.",
     "developer": "PartTimeIndie",
     "publisher": "PartTimeIndie",
-    "price": "$1.99"
+    "price": "$1.99",
+    "t": {
+      "es": "Navega por laberintos psicodélicos al ritmo de ritmos eléctricos. Imagina una mezcla entre Super Meat Boy y Geometry Wars.",
+      "pt-br": "",
+      "de": "Navigiere durch psychedelische Labyrinthe zu chilligen Electornic-Beats. Stellen dir eine Mischung aus Super Meat Boy und Geometry Wars vor.",
+      "tr": "Elektornik ritimler eşliğinde psikedelik labirentlerde gezinin. Super Meat Boy ve Geometry Wars karışımı bir oyun hayal edin.",
+      "pl": "",
+      "ru": "Пробирайтесь по лабиринтам с психоделическим уклоном под холодные электронические ритмы. Представьте себе смесь Super Meat Boy и Geometry Wars.",
+      "ar": "",
+      "zh": "伴随着电子节拍，在精神迷宫中穿行。想象一下《超级肉肉哥》和《几何战争》的混合体。",
+      "ja": "サイケデリックな迷路を、チルなエレクトニック・ビートでナビゲート。スーパーミートボーイとジオメトリーウォーズをミックスしたようなゲームだ。"
+    }
   },
   "646910": {
     "description": "Take on the American motorsports scene as you explore and dominate the land, air, and sea across the entire USA. New: play The Crew 2 offline or online with the new Hybrid mode, available now!",
     "developer": "Ivory Tower",
     "publisher": "Ubisoft",
-    "price": "$29.99"
+    "price": "$29.99",
+    "t": {}
   },
   "686810": {
     "description": "Join the ever expanding experience of Hell Let Loose - a hardcore World War Two first person shooter with epic battles of 100 players with infantry, tanks, artillery, a dynamically shifting front line and a unique resource based RTS-inspired meta-game.",
     "developer": "Expression Games",
     "publisher": "Team17",
-    "price": "$49.99"
+    "price": "$49.99",
+    "t": {
+      "es": "Únete a Hell Let Loose, un shooter bestial en primera persona ambientado en la II Guerra Mundial que incluye batallas épicas de 100 jugadores con infantería, tanques, artillería, un frente dinámico y un sistema de gestión de recursos inspirado en los títulos de ETR.",
+      "pt-br": "Junte-se à experiência cada vez maior de Hell Let Loose, um jogo extremo de tiro em primeira pessoa com batalhas épicas de 100 jogadores, incluindo infantaria, tanques, artilharia, linha de frente dinâmica e um metajogo exclusivo de estratégia em tempo real.",
+      "de": "Werde Teil der wachsenden Spielerfahrung von Hell Let Loose – einem extrem fordernden Zweiter-Weltkrieg-Shooter mit epischen Kämpfen. 100 Spieler mit Infanterie, Panzern, Artillerie, einer dynamischen Front und einzigartigem, ressourcenbasiertem Metaspiel.",
+      "tr": "Hell Let Loose, piyadeler, tanklar, toplar ve ilerleyen cephelerle 100 oyunculu açık savaş deneyimi sunan, İkinci Dünya Savaşında geçen gerçekçi, birinci şahıs nişancı oyunudur. Öğrenmesi kolay, ustalaşması zor olan benzersiz kaynak tabanlı stratejik meta oyun temellidir.",
+      "pl": "Hell Let Loose to ostra strzelanina FPS osadzona w realiach II wojny światowej. W niesamowitych bitwach bierze udział po 100 graczy kierujących piechurami, czołgami i artylerią. Linia frontu wciąż się zmienia, a całość oparta jest na zasobach w sposób znany z gier RTS.",
+      "ru": "Присоединяйтесь к постоянно развивающейся игре Hell Let Loose — хардкорному шутеру от первого лица о Второй мировой войне с эпическими битвами на 100 игроков с участием пехоты, танков, артиллерии, с динамично меняющейся линией фронта и уникальной ресурсной метаигрой.",
+      "ar": "شارك في تجربة اللعبة المستمرة في التطور Hell Let Loose - حرب عالمية ثانية عنيفة تكون فيها أنت الجندي مع معارك ملحمية تضم 100 لاعب منهم المشاة والدبابات والمدفعية وصفوف أمامية متغيرة ولعبة استراتيجية مميزة تقوم على استراتيجية الوقت الحقيقي.",
+      "zh": "快加入《Hell Let Loose》体验持续扩展的游戏内容，这是一款以第二次世界大战为背景的硬核第一人称射击游戏，最多可容纳 100 名玩家进行规模壮阔的战斗，玩家可以操作步兵、坦克、炮兵，在局势瞬息万变的前线作战，并体验以资源为本的独特实时战略型游戏生态。",
+      "ja": "拡大し続けるHell Let Looseの戦闘に参加しよう。本作は、第二次世界大戦を舞台にしたハードコアな一人称視点シューティングです。歩兵、戦車、大砲、ダイナミックに変化していく戦線、そしてリソースベースのRTSに着想を得たユニークなメタゲームで、100人のプレイヤーが壮大な戦いを繰り広げます。"
+    }
   },
   "736220": {
     "description": "Team up and join the frontline in Squad 44, the most authentic tactical WW2 shooter. Experience ruthless realism with an immense arsenal of faithfully recreated weapons and vehicles across massive WW2 battlefields.",
     "developer": "Offworld",
     "publisher": "Offworld",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "战争附言是一款第一人称射击模拟游戏，可提供拟真的第二次世界大战战斗体验。 专注于历史准确性，大规模战斗和充满挑战的战场，需要对凝聚力，沟通能力和团队合作的强烈需求。 具有跳伞，从后勤到重型坦克的各种车辆，基地建设，物流与补给运行等功能，大规模战斗和社区创新的游戏模式。",
+      "ja": ""
+    }
   },
   "774861": {
     "description": "Project Winter 2.0: Cabin Fever is an 8-player survival and social deception game where teamwork is vital, but betrayal is inevitable. Face the wilderness, uncover traitors, and survive paranoia in this streamlined yet chaotic multiplayer experience.",
     "developer": "Other Ocean Interactive",
     "publisher": "Other Ocean Group",
-    "price": "$9.99"
+    "price": "$9.99",
+    "t": {}
   },
   "805550": {
     "description": "Assetto Corsa Competizione, the official GT World Challenge videogame. Thanks to the extraordinary quality of simulation, you will experience the atmosphere of the GT3 championship. Compete against official drivers, teams, cars and official circuits reproduced to the highest quality ever seen.",
     "developer": "Kunos Simulazioni",
     "publisher": "505 Games",
-    "price": "$39.99"
+    "price": "$39.99",
+    "t": {}
   },
   "962130": {
     "description": "The world is a vast, beautiful and dangerous place – especially when you have been shrunk to the size of an ant. Can you thrive alongside the hordes of giant insects, fighting to survive the perils of the backyard?",
     "developer": "Obsidian Entertainment",
     "publisher": "Xbox Game Studios",
-    "price": "$39.99"
+    "price": "$39.99",
+    "t": {}
   },
   "1134700": {
     "description": "MMORPG full of details that create a unique immersion and the spirit of adventure! Play your role in the life-filled medieval world controlled by players.",
     "developer": "Juvty Worlds",
     "publisher": "Juvty Worlds",
-    "price": "$39.99"
+    "price": "$39.99",
+    "t": {
+      "es": "Juega tu papel en el mundo medieval lleno de vida controlado por jugadores. ¡MMORPG lleno de detalles que crean una inmersión única y el espíritu de aventura!",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "MMORPG полная деталей, создающих неповторимое погружение и дух приключений! Сыграйте свою роль в наполненном жизнью средневековом мире, контролируемом игроками.",
+      "ar": "",
+      "zh": "在玩家控制的充满生机的中世纪世界中扮演您的角色。MMORPG充满了细节，创造了独特的沉浸感和冒险精神！",
+      "ja": ""
+    }
   },
   "1142710": {
     "description": "The cataclysmic conclusion to the Total War: WARHAMMER trilogy is here. Rally your forces and step into the Realm of Chaos, a dimension of mind-bending horror where the very fate of the world will be decided. Will you conquer your Daemons… or command them?",
     "developer": "CREATIVE ASSEMBLY, Feral Interactive",
     "publisher": "SEGA, Feral Interactive",
-    "price": "$59.99"
+    "price": "$59.99",
+    "t": {
+      "es": "El final cataclísmico de la trilogía de Total War™: WARHAMMER® ha llegado. Reagrupa a tus fuerzas y adéntrate en el Reino del Caos, una dimensión de terrores horripilantes en la que se decidirá el destino del mundo. ¿Conquistarás a tus demonios... o los dirigirás?",
+      "pt-br": "O final cataclísmico da trilogia Total War: WARHAMMER chegou. Reúna seus exércitos e adentre o Reino do Caos, uma dimensão de terrores enlouquecedores, onde será decidido o destino do mundo. Você dominará os seus demônios... ou os comandará?",
+      "de": "Das kataklysmische Finale der Total War™: WARHAMMER®-Trilogie ist hier. Sammelt Eure Streitkräfte und betretet das Reich des Chaos, eine Dimension überwältigenden Horrors, in der sich das Schicksal der Welt entscheidet. Werdet Ihr Eure Dämonen bezwingen … oder befehligen?",
+      "tr": "Total War: WARHAMMER üçlemesinin dehşet verici son oyunu burada. Kuvvetlerinizi toplayın ve dünyanın kaderinin belirleneceği, akıl almaz bir dehşet boyutu olan Kaos Diyarı’na adım atın. Ya iblislerinizi fethedin ya da onları komuta edin!",
+      "pl": "Nadszedł apokaliptyczny finał trylogii Total War: WARHAMMER. Zbierz swe siły i wkrocz do Królestwa Chaosu, wymiaru pełnego surrealistycznej grozy, w którym rozstrzygną się losy całego świata. Czy zdołasz pokonać swe demony… czy może nimi zawładniesz?",
+      "ru": "Драматический финал трилогии Total War: WARHAMMER уже здесь. Соберите войска и войдите в Царство Хаоса — обитель невообразимых ужасов, где будет решаться судьба всего мира. Обуздаете ли вы своих демонов… или же возглавите их?",
+      "ar": "",
+      "zh": "《Total War: WARHAMMER》三部曲的终末已经到来。集结你的军力，踏入混沌魔域！在这个变幻莫测的恐怖维度中，世界的命运将尘埃落定。于是你会诛灭那些恶魔…还是转而驾驭他们呢？",
+      "ja": ""
+    }
   },
   "1151340": {
     "description": "Twenty-five years after the bombs fall, you and your fellow Vault Dwellers emerge into post-nuclear America. Join millions of players as you explore, build, quest, and triumph in a massive open-world multiplayer adventure.",
     "developer": "Bethesda Game Studios",
     "publisher": "Bethesda Softworks",
-    "price": "$39.99"
+    "price": "$39.99",
+    "t": {
+      "es": "Veinticinco años tras la caída de las bombas, saldrás junto a los demás compañeros moradores del refugio a los Estados Unidos posnucleares. Únete a millones de jugadores y explora, construye, completa misiones y triunfa en esta aventura multijugador en un enorme mundo abierto.",
+      "pt-br": "Vinte e cinco anos após as bombas caírem, você e seus colegas habitantes do Refúgio emergem nos EUA pós-nuclear. Junte-se a milhões de jogadores enquanto explora, constrói, conclui missões e triunfa em uma enorme aventura multijogador de mundo aberto.",
+      "de": "25 Jahre, nachdem die Bomben fielen, steigen Sie und Ihre Vault-Mitbewohner:innen das erste Mal aus Ihrem Vault und erblicken das postnukleare Amerika. Schließen Sie sich Millionen von Spieler:innen an, um die riesige offene Welt dieses Mehrspieler-Abenteuers zu erkunden.",
+      "tr": "Bombaların düşüşünden yirmi beş yıl sonra, sen ve diğer sığınak sakini dostların nükleer kıyamet sonrası Amerika'ya adım atıyor. Bu dev açık dünya çok oyunculu macerada keşfet, inşa et, görev yap ve zafer yolunda milyonlarca oyuncuya katıl!",
+      "pl": "Dwadzieścia pięć lat po wybuchu bomb razem z innymi mieszkańcami krypty wychodzisz na powierzchnię w objęcia postnuklearnej Ameryki. Dołącz do milionów graczy podczas eksploracji, budowy i zaliczania zadań. Zatriumfuj w wieloosobowej przygodzie w otwartym świecie.",
+      "ru": "Спустя четверть века после ядерной бомбардировки вы и другие обитатели Убежища наконец выбираетесь на поверхность. Исследуйте постапокалиптическую Америку, стройте поселения, выполняйте задания и побеждайте врагов вместе с миллионами игроков в многопользовательской игре с открытым миром.",
+      "ar": "ترحب Bethesda Game Studios بكم في Fallout 76. بعد خمسة وعشرين عامًا من سقوط القنابل، تظهرون أنتم وزملاؤكم سكان السراديب في أمريكا المنكوبة. استكشفوا أرضًا قفرًا شاسعة في هذه الإضافة الجماعية في العالم المفتوح إلى قصة Fallout.",
+      "zh": "在核弹爆炸的25年后，你和其他避难所居民进入了核爆之后的美国。加入数百万玩家的行列，在这款规模庞大的开放世界多人冒险游戏中探索、追寻、建设并战胜强敌。",
+      "ja": "爆弾が落とされてから25年、あなたと仲間のVault居住者たちは、終末戦争後のアメリカへと足を踏み入れます。何百万人ものプレイヤーと一緒に、探索、建設、クエストを楽しみ、オープンワールドマルチプレイの世界を生き抜こう。"
+    }
   },
   "1158310": {
     "description": "Love, fight, scheme, and claim greatness. Determine your noble house’s legacy in the sprawling grand strategy of Crusader Kings III. Death is only the beginning as you guide your dynasty’s bloodline in the rich and larger-than-life simulation of the Middle Ages.",
     "developer": "Paradox Development Studio",
     "publisher": "Paradox Interactive",
-    "price": "$49.99"
+    "price": "$49.99",
+    "t": {
+      "es": "Ama, lucha, planea y reclama la grandeza. Determina el legado de tu casa nobiliaria en la gran estrategia en expansión de Crusader Kings III. La muerte solo es el comienzo mientras lideras el linaje de tu dinastía en esta completa simulación realista de la Edad Media.",
+      "pt-br": "Ame, lute, crie esquemas e reivindique a grandeza. Determine o legado de sua casa nobre na grande estratégia disponível em Crusader Kings III. A morte é apenas o começo ao guiar a linhagem de sua dinastia nesta simulação rica e essencial da Idade Média.",
+      "de": "Liebe, kämpfe, plane und erreiche Größe. Bestimme das Erbe deines Hauses in der umfassenden Strategie von Crusader Kings III. Der Tod ist erst der Anfang, wenn du deine Dynastie in dieser reichhaltigen, überlebensgroßen Simulation des Mittelalters führst.",
+      "tr": "Sev, savaş, entrika çevir ve yücel. Crusader Kings III'ün büyük stratejisinde soylu hanenin mirasını belirle. Orta Çağ'ın geniş ve destansı simülasyonunda hanedanlığının soyunu yönetirken ölüm yalnızca bir başlangıç.",
+      "pl": "Kochaj, walcz, spiskuj i zdobądź chwałę. Utrwal dziedzictwo arystokratycznego rodu w wielkiej grze strategicznej Crusader Kings III, w której śmierć to dopiero początek – poprowadź dynastię w złożonej, niezwykłej symulacji średniowiecza.",
+      "ru": "Любовь, война, интриги и величие. Определите наследие своего знатного рода в безграничной глобальной стратегии Crusader Kings III. Смерть — это только начало вашего пути по истории выбранной династии в этой полной неожиданностей и славы симуляции Средних веков.",
+      "ar": "حِب وحارب وخطط وتطلع نحو المجد. حدِّد تراث منزل النبلاء خاصتك في استراتيجية Crusader Kings III الكبرى الممتدة. الموت هو البداية الوحيدة، بينما ترشد سلالتك في محاكاة ثرية ومثيرة للعصور الوسطى.",
+      "zh": "坠入爱河、投身争斗、策划计谋、成就宏图伟业，在大战略游戏《Crusader Kings III》中书写你的贵族传承。死亡不过是下一场开始——在这个精彩纷呈、跃然纸上的中世纪模拟世界中，延续宗族血脉，谱写王朝史诗。",
+      "ja": "愛と戦い、策略の果てに名声を手に入れる。壮大かつ荘厳な『Crusader Kings III』の世界で自らの一族が何を残せるか、それはあなた次第。生き生きと描かれる中世世界で、繁栄を極める王朝を築く長い旅。死はその始まりに過ぎません。"
+    }
   },
   "1169040": {
     "description": "Build, quest, and conquer across an infinite procedurally generated world. Play alone or with friends as you establish a settlement and explore deep dungeons, fight monsters and bosses, mine rare ores, craft magical equipment, recruit specialists for your colony, and more!",
     "developer": "Fair Games ApS",
     "publisher": "Fireshine Games, Fair Games ApS",
-    "price": "$14.99"
+    "price": "$14.99",
+    "t": {
+      "es": "Construye, explora y conquista por un mundo infinito generado procedimentalmente. Hazlo con amigos o juega a tu bola: crea un campamento, recluta especialistas, explora mazmorras, enfréntate a monstruos y jefes, consigue minerales valiosos, objetos mágicos, ¡y más!",
+      "pt-br": "Construa, explore e conquiste um mundo infinito gerado proceduralmente. Jogue só ou com amigos para montar um vilarejo e explorar masmorras, lutar com monstros e chefes, minerar materiais raros, criar equipamentos mágicos, recrutar especialistas para sua colônia e muito mais!",
+      "de": "Baue, erledige Quests, erobere eine endlose, prozedurale Welt. Spiele allein oder mit Freunden, errichte deine Siedlung, erkunde Verliese, bekämpfe Monster und Endgegner, baue Erze ab, erstelle magische Ausrüstung, rekrutiere Spezialisten und mehr!",
+      "tr": "Prosedürel olarak oluşturulan sonsuz bir dünyada inşa et, görev yap ve fethet. Tek başına veya arkadaşlarınla bir yerleşim yeri kur, zindanları keşfet, canavar ve baş düşmanlarla savaş, nadir cevherler çıkar, büyülü ekipmanlar üret, kolonine uzmanlar kat ve daha nicesini yap!",
+      "pl": "Buduj, wypełniaj misje i podbijaj w proceduralnie generowanym świecie. Graj sam lub z przyjaciółmi, zakładając osadę i eksplorując lochy, walcząc z potworami i bossami, wydobywając rzadkie rudy, wytwarzając magiczny sprzęt, rekrutując specjalistów do swojej kolonii i dużo więcej!",
+      "ru": "Стройте, выполняйте задания и покоряйте бескрайний процедурно генерируемый мир в одиночку или с друзьями. Развивайте поселение, исследуйте подземелья, сражайтесь с монстрами, добывайте руду, создавайте снаряжение, нанимайте мастеров – и это далеко не все!",
+      "ar": "",
+      "zh": "在由程序生成的无限世界中尽情建造、探索和征服。既可以单人游玩，也可以与朋友一起同乐，建立一个定居点，探索深邃的地下城，与怪物和 Boss 战斗，开采稀有矿石，制作魔法装备，为自己的聚居地招募专家，还有更多乐趣！",
+      "ja": "建築、探検、征服。拠点の構築、底知れぬダンジョンの探検、モンスターやボスとの戦闘、希少な鉱石の採掘、魔法武器の作成、コロニーを発展させるスペシャリストの雇用。友達と楽しむのもよし、一人で冒険するのもよし。無限にランダム生成される世界が君を待っている！"
+    }
   },
   "1180660": {
     "description": "Tell Me Why is the multi-award winning episodic adventure game from Dontnod Entertainment in which twins use their supernatural bond to discover the truth of their troubled past.",
     "developer": "DONTNOD Entertainment",
     "publisher": "Xbox Game Studios",
-    "price": ""
+    "price": "",
+    "t": {
+      "es": "",
+      "pt-br": "Tell Me Why é um jogo de aventura episódico altamente premiado da Dontnod Entertainment, em que dois gêmeos usam seu Laço sobrenatural para descobrir a verdade sobre o passado turbulento deles.",
+      "de": "Tell Me Why ist ein mehrfach preisgekröntes Abenteuer in mehreren Episoden von Dontnod Entertainment, in dem Zwillinge ihre übernatürlichen Kräfte nutzen, um der Wahrheit über ihre schwierige Kindheit auf den Grund zu gehen.",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": "Dontnod Entertainment 制作の Tell Me Why。双子が持つ超能力のような絆を使って困難だらけだった幼少時代の謎を解き明かす、私的ミステリー。"
+    }
   },
   "1268750": {
     "description": "Starship Troopers: Extermination is an up to 16-player co-op FPS that puts you on the far-off frontlines of an all-out battle against the Bugs! Squad up, grab your rifle, and do your part as an elite Deep Space Vanguard Trooper to take back planets from the Arachnid threat!",
     "developer": "Offworld",
     "publisher": "Offworld",
-    "price": "$29.99"
+    "price": "$29.99",
+    "t": {
+      "es": "Starship Troopers: Extermination es un FPS cooperativo de 16 jugadores que te sitúa en una guerra contra los insectos. Forma equipo, agarra tu fusil y cumple con tu deber como parte de la Vanguardia del Espacio Profundo para recuperar los planetas ocupados por los arácnidos.",
+      "pt-br": "",
+      "de": "Starship Troopers: Extermination ist ein Koop-FPS für 16 Spieler, der dich an die vorderste Front im Kampf gegen die Bugs versetzt! Schnapp dir deine Knarre und leiste deinen Beitrag als Deep Space Vanguard Trooper, um die Planeten von der Bedrohung durch die Arachniden zu befreien!",
+      "tr": "",
+      "pl": "",
+      "ru": "Starship Troopers: Extermination – кооперативный шутер от первого лица на 16 игроков, в котором вам предстоит вести тотальную войну против жуков на далёких планетах! Собирайте свой отряд, хватайте винтовку и исполните свой долг бойца элитного Звёздного десанта, отбив захваченные арахнидами планеты!",
+      "ar": "",
+      "zh": "《星河舰队：灭绝》是一款16人合作的第一人称射击游戏，在与虫子全面作战的遥远前线上，集合，拿起你的步枪，尽你的一份力量！加入精英汇集的深空探索部队，准备夺回被阿拉奇虫族威胁的行星！",
+      "ja": ""
+    }
   },
   "1290000": {
     "description": "Release the Pressure with PowerWash Simulator! Wash away your worries with the soothing sounds of high-pressure water. Fire up your power washer and blast away every speck of dirt and grime you can find, all with the simple satisfaction of power-washing to a sparkling finish.",
     "developer": "FuturLab",
     "publisher": "FuturLab",
-    "price": "$24.99"
+    "price": "$24.99",
+    "t": {}
   },
   "1424910": {
     "description": "KEO is a team-based online multiplayer vehicle combat game set in a sci-fi post-apocalyptic world. Build your loadout to suit your playstyle and balance your team to dominate the battlefield using futuristic remote controlled vehicles!",
     "developer": "Redcatpig Studio",
     "publisher": "Redcatpig Studio",
-    "price": "$9.99"
+    "price": "$9.99",
+    "t": {}
   },
   "1448030": {
     "description": "This video game realized how boring it had been and now is trying its best to fix that.",
     "developer": "Eugene Zubko",
     "publisher": "Eugene Zubko",
-    "price": "$1.99"
+    "price": "$1.99",
+    "t": {}
   },
   "1551360": {
     "description": "Explore the vibrant open world landscapes of Mexico with limitless, fun driving action in the world’s greatest cars.",
     "developer": "Playground Games",
     "publisher": "Xbox Game Studios",
-    "price": "$59.99"
+    "price": "$59.99",
+    "t": {}
   },
   "1621690": {
     "description": "Explore a vast cavern of creatures, relics and resources in a mining sandbox adventure for 1-8 players. Mine, build, fight, craft and farm to unravel the mystery of the ancient Core.",
     "developer": "Pugstorm",
     "publisher": "Fireshine Games",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "Explora una caverna infinita llena de criaturas, reliquias y recursos en una aventura minera de tipo «sandbox» para 1-8 jugadores. Extrae recursos, construye, lucha, fabrica y cultiva para desentrañar el misterio del antiguo Núcleo.",
+      "pt-br": "",
+      "de": "Erforsche eine endlose Höhle voller Kreaturen, Relikte und Ressourcen in einem Bergbau-Sandbox-Abenteuer für 1-8 Spieler. Schürfe, baue, kämpfe, fertige Gegenstände an und betreibe Landwirtschaft, um das Geheimnis des uralten KERNS zu lüften.",
+      "tr": "",
+      "pl": "",
+      "ru": "Исследуйте бескрайнее подземелье, полное существ, реликвий и ресурсов в приключенческой песочнице. Добывайте ресурсы, сражайтесь, изготавливайте предметы, выращивайте еду в одиночку или в компании до 8 игроков и раскройте тайну древнего Ядра.",
+      "ar": "",
+      "zh": "这是一款可供 1 至 8 名玩家畅玩的挖矿类沙盒冒险游戏，你将探索一座充满各种生物、遗物与资源的无穷无尽的洞窟。不断挖掘、建造、战斗、打造、耕作，最终揭晓古代核心的奥秘。",
+      "ja": "1から8人のプレイヤー対応の採掘サンドボックスアドベンチャーで、クリーチャーやレリック、資源が潜む無限の洞窟を探索しよう。採掘、建設、バトル、クラフト、そして農業し、古代のコアの謎を解き明かせ。"
+    }
   },
   "1677280": {
     "description": "Company of Heroes 3 combines heart-pounding combat with deeper strategic choices in a stunning Mediterranean theatre of war. In Company of Heroes 3, every battle tells a story...what's yours?",
     "developer": "Relic Entertainment",
     "publisher": "Relic Entertainment",
-    "price": "$59.99"
+    "price": "$59.99",
+    "t": {
+      "es": "",
+      "pt-br": "Maior e melhor do que nunca, Company of Heroes 3 combina combates emocionantes com decisões estratégicas mais profundas em um surpreendente teatro de guerra no Mediterrâneo. Em Company of Heroes 3, cada batalha conta uma história... qual será a sua?",
+      "de": "Größer und besser als je zuvor vereint Company of Heroes 3 mitreißende Kämpfe und umfassende strategische Entscheidungen an einem atemberaubenden Kriegsschauplatz im Mittelmeerraum. In Company of Heroes 3 erzählt jeder Kampf eine Geschichte ... Welche ist deine?",
+      "tr": "",
+      "pl": "Gra Company of Heroes 3, jeszcze obszerniejsza i lepsza niż kiedykolwiek dotąd, łączy emocjonującą walkę i złożoną strategię na tle zapierającego dech w piersiach śródziemnomorskiego teatru wojny. W Company of Heroes 3 każda bitwa opowiada jakąś historię… Jaka jest twoja?",
+      "ru": "Company of Heroes 3 переносит вас в Средиземноморье — регион ожесточённых боёв, где надо принимать важные стратегические решения. Тут за каждой битвой стоит история… Какова же ваша?",
+      "ar": "",
+      "zh": "传奇战术系列游戏再度回归！《英雄连3》是动作、战术与战略的完美结合。变身将军掌控实时战斗，引领全面攻势——你的每个选择都至关重要。",
+      "ja": "『Company of Heroes 3』が美しい地中海に戦域を移し、かつてないスケールとクオリティで血湧き肉躍る戦闘と奥深い戦術的ゲームプレイを提供します。 『Company of Heroes 3』ではどの戦闘にも物語があります… あなたの物語は？"
+    }
   },
   "1824220": {
     "description": "Chivalry 2 is a multiplayer first person slasher inspired by epic medieval movie battles. Players are thrust into the action of every iconic moment of the era - from clashing swords, to storms of flaming arrows, to sprawling castle sieges and more.",
     "developer": "Torn Banner Studios",
     "publisher": "Tripwire Presents",
-    "price": "$39.99"
+    "price": "$39.99",
+    "t": {}
   },
   "2399830": {
     "description": "ARK is reimagined from the ground-up into the next-generation of video game technology with Unreal Engine 5! Form a tribe, tame & breed hundreds of unique dinosaurs and primeval creatures, explore, craft, build, and fight your way to the top of the food-chain. Your new world awaits!",
     "developer": "Studio Wildcard, Grove Street Games, Instinct Games",
     "publisher": "Studio Wildcard, Snail Games USA",
-    "price": "$44.99"
+    "price": "$44.99",
+    "t": {
+      "es": "¡Ark se reinventa desde cero en esta próxima generación de tecnología de videojuegos con Unreal Engine 5! Forma una tribu, domestica y cría cientos de dinosaurios únicos y criaturas primitivas, exploran, cree, construyen y luchan hasta la cima de la cadena alimentaria. ¡Tu nuevo mundo te espera!",
+      "pt-br": "A Ark é reimaginada desde o início nesta próxima geração de tecnologia de videogame com Unreal Engine 5! Formar uma tribo, manso e raça centenas de dinossauros exclusivos e criaturas primitivas, explore, artesanato, construa e lute para o topo da cadeia de alimentos. Seu novo mundo aguarda!",
+      "de": "Ark wird in dieser nächsten Generation der Videospieltechnologie mit Unreal Engine 5 von Grund auf neu gestaltet! Bilden Sie einen Stamm, zahm und züchten Hunderte von einzigartigen Dinosauriern und Urkreaturen, erforschen, bauen, bauen und kämpfen Sie sich auf die Spitze der Lebensmittelkette.",
+      "tr": "Ark, Unreal Engine 5 ile bu yeni nesil video oyunu teknolojisinde topraklamadan yeniden tasarlandı! Bir kabile oluşturun, yüzlerce eşsiz dinozor ve ilkel yaratık üretin, keşfedin, zanaat yapın, inşa edin ve gıda zincirinin tepesine doğru ilerleyin. Yeni dünyanız bekliyor!",
+      "pl": "",
+      "ru": "Арк переосмысливается с основания в этой технологии видеоигр с помощью Unreal Engine 5! Сформируйте племя, приручите и породу сотни уникальных динозавров и первобытных существ, исследуйте, создайте, строите, строите и пробитесь на вершину пищевой цепи. Ваш новый мир ждет!",
+      "ar": "",
+      "zh": "《方舟》采用虚幻引擎 5 重新设计，并融入了下一代电子游戏技术！组建一个部落, 驯养和繁殖数百种恐龙和其他原始生物，探索、制作、建造，并一路进发至食物链的顶端. 快来加入这场新的冒险吧!",
+      "ja": "ARKは、Unreal Engine 5を使用したこの次世代のビデオゲームテクノロジーのゼロから再考されます。部族を形成し、何百ものユニークな恐竜と原始の生き物を飼いならし、繁殖させ、食物鎖の頂上までの道を探索、工芸、建設し、戦います。あなたの新しい世界が待っています！"
+    }
   }
 }

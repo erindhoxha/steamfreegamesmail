@@ -109,7 +109,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -147,7 +147,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>無料ウィークエンド</span><span class="count">1</span></h3>
           <ul>
             <li data-name="awesomenauts">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/awesomenauts">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/awesomenauts">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">A<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204300/f9e4fd882426cc2942ace7560492ad1d0e842ac6/header.jpg?t=1763057499" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Awesomenauts</span>
@@ -166,7 +166,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>無料ウィークエンド</span><span class="count">2</span></h3>
           <ul>
             <li data-name="left 4 dead 2">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/left-4-dead-2">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/left-4-dead-2">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">L<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/header.jpg?t=1772742214" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Left 4 Dead 2</span>
@@ -176,7 +176,7 @@
               </a>
             </li>
             <li data-name="payday™ the heist">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/payday-the-heist">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/payday-the-heist">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">P<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/24240/4758d26ea56527bdf276aaf0a5a96c20ba1fb5b4/header.jpg?t=1792501627" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">PAYDAY™ The Heist</span>
@@ -195,7 +195,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>無料ウィークエンド</span><span class="count">1</span></h3>
           <ul>
             <li data-name="saints row: the third">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/saints-row-the-third">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/saints-row-the-third">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/55230/header.jpg?t=1764671029" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Saints Row: The Third</span>
@@ -214,7 +214,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>無料ウィークエンド</span><span class="count">2</span></h3>
           <ul>
             <li data-name="red orchestra 2: heroes of stalingrad with rising storm">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/red-orchestra-2-heroes-of-stalingrad-with-rising-storm">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/red-orchestra-2-heroes-of-stalingrad-with-rising-storm">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">R<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/35450/header.jpg?t=1789669516" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Red Orchestra 2: Heroes of Stalingrad with Rising Storm</span>
@@ -249,7 +249,7 @@
       // The menu of older years closes on a click elsewhere or Escape.
       var older = document.querySelector(".years details");
       if (older) {
-        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("pointerdown", function (e) { if (!older.contains(e.target)) older.open = false; }); // not "click": iPhones send none for a tap on the page itself
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
       }
       // Search covers every year. The list of names is fetched once, on the first search.

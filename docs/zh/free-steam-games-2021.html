@@ -109,7 +109,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -147,7 +147,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>免费永久保留</span><span class="count">3</span></h3>
           <ul>
             <li data-name="press any button">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/press-any-button">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/zh/game/press-any-button">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">P<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1448030/header.jpg?t=1774906572" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Press Any Button</span>
@@ -157,7 +157,7 @@
               </a>
             </li>
             <li data-name="call of juarez: gunslinger">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/call-of-juarez-gunslinger">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/zh/game/call-of-juarez-gunslinger">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204450/header.jpg?t=1794323968" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Call of Juarez: Gunslinger</span>
@@ -180,7 +180,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>免费周末</span><span class="count">2</span></h3>
           <ul>
             <li data-name="ark: survival evolved">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/ark-survival-evolved">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/zh/game/ark-survival-evolved">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">A<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/346110/header.jpg?t=1793226330" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">ARK: Survival Evolved</span>
@@ -190,7 +190,7 @@
               </a>
             </li>
             <li data-name="dying light">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/dying-light">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/zh/game/dying-light">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">D<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/239140/9d1b810b85ae46a0acbdfddf583ccbb81271183e/header.jpg?t=1793627304" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Dying Light</span>
@@ -229,7 +229,7 @@
               </a>
             </li>
             <li data-name="keo">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/keo">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/zh/game/keo">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">K<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1424910/header.jpg?t=1685448827" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">KEO</span>
@@ -274,7 +274,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>免费周末</span><span class="count">1</span></h3>
           <ul>
             <li data-name="borderlands 3">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/borderlands-3">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/zh/game/borderlands-3">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">B<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/397540/header.jpg?t=1795638441" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Borderlands 3</span>
@@ -362,7 +362,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>免费永久保留</span><span class="count">1</span></h3>
           <ul>
             <li data-name="will glow the wisp">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/will-glow-the-wisp">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/zh/game/will-glow-the-wisp">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">W<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/640890/header.jpg?t=1759283772" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Will Glow the Wisp</span>
@@ -381,7 +381,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>免费周末</span><span class="count">2</span></h3>
           <ul>
             <li data-name="golf with your friends">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/golf-with-your-friends">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/zh/game/golf-with-your-friends">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">G<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/431240/header.jpg?t=1789740480" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Golf With Your Friends</span>
@@ -391,7 +391,7 @@
               </a>
             </li>
             <li data-name="grounded">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/grounded">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/zh/game/grounded">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">G<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/962130/header.jpg?t=1768264530" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Grounded</span>
@@ -453,7 +453,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>免费周末</span><span class="count">1</span></h3>
           <ul>
             <li data-name="hell let loose">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/hell-let-loose">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/zh/game/hell-let-loose">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">H<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686810/7655099ca004b09198b83713ad0d8215b98f7d5f/header_alt_assets_6.jpg?t=1790181050" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Hell Let Loose</span>
@@ -593,7 +593,7 @@
               </a>
             </li>
             <li data-name="metro 2033">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/metro-2033">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/zh/game/metro-2033">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">M<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/43110/header.jpg?t=1709655393" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Metro 2033</span>
@@ -606,7 +606,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>免费周末</span><span class="count">2</span></h3>
           <ul>
             <li data-name="hell let loose">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/hell-let-loose">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/zh/game/hell-let-loose">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">H<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686810/7655099ca004b09198b83713ad0d8215b98f7d5f/header_alt_assets_6.jpg?t=1790181050" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Hell Let Loose</span>
@@ -616,7 +616,7 @@
               </a>
             </li>
             <li data-name="crusader kings iii">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/crusader-kings-iii">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/zh/game/crusader-kings-iii">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1158310/8a7e814d13f8e73c0d40471f585ece908f9be282/header.jpg?t=1796026637" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Crusader Kings III</span>
@@ -635,7 +635,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>免费周末</span><span class="count">3</span></h3>
           <ul>
             <li data-name="dying light">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/dying-light">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/zh/game/dying-light">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">D<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/239140/9d1b810b85ae46a0acbdfddf583ccbb81271183e/header.jpg?t=1793627304" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Dying Light</span>
@@ -655,7 +655,7 @@
               </a>
             </li>
             <li data-name="insurgency: sandstorm">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/insurgency-sandstorm">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/zh/game/insurgency-sandstorm">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">I<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/581320/5cea6f39f733394deda9f85e36722d4ca5e3db5f/header.jpg?t=1791994390" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Insurgency: Sandstorm</span>
@@ -709,7 +709,7 @@
       // The menu of older years closes on a click elsewhere or Escape.
       var older = document.querySelector(".years details");
       if (older) {
-        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("pointerdown", function (e) { if (!older.contains(e.target)) older.open = false; }); // not "click": iPhones send none for a tap on the page itself
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
       }
       // Search covers every year. The list of names is fetched once, on the first search.

@@ -109,7 +109,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -202,7 +202,7 @@
               </a>
             </li>
             <li data-name="call of juarez: gunslinger">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/call-of-juarez-gunslinger">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/pt-br/game/call-of-juarez-gunslinger">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204450/header.jpg?t=1794323968" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Call of Juarez: Gunslinger</span>
@@ -225,7 +225,7 @@
               </a>
             </li>
             <li data-name="ark: survival ascended">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/ark-survival-ascended">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/pt-br/game/ark-survival-ascended">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">A<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2399830/d934813ca531af0fce69fe36bc972f1c90d1aa19/header.jpg?t=1793226168" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">ARK: Survival Ascended</span>
@@ -305,7 +305,7 @@
               </a>
             </li>
             <li data-name="starship troopers: extermination">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/starship-troopers-extermination">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/pt-br/game/starship-troopers-extermination">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1268750/869a9503fbce71bc1bdf9e8d9daddaf968cfbad3/header_alt_assets_5.jpg?t=1796748218" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Starship Troopers: Extermination</span>
@@ -315,7 +315,7 @@
               </a>
             </li>
             <li data-name="fallout 76">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/fallout-76">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/pt-br/game/fallout-76">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">F<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1151340/3af8a3ccfb301d46baf5a3b6e0c59c4380bf55b9/header.jpg?t=1796144842" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Fallout 76</span>
@@ -347,7 +347,7 @@
           <h3 class="flex justify-between gap-3 border-t border-steam-panel bg-steam-header/20 px-4 py-1.5 text-sm font-semibold text-steam-text"><span>Fins de semana grátis</span><span class="count">5</span></h3>
           <ul>
             <li data-name="crusader kings iii">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/crusader-kings-iii">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/pt-br/game/crusader-kings-iii">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1158310/8a7e814d13f8e73c0d40471f585ece908f9be282/header.jpg?t=1796026637" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Crusader Kings III</span>
@@ -367,7 +367,7 @@
               </a>
             </li>
             <li data-name="company of heroes 3">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/company-of-heroes-3">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/pt-br/game/company-of-heroes-3">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677280/header.jpg?t=1795631043" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Company of Heroes 3</span>
@@ -459,7 +459,7 @@
               </a>
             </li>
             <li data-name="core keeper">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/core-keeper">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/pt-br/game/core-keeper">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1621690/header.jpg?t=1796725517" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Core Keeper</span>
@@ -469,7 +469,7 @@
               </a>
             </li>
             <li data-name="squad 44">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/squad-44">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/pt-br/game/squad-44">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/736220/header.jpg?t=1790967343" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-steam-ink">Squad 44</span>
@@ -494,7 +494,7 @@
       // The menu of older years closes on a click elsewhere or Escape.
       var older = document.querySelector(".years details");
       if (older) {
-        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("pointerdown", function (e) { if (!older.contains(e.target)) older.open = false; }); // not "click": iPhones send none for a tap on the page itself
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
       }
       // Search covers every year. The list of names is fetched once, on the first search.
