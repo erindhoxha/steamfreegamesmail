@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=da45c965" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Steam Free Games Mail" />
     <meta property="og:locale" content="ar_AR" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #8f98a0; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #2a475e; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #66c0f4; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://steamfreegamesmail.com/ar/game/tom-clancys-ghost-recon-wildlands","url":"https://steamfreegamesmail.com/ar/game/tom-clancys-ghost-recon-wildlands","name":"هل Tom Clancy's Ghost Recon Wildlands مجانية على Steam؟ 4 عطلات نهاية أسبوع مجانية","description":"حصلت Tom Clancy's Ghost Recon Wildlands على 4 عطلات نهاية أسبوع مجانية على Steam: 7 أغسطس 2026; 20 سبتمبر 2018; 12 أبريل 2018 وغيرها. هل هي مجانية الآن، وكل مواعيدها المجانية.","inLanguage":"ar","isPartOf":{"@id":"https://steamfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://steamfreegamesmail.com/ar/game/tom-clancys-ghost-recon-wildlands#breadcrumb"},"about":{"@type":"VideoGame","name":"Tom Clancy's Ghost Recon Wildlands","url":"https://store.steampowered.com/app/460930/","description":"Lead your elite team of Ghosts in this tactical third-person shooter. Explore a massive open world, infiltrate and destroy the deadly Santa Blanca cartel, and save Bolivia and its people.","author":{"@type":"Organization","name":"Ubisoft Paris, Ubisoft Annecy, Ubisoft Bucharest, Ubisoft Montpellier, Ubisoft Milan, Reflections, Ubisoft Belgrade"},"publisher":{"@type":"Organization","name":"Ubisoft"}}},{"@type":"BreadcrumbList","@id":"https://steamfreegamesmail.com/ar/game/tom-clancys-ghost-recon-wildlands#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://steamfreegamesmail.com/ar/"},{"@type":"ListItem","position":2,"name":"الألعاب المجانية","item":"https://steamfreegamesmail.com/ar/free-games"},{"@type":"ListItem","position":3,"name":"Tom Clancy's Ghost Recon Wildlands","item":"https://steamfreegamesmail.com/ar/game/tom-clancys-ghost-recon-wildlands"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-steam-ink">هل Tom Clancy&#39;s Ghost Recon Wildlands مجانية على Steam؟</h1>
       <p class="answer"><strong>ليس الآن.</strong> حصلت Tom Clancy&#39;s Ghost Recon Wildlands على 4 عطلات نهاية أسبوع مجانية على Steam. آخرها: 7 أغسطس 2026.</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-steam-ink">هل تريد أن تعرف متى تصبح مجانية مجددًا؟</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="اشترك في Steam Free Games Mail">
+              <label for="email">البريد الإلكتروني</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">اترك هذا فارغًا</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="جارٍ الإرسال…">اشترك</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                أوافق على تلقي الرسائل، مع العلم أنه يمكنني إلغاء الاشتراك بسهولة في أي وقت.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  لم ينجح ذلك. قد تكون أداة حجب الإعلانات هي السبب: جرّب إيقافها لهذا الموقع، أو
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20Steam%20Free%20Games%20Mail">راسلني</a>
+                  وسأضيفك بنفسي.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>اقتربت! تحقق من بريدك.</strong></p>
+              <p>أرسلنا رابط تأكيد إلى <strong data-email></strong>. انقر عليه لتبدأ في تلقي الألعاب المجانية.</p>
+              <p class="backup-small">لم تجده؟ تحقق من مجلد الرسائل غير المرغوب فيها. إذا كنت مشتركًا بالفعل فلن تصلك رسالة جديدة.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460930/36ca0e082902bb8b6f4f0f3ae20de41b1a3c54c6/header.jpg?t=1790268185" alt="Tom Clancy&#39;s Ghost Recon Wildlands" decoding="async" onerror="this.remove()">
       <p class="about">Tom Clancy’s Ghost Recon® Wildlands هي أوّل لعبة مطلق نار عسكري في &quot;عالم مفتوح&quot; ضخم وخطير وسريع الاستجابة حيث يمكنك اللعب إمّا منفرداً تماما أو في لعبة تعاونيّة بين أربعة لاعبين.</p>
       <p class="by">من تطوير Ubisoft Paris, Ubisoft Annecy, Ubisoft Bucharest, Ubisoft Montpellier, Ubisoft Milan, Reflections, Ubisoft Belgrade ونشر Ubisoft. الوصف من Steam.</p>
@@ -190,5 +223,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

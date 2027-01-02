@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=da45c965" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Steam Free Games Mail" />
     <meta property="og:locale" content="de_DE" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #8f98a0; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #2a475e; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #66c0f4; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://steamfreegamesmail.com/de/game/call-of-duty-modern-warfare-2-2009","url":"https://steamfreegamesmail.com/de/game/call-of-duty-modern-warfare-2-2009","name":"Ist Call of Duty: Modern Warfare 2 (2009) auf Steam gratis? 2 Gratis-Wochenenden","description":"Call of Duty: Modern Warfare 2 (2009) hatte auf Steam 2 Gratis-Wochenenden: 4. Mai 2010; 7. Apr. 2010. Ob es jetzt gratis ist, und jedes Datum, an dem es gratis war.","inLanguage":"de","isPartOf":{"@id":"https://steamfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://steamfreegamesmail.com/de/game/call-of-duty-modern-warfare-2-2009#breadcrumb"},"about":{"@type":"VideoGame","name":"Call of Duty: Modern Warfare 2 (2009)","url":"https://store.steampowered.com/app/10180/","description":"The most-anticipated game of the year and the sequel to the best-selling first-person action game of all time, Modern Warfare 2 continues the gripping and heart-racing action as players face off against a new threat dedicated to bringing the world to the brink of collapse.","author":{"@type":"Organization","name":"Infinity Ward"},"publisher":{"@type":"Organization","name":"Activision"}}},{"@type":"BreadcrumbList","@id":"https://steamfreegamesmail.com/de/game/call-of-duty-modern-warfare-2-2009#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://steamfreegamesmail.com/de/"},{"@type":"ListItem","position":2,"name":"Gratis-Spiele","item":"https://steamfreegamesmail.com/de/free-games"},{"@type":"ListItem","position":3,"name":"Call of Duty: Modern Warfare 2 (2009)","item":"https://steamfreegamesmail.com/de/game/call-of-duty-modern-warfare-2-2009"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-steam-ink">Ist Call of Duty: Modern Warfare 2 (2009) auf Steam gratis?</h1>
       <p class="answer"><strong>Gerade nicht.</strong> Call of Duty: Modern Warfare 2 (2009) hatte auf Steam 2 Gratis-Wochenenden. Zuletzt: 4. Mai 2010.</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-steam-ink">Willst du wissen, wann es wieder gratis ist?</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Für Steam Free Games Mail anmelden">
+              <label for="email">E-Mail-Adresse</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Leer lassen</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Wird gesendet…">Anmelden</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                Ich bin einverstanden, E-Mails zu erhalten, und weiß, dass ich mich jederzeit einfach wieder abmelden kann.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  Das hat nicht geklappt. Vielleicht blockiert ein Werbeblocker die Anmeldung: Schalte ihn für diese Seite aus, oder
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20Steam%20Free%20Games%20Mail">schreib mir</a>
+                  und ich trage dich ein.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Fast geschafft! Schau in dein Postfach.</strong></p>
+              <p>Wir haben einen Bestätigungslink geschickt an <strong data-email></strong>. Klick ihn an, um Gratis-Spiele zu bekommen.</p>
+              <p class="backup-small">Nicht gefunden? Schau im Spam-Ordner nach. Wenn du schon angemeldet bist, bekommst du keinen.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/10180/header.jpg?t=1780962606" alt="Call of Duty: Modern Warfare 2 (2009)" decoding="async" onerror="this.remove()">
       <p class="about">Die mit größter Hochspannung erwartete Fortsetzung des meistverkauften FPS-Actionspiel aller Zeiten, Modern Warfare 2 setzt die ergreifende und temporeiche Acton des Vorgängers fort und die Spieler begegnen einer neuen Bedrohung, die die Welt an den Rand des Abgrunds bringt.</p>
       <p class="by">Von Infinity Ward, veröffentlicht von Activision. Beschreibung von Steam.</p>
@@ -188,5 +221,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

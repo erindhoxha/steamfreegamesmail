@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=da45c965" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Steam Free Games Mail" />
     <meta property="og:locale" content="ja_JP" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #8f98a0; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #2a475e; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #66c0f4; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://steamfreegamesmail.com/ja/game/100-orange-juice","url":"https://steamfreegamesmail.com/ja/game/100-orange-juice","name":"100% Orange Juice は Steam で無料？2回の無料配布","description":"100% Orange Juice は Steam で2回の無料配布がありました：2025年12月18日～12月22日; 2024年5月17日～5月22日。いま無料かどうかと、無料だったすべての日付。","inLanguage":"ja","isPartOf":{"@id":"https://steamfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://steamfreegamesmail.com/ja/game/100-orange-juice#breadcrumb"},"about":{"@type":"VideoGame","name":"100% Orange Juice","url":"https://store.steampowered.com/app/282800/","description":"100% Orange Juice is a digital multiplayer board game populated by developer Orange Juice's all-star cast. Characters from Flying Red Barrel, QP Shooting, Suguri and Sora come together with all-new characters to duke it out... with dice.","author":{"@type":"Organization","name":"Orange_Juice, Fruitbat Factory"},"publisher":{"@type":"Organization","name":"Fruitbat Factory"}}},{"@type":"BreadcrumbList","@id":"https://steamfreegamesmail.com/ja/game/100-orange-juice#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://steamfreegamesmail.com/ja/"},{"@type":"ListItem","position":2,"name":"無料ゲーム","item":"https://steamfreegamesmail.com/ja/free-games"},{"@type":"ListItem","position":3,"name":"100% Orange Juice","item":"https://steamfreegamesmail.com/ja/game/100-orange-juice"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-steam-ink">100% Orange Juice は Steam で無料？</h1>
       <p class="answer"><strong>いまは無料ではありません。</strong>100% Orange Juice は Steam で2回の無料配布がありました。最近は2025年12月18日～12月22日です。</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-steam-ink">また無料になったら知りたいですか？</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Steam Free Games Mail に登録">
+              <label for="email">メールアドレス</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">空欄のままにしてください</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="送信中…">登録する</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                メールの受信に同意します。いつでも簡単に配信を停止できることを理解しています。
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  うまくいきませんでした。広告ブロッカーが原因かもしれません。このサイトでオフにするか、
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20Steam%20Free%20Games%20Mail">メールでご連絡ください</a>
+                  。こちらで登録します。
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>あと少しです！メールを確認してください。</strong></p>
+              <p>確認用リンクを次のアドレスに送信しました： <strong data-email></strong>. リンクをクリックすると、無料ゲームのお知らせが始まります。</p>
+              <p class="backup-small">見つかりませんか？迷惑メールフォルダを確認してください。すでに登録済みの場合は届きません。</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/282800/74b8f808c2ea623f9aee9ed20c6d76c7e536e137/header.jpg?t=1795889738" alt="100% Orange Juice" decoding="async" onerror="this.remove()">
       <p class="about">「100％おれんじじゅ～すっ！」は橙汁作品のオールキャストが登場するボードゲームです。「空飛ぶ赤いワイン樽」、「きゅぴシュ～」、「スグリ」、「ソラ」といった作品のキャラクターに加えて、本作の新キャラクターたちがすごろくで対戦し勝利を目指します。</p>
       <p class="by">開発：Orange_Juice, Fruitbat Factory、販売：Fruitbat Factory. 説明は Steam より。</p>
@@ -188,5 +221,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

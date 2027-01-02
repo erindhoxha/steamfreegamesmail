@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=da45c965" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Steam Free Games Mail" />
     <meta property="og:locale" content="es_ES" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #8f98a0; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #2a475e; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #66c0f4; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://steamfreegamesmail.com/es/game/magicka","url":"https://steamfreegamesmail.com/es/game/magicka","name":"¿Magicka es gratis en Steam? 3 fines de semana gratis","description":"Magicka ha tenido 3 fines de semana gratis en Steam: 31 oct 2013; 17 ene 2013; 17 nov 2011. Si es gratis ahora y todas las fechas en que lo fue.","inLanguage":"es","isPartOf":{"@id":"https://steamfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://steamfreegamesmail.com/es/game/magicka#breadcrumb"},"about":{"@type":"VideoGame","name":"Magicka","url":"https://store.steampowered.com/app/42910/","description":"Magicka is a satirical action-adventure game set in a rich fantasy world based on Norse mythology. The player assumes the role of a wizard from a sacred order tasked with stopping an evil sorcerer who has thrown the world into turmoil, his foul creations besieging the forces of good.","author":{"@type":"Organization","name":"Arrowhead Game Studios"},"publisher":{"@type":"Organization","name":"Paradox Interactive"}}},{"@type":"BreadcrumbList","@id":"https://steamfreegamesmail.com/es/game/magicka#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://steamfreegamesmail.com/es/"},{"@type":"ListItem","position":2,"name":"Juegos gratis","item":"https://steamfreegamesmail.com/es/free-games"},{"@type":"ListItem","position":3,"name":"Magicka","item":"https://steamfreegamesmail.com/es/game/magicka"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-steam-ink">¿Magicka es gratis en Steam?</h1>
       <p class="answer"><strong>Ahora mismo no.</strong> Magicka ha tenido 3 fines de semana gratis en Steam. El último fue 31 oct 2013.</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-steam-ink">¿Quieres saber cuándo vuelve a ser gratis?</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Suscríbete a Steam Free Games Mail">
+              <label for="email">Correo electrónico</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Deja esto vacío</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Enviando…">Suscribirme</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                Acepto recibir correos, sabiendo que puedo darme de baja fácilmente en cualquier momento.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  No ha funcionado. Puede que un bloqueador de anuncios lo impida: prueba a desactivarlo en esta web o
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20Steam%20Free%20Games%20Mail">escríbeme</a>
+                  y te añado yo.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>¡Casi listo! Revisa tu correo.</strong></p>
+              <p>Hemos enviado un enlace de confirmación a <strong data-email></strong>. Haz clic en él para empezar a recibir juegos gratis.</p>
+              <p class="backup-small">¿No lo encuentras? Revisa la carpeta de spam. Si ya estás suscrito, no recibirás otro.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/42910/header.jpg?t=1726497076" alt="Magicka" decoding="async" onerror="this.remove()">
       <p class="about">¡Pack de cuatro ya disponible!</p>
       <p class="by">De Arrowhead Game Studios, publicado por Paradox Interactive. Descripción de Steam.</p>
@@ -189,5 +222,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

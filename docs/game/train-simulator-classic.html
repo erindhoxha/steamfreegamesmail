@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=da45c965" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Steam Free Games Mail" />
     <meta property="og:locale" content="en_US" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #8f98a0; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #2a475e; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #66c0f4; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://steamfreegamesmail.com/game/train-simulator-classic","url":"https://steamfreegamesmail.com/game/train-simulator-classic","name":"Is Train Simulator Classic Free on Steam? 2 Free Weekends","description":"Train Simulator Classic has had 2 free weekends on Steam: May 31, 2018; Mar 3, 2016. Whether it's free now, and every date it was free.","inLanguage":"en","isPartOf":{"@id":"https://steamfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://steamfreegamesmail.com/game/train-simulator-classic#breadcrumb"},"about":{"@type":"VideoGame","name":"Train Simulator Classic","url":"https://store.steampowered.com/app/24010/","description":"The ultimate railway hobby for more than 15 years! From historic steam locomotives to modern high-speed and heavy freight trains, and routes around the world, Train Simulator Classic is the simulation made by railfans for railfans.","author":{"@type":"Organization","name":"Dovetail Games"},"publisher":{"@type":"Organization","name":"Dovetail Games - Trains, Dovetail Games"}}},{"@type":"BreadcrumbList","@id":"https://steamfreegamesmail.com/game/train-simulator-classic#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://steamfreegamesmail.com/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://steamfreegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Train Simulator Classic","item":"https://steamfreegamesmail.com/game/train-simulator-classic"}]}]}</script>
@@ -98,6 +101,37 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-steam-ink">Is Train Simulator Classic free on Steam?</h1>
       <p class="answer"><strong>Not right now.</strong> Train Simulator Classic has had 2 free weekends on Steam. The last was May 31, 2018.</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-steam-ink">Want to know when it&#39;s free again?</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Sign up for Steam Free Games Mail">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Leave this empty</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button>Sign up</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                I agree to receive emails, with the understanding that I may easily opt-out of these communications at
+                any time after signing up.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  That didn't work. An ad blocker may be stopping it: try turning it off for this site, or
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20Steam%20Free%20Games%20Mail">email me</a>
+                  and I'll add you.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Almost done! Check your email.</strong></p>
+              <p>We've sent a confirmation link to <strong data-email></strong>. Click it to start getting free games.</p>
+              <p class="backup-small">Can't find it? Check your spam folder. If you're already signed up, you won't get one.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/24010/1323454fa36647dd6ee09f1f05c1e6e0d1d09d92/header.jpg?t=1796833542" alt="Train Simulator Classic" decoding="async" onerror="this.remove()">
       <p class="about">The ultimate railway hobby for more than 15 years! From historic steam locomotives to modern high-speed and heavy freight trains, and routes around the world, Train Simulator Classic is the simulation made by railfans for railfans.</p>
       <p class="by">By Dovetail Games, published by Dovetail Games - Trains, Dovetail Games. Description from Steam.</p>
@@ -188,5 +222,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

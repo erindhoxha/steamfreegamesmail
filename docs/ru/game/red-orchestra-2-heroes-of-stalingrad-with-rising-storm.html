@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=da45c965" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Steam Free Games Mail" />
     <meta property="og:locale" content="ru_RU" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #8f98a0; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #2a475e; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #66c0f4; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://steamfreegamesmail.com/ru/game/red-orchestra-2-heroes-of-stalingrad-with-rising-storm","url":"https://steamfreegamesmail.com/ru/game/red-orchestra-2-heroes-of-stalingrad-with-rising-storm","name":"Red Orchestra 2: Heroes of Stalingrad with Rising Storm бесплатно в Steam? 3 бесплатных выходных","description":"У Red Orchestra 2: Heroes of Stalingrad with Rising Storm в Steam было 3 бесплатных выходных: 24 апр. 2014 г.; 4 апр. 2013 г.; 25 мая 2012 г.. Бесплатно ли сейчас и все даты.","inLanguage":"ru","isPartOf":{"@id":"https://steamfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://steamfreegamesmail.com/ru/game/red-orchestra-2-heroes-of-stalingrad-with-rising-storm#breadcrumb"},"about":{"@type":"VideoGame","name":"Red Orchestra 2: Heroes of Stalingrad with Rising Storm","url":"https://store.steampowered.com/app/35450/","description":"Contains full Rising Storm content as well!","author":{"@type":"Organization","name":"Tripwire Interactive"},"publisher":{"@type":"Organization","name":"Tripwire Interactive"}}},{"@type":"BreadcrumbList","@id":"https://steamfreegamesmail.com/ru/game/red-orchestra-2-heroes-of-stalingrad-with-rising-storm#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://steamfreegamesmail.com/ru/"},{"@type":"ListItem","position":2,"name":"Бесплатные игры","item":"https://steamfreegamesmail.com/ru/free-games"},{"@type":"ListItem","position":3,"name":"Red Orchestra 2: Heroes of Stalingrad with Rising Storm","item":"https://steamfreegamesmail.com/ru/game/red-orchestra-2-heroes-of-stalingrad-with-rising-storm"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-steam-ink">Red Orchestra 2: Heroes of Stalingrad with Rising Storm бесплатно в Steam?</h1>
       <p class="answer"><strong>Сейчас нет.</strong> У Red Orchestra 2: Heroes of Stalingrad with Rising Storm в Steam было 3 бесплатных выходных. Последний раз: 24 апр. 2014 г..</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-steam-ink">Хотите узнать, когда снова станет бесплатно?</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Подписаться на Steam Free Games Mail">
+              <label for="email">Электронная почта</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Оставьте пустым</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Отправка…">Подписаться</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                Я согласен получать письма и знаю, что могу легко отписаться в любой момент.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  Не получилось. Возможно, мешает блокировщик рекламы: попробуйте отключить его на этом сайте или
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20Steam%20Free%20Games%20Mail">напишите мне</a>
+                  , и я добавлю вас сам.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Почти готово! Проверьте почту.</strong></p>
+              <p>Мы отправили ссылку для подтверждения на <strong data-email></strong>. Нажмите на неё, чтобы начать получать бесплатные игры.</p>
+              <p class="backup-small">Не нашли письмо? Проверьте папку «Спам». Если вы уже подписаны, нового письма не будет.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/35450/header.jpg?t=1789669516" alt="Red Orchestra 2: Heroes of Stalingrad with Rising Storm" decoding="async" onerror="this.remove()">
       <p class="about">Включает в себя весь контент для «Rising Storm»!</p>
       <p class="by">Разработчик: Tripwire Interactive. Описание из Steam.</p>
@@ -189,5 +222,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

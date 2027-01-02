@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=da45c965" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Steam Free Games Mail" />
     <meta property="og:locale" content="tr_TR" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #8f98a0; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #2a475e; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #66c0f4; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://steamfreegamesmail.com/tr/game/necesse","url":"https://steamfreegamesmail.com/tr/game/necesse","name":"Necesse Steam'de Ücretsiz mi? 2 ücretsiz hafta sonu","description":"Necesse Steam'de 2 ücretsiz hafta sonu oldu: 30 Tem 2026; 20 Oca 2025. Şu an ücretsiz mi ve ücretsiz olduğu tüm tarihler.","inLanguage":"tr","isPartOf":{"@id":"https://steamfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://steamfreegamesmail.com/tr/game/necesse#breadcrumb"},"about":{"@type":"VideoGame","name":"Necesse","url":"https://store.steampowered.com/app/1169040/","description":"Build, quest, and conquer across an infinite procedurally generated world. Play alone or with friends as you establish a settlement and explore deep dungeons, fight monsters and bosses, mine rare ores, craft magical equipment, recruit specialists for your colony, and more!","author":{"@type":"Organization","name":"Fair Games ApS"},"publisher":{"@type":"Organization","name":"Fireshine Games, Fair Games ApS"}}},{"@type":"BreadcrumbList","@id":"https://steamfreegamesmail.com/tr/game/necesse#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://steamfreegamesmail.com/tr/"},{"@type":"ListItem","position":2,"name":"Ücretsiz oyunlar","item":"https://steamfreegamesmail.com/tr/free-games"},{"@type":"ListItem","position":3,"name":"Necesse","item":"https://steamfreegamesmail.com/tr/game/necesse"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-steam-ink">Necesse Steam&#39;de ücretsiz mi?</h1>
       <p class="answer"><strong>Şu an değil.</strong> Necesse Steam'de 2 ücretsiz hafta sonu oldu. Sonuncusu: 30 Tem 2026.</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-steam-ink">Yeniden ücretsiz olunca haberin olsun mu?</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Steam Free Games Mail'e abone ol">
+              <label for="email">E-posta adresi</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Bunu boş bırak</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Gönderiliyor…">Abone ol</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                E-posta almayı kabul ediyorum; aboneliğimi istediğim zaman kolayca iptal edebileceğimi biliyorum.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  Olmadı. Bir reklam engelleyici engelliyor olabilir: bu sitede kapatmayı dene ya da
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20Steam%20Free%20Games%20Mail">bana e-posta at</a>
+                  , seni ben ekleyeyim.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Neredeyse bitti! E-postanı kontrol et.</strong></p>
+              <p>Onay bağlantısını şu adrese gönderdik: <strong data-email></strong>. Ücretsiz oyunları almaya başlamak için bağlantıya tıkla.</p>
+              <p class="backup-small">Bulamadın mı? Spam klasörüne bak. Zaten aboneysen yeni bir tane gelmez.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1169040/f174a1bf95172169ec5822676e56428fe3201b23/header_alt_assets_8.jpg?t=1796831983" alt="Necesse" decoding="async" onerror="this.remove()">
       <p class="about">Prosedürel olarak oluşturulan sonsuz bir dünyada inşa et, görev yap ve fethet. Tek başına veya arkadaşlarınla bir yerleşim yeri kur, zindanları keşfet, canavar ve baş düşmanlarla savaş, nadir cevherler çıkar, büyülü ekipmanlar üret, kolonine uzmanlar kat ve daha nicesini yap!</p>
       <p class="by">Geliştirici: Fair Games ApS, yayıncı: Fireshine Games, Fair Games ApS. Açıklama Steam&#39;den.</p>
@@ -188,5 +221,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=da45c965" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Steam Free Games Mail" />
     <meta property="og:locale" content="de_DE" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #8f98a0; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #2a475e; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #66c0f4; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://steamfreegamesmail.com/de/game/space-engineers","url":"https://steamfreegamesmail.com/de/game/space-engineers","name":"Ist Space Engineers auf Steam gratis? 2 Gratis-Wochenenden","description":"Space Engineers hatte auf Steam 2 Gratis-Wochenenden: 28. Aug. 2025; 26. Okt. 2023. Ob es jetzt gratis ist, und jedes Datum, an dem es gratis war.","inLanguage":"de","isPartOf":{"@id":"https://steamfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://steamfreegamesmail.com/de/game/space-engineers#breadcrumb"},"about":{"@type":"VideoGame","name":"Space Engineers","url":"https://store.steampowered.com/app/244850/","description":"Space Engineers is a sandbox engineering game where you design and build ships, stations, and planetary bases in a fully destructible environment. Explore planets and space, mine resources, survive hazards, and engage in combat alone or with friends in Creative or Survival modes.","author":{"@type":"Organization","name":"Keen Software House"},"publisher":{"@type":"Organization","name":"Keen Software House"}}},{"@type":"BreadcrumbList","@id":"https://steamfreegamesmail.com/de/game/space-engineers#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://steamfreegamesmail.com/de/"},{"@type":"ListItem","position":2,"name":"Gratis-Spiele","item":"https://steamfreegamesmail.com/de/free-games"},{"@type":"ListItem","position":3,"name":"Space Engineers","item":"https://steamfreegamesmail.com/de/game/space-engineers"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-steam-ink">Ist Space Engineers auf Steam gratis?</h1>
       <p class="answer"><strong>Gerade nicht.</strong> Space Engineers hatte auf Steam 2 Gratis-Wochenenden. Zuletzt: 28. Aug. 2025.</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-steam-ink">Willst du wissen, wann es wieder gratis ist?</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Für Steam Free Games Mail anmelden">
+              <label for="email">E-Mail-Adresse</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Leer lassen</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Wird gesendet…">Anmelden</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                Ich bin einverstanden, E-Mails zu erhalten, und weiß, dass ich mich jederzeit einfach wieder abmelden kann.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  Das hat nicht geklappt. Vielleicht blockiert ein Werbeblocker die Anmeldung: Schalte ihn für diese Seite aus, oder
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20Steam%20Free%20Games%20Mail">schreib mir</a>
+                  und ich trage dich ein.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Fast geschafft! Schau in dein Postfach.</strong></p>
+              <p>Wir haben einen Bestätigungslink geschickt an <strong data-email></strong>. Klick ihn an, um Gratis-Spiele zu bekommen.</p>
+              <p class="backup-small">Nicht gefunden? Schau im Spam-Ordner nach. Wenn du schon angemeldet bist, bekommst du keinen.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/244850/315370aa8bd35ad8dcf37987df5eccf2a4a975e2/header.jpg?t=1794852618" alt="Space Engineers" decoding="async" onerror="this.remove()">
       <p class="about">Space Engineers ist ein Sci-Fi-Sandbox, in dem du Raumschiffe, Stationen und Basen baust. In einer komplett zerstörbaren Welt erkundest du Planeten, sammelst Ressourcen, überlebst Gefahren und kämpfst – solo oder im Multiplayer, in Creative oder Survival.</p>
       <p class="by">Von Keen Software House. Beschreibung von Steam.</p>
@@ -188,5 +221,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

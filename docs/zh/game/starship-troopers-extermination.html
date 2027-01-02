@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=da45c965" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Steam Free Games Mail" />
     <meta property="og:locale" content="zh_CN" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #8f98a0; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #2a475e; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #66c0f4; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://steamfreegamesmail.com/zh/game/starship-troopers-extermination","url":"https://steamfreegamesmail.com/zh/game/starship-troopers-extermination","name":"Starship Troopers: Extermination 在 Steam 免费吗？2 次免费周末","description":"Starship Troopers: Extermination 在 Steam 上有过2 次免费周末：2026年12月4日; 2025年7月31日。现在是否免费，以及所有免费日期。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://steamfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://steamfreegamesmail.com/zh/game/starship-troopers-extermination#breadcrumb"},"about":{"@type":"VideoGame","name":"Starship Troopers: Extermination","url":"https://store.steampowered.com/app/1268750/","description":"Starship Troopers: Extermination is an up to 16-player co-op FPS that puts you on the far-off frontlines of an all-out battle against the Bugs! Squad up, grab your rifle, and do your part as an elite Deep Space Vanguard Trooper to take back planets from the Arachnid threat!","author":{"@type":"Organization","name":"Offworld"},"publisher":{"@type":"Organization","name":"Offworld"}}},{"@type":"BreadcrumbList","@id":"https://steamfreegamesmail.com/zh/game/starship-troopers-extermination#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://steamfreegamesmail.com/zh/"},{"@type":"ListItem","position":2,"name":"免费游戏","item":"https://steamfreegamesmail.com/zh/free-games"},{"@type":"ListItem","position":3,"name":"Starship Troopers: Extermination","item":"https://steamfreegamesmail.com/zh/game/starship-troopers-extermination"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-steam-ink">Starship Troopers: Extermination 在 Steam 免费吗？</h1>
       <p class="answer"><strong>现在不免费。</strong>Starship Troopers: Extermination 在 Steam 上有过2 次免费周末。最近一次是 2026年12月4日。</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-steam-ink">想知道它何时再次免费吗？</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="订阅 Steam Free Games Mail">
+              <label for="email">电子邮箱</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">请留空</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="正在发送…">订阅</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                我同意接收邮件，并了解可以随时轻松退订。
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  没有成功。可能是广告拦截器阻止了它：请尝试在本网站关闭它，或
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20Steam%20Free%20Games%20Mail">给我发邮件</a>
+                  ，我会帮你加上。
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>快好了！请查收邮件。</strong></p>
+              <p>我们已将确认链接发送至 <strong data-email></strong>. 点击链接即可开始接收免费游戏。</p>
+              <p class="backup-small">找不到？请检查垃圾邮件文件夹。如果你已经订阅，就不会再收到。</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1268750/869a9503fbce71bc1bdf9e8d9daddaf968cfbad3/header_alt_assets_5.jpg?t=1796748218" alt="Starship Troopers: Extermination" decoding="async" onerror="this.remove()">
       <p class="about">《星河舰队：灭绝》是一款16人合作的第一人称射击游戏，在与虫子全面作战的遥远前线上，集合，拿起你的步枪，尽你的一份力量！加入精英汇集的深空探索部队，准备夺回被阿拉奇虫族威胁的行星！</p>
       <p class="by">开发商：Offworld. 描述来自 Steam。</p>
@@ -188,5 +221,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

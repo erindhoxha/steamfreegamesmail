@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=da45c965" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Steam Free Games Mail" />
     <meta property="og:locale" content="tr_TR" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #8f98a0; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #2a475e; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #66c0f4; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://steamfreegamesmail.com/tr/game/payday-2","url":"https://steamfreegamesmail.com/tr/game/payday-2","name":"PAYDAY 2 Steam'de Ücretsiz mi? 1 kez ücretsiz ve 1 ücretsiz hafta sonu","description":"PAYDAY 2 Steam'de 1 kez ücretsiz ve 1 ücretsiz hafta sonu oldu: 8–14 Haz 2017; 20 Ağu 2015. Şu an ücretsiz mi ve ücretsiz olduğu tüm tarihler.","inLanguage":"tr","isPartOf":{"@id":"https://steamfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://steamfreegamesmail.com/tr/game/payday-2#breadcrumb"},"about":{"@type":"VideoGame","name":"PAYDAY 2","url":"https://store.steampowered.com/app/218620/","description":"PAYDAY 2 is an action-packed, four-player co-op shooter that once again lets gamers don the masks of the original PAYDAY crew - Dallas, Hoxton, Wolf and Chains - as they descend on Washington DC for an epic crime spree.","author":{"@type":"Organization","name":"OVERKILL - a Starbreeze Studio., Sidetrack Games"},"publisher":{"@type":"Organization","name":"Starbreeze Entertainment"}}},{"@type":"BreadcrumbList","@id":"https://steamfreegamesmail.com/tr/game/payday-2#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://steamfreegamesmail.com/tr/"},{"@type":"ListItem","position":2,"name":"Ücretsiz oyunlar","item":"https://steamfreegamesmail.com/tr/free-games"},{"@type":"ListItem","position":3,"name":"PAYDAY 2","item":"https://steamfreegamesmail.com/tr/game/payday-2"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-steam-ink">PAYDAY 2 Steam&#39;de ücretsiz mi?</h1>
       <p class="answer"><strong>Şu an değil.</strong> PAYDAY 2 Steam'de 1 kez ücretsiz ve 1 ücretsiz hafta sonu oldu. Sonuncusu (ücretsiz dağıtım): 8–14 Haz 2017.</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-steam-ink">Yeniden ücretsiz olunca haberin olsun mu?</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Steam Free Games Mail'e abone ol">
+              <label for="email">E-posta adresi</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Bunu boş bırak</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Gönderiliyor…">Abone ol</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                E-posta almayı kabul ediyorum; aboneliğimi istediğim zaman kolayca iptal edebileceğimi biliyorum.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  Olmadı. Bir reklam engelleyici engelliyor olabilir: bu sitede kapatmayı dene ya da
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20Steam%20Free%20Games%20Mail">bana e-posta at</a>
+                  , seni ben ekleyeyim.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Neredeyse bitti! E-postanı kontrol et.</strong></p>
+              <p>Onay bağlantısını şu adrese gönderdik: <strong data-email></strong>. Ücretsiz oyunları almaya başlamak için bağlantıya tıkla.</p>
+              <p class="backup-small">Bulamadın mı? Spam klasörüne bak. Zaten aboneysen yeni bir tane gelmez.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/218620/c44949287e8ffa2518f01b5033b8431dd0f984e4/header.jpg?t=1796304878" alt="PAYDAY 2" decoding="async" onerror="this.remove()">
       <p class="about" lang="en">PAYDAY 2 is an action-packed, four-player co-op shooter that once again lets gamers don the masks of the original PAYDAY crew - Dallas, Hoxton, Wolf and Chains - as they descend on Washington DC for an epic crime spree.</p>
       <p class="by">Geliştirici: OVERKILL - a Starbreeze Studio., Sidetrack Games, yayıncı: Starbreeze Entertainment. Açıklama Steam&#39;den.</p>
@@ -188,5 +221,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

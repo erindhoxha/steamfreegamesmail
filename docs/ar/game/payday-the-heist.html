@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=da45c965" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Steam Free Games Mail" />
     <meta property="og:locale" content="ar_AR" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #8f98a0; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #2a475e; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #66c0f4; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://steamfreegamesmail.com/ar/game/payday-the-heist","url":"https://steamfreegamesmail.com/ar/game/payday-the-heist","name":"هل PAYDAY The Heist مجانية على Steam؟ هدية واحدة و عطلة نهاية أسبوع مجانية","description":"حصلت PAYDAY The Heist على هدية واحدة و عطلة نهاية أسبوع مجانية على Steam: 16–17 أكتوبر 2014; 18 أكتوبر 2012. هل هي مجانية الآن، وكل مواعيدها المجانية.","inLanguage":"ar","isPartOf":{"@id":"https://steamfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://steamfreegamesmail.com/ar/game/payday-the-heist#breadcrumb"},"about":{"@type":"VideoGame","name":"PAYDAY The Heist","url":"https://store.steampowered.com/app/24240/","description":"Take on the role of a hardened career criminal executing intense, dynamic heists in constant pursuit of the next “big score”","author":{"@type":"Organization","name":"OVERKILL - a Starbreeze Studio."},"publisher":{"@type":"Organization","name":"Starbreeze Entertainment"}}},{"@type":"BreadcrumbList","@id":"https://steamfreegamesmail.com/ar/game/payday-the-heist#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://steamfreegamesmail.com/ar/"},{"@type":"ListItem","position":2,"name":"الألعاب المجانية","item":"https://steamfreegamesmail.com/ar/free-games"},{"@type":"ListItem","position":3,"name":"PAYDAY The Heist","item":"https://steamfreegamesmail.com/ar/game/payday-the-heist"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-steam-ink">هل PAYDAY The Heist مجانية على Steam؟</h1>
       <p class="answer"><strong>ليس الآن.</strong> حصلت PAYDAY The Heist على هدية واحدة و عطلة نهاية أسبوع مجانية على Steam. آخرها (هدية): 16–17 أكتوبر 2014.</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-steam-ink">هل تريد أن تعرف متى تصبح مجانية مجددًا؟</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="اشترك في Steam Free Games Mail">
+              <label for="email">البريد الإلكتروني</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">اترك هذا فارغًا</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="جارٍ الإرسال…">اشترك</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                أوافق على تلقي الرسائل، مع العلم أنه يمكنني إلغاء الاشتراك بسهولة في أي وقت.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  لم ينجح ذلك. قد تكون أداة حجب الإعلانات هي السبب: جرّب إيقافها لهذا الموقع، أو
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20Steam%20Free%20Games%20Mail">راسلني</a>
+                  وسأضيفك بنفسي.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>اقتربت! تحقق من بريدك.</strong></p>
+              <p>أرسلنا رابط تأكيد إلى <strong data-email></strong>. انقر عليه لتبدأ في تلقي الألعاب المجانية.</p>
+              <p class="backup-small">لم تجده؟ تحقق من مجلد الرسائل غير المرغوب فيها. إذا كنت مشتركًا بالفعل فلن تصلك رسالة جديدة.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/24240/4758d26ea56527bdf276aaf0a5a96c20ba1fb5b4/header.jpg?t=1792501627" alt="PAYDAY The Heist" decoding="async" onerror="this.remove()">
       <p class="about" lang="en">Take on the role of a hardened career criminal executing intense, dynamic heists in constant pursuit of the next “big score”</p>
       <p class="by">من تطوير OVERKILL - a Starbreeze Studio. ونشر Starbreeze Entertainment. الوصف من Steam.</p>
@@ -188,5 +221,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

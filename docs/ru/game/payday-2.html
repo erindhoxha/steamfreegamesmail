@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=da45c965" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Steam Free Games Mail" />
     <meta property="og:locale" content="ru_RU" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #8f98a0; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #2a475e; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #66c0f4; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://steamfreegamesmail.com/ru/game/payday-2","url":"https://steamfreegamesmail.com/ru/game/payday-2","name":"PAYDAY 2 бесплатно в Steam? 1 раздача и 1 бесплатные выходные","description":"У PAYDAY 2 в Steam было 1 раздача и 1 бесплатные выходные: 8–14 июн. 2017 г.; 20 авг. 2015 г.. Бесплатно ли сейчас и все даты.","inLanguage":"ru","isPartOf":{"@id":"https://steamfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://steamfreegamesmail.com/ru/game/payday-2#breadcrumb"},"about":{"@type":"VideoGame","name":"PAYDAY 2","url":"https://store.steampowered.com/app/218620/","description":"PAYDAY 2 is an action-packed, four-player co-op shooter that once again lets gamers don the masks of the original PAYDAY crew - Dallas, Hoxton, Wolf and Chains - as they descend on Washington DC for an epic crime spree.","author":{"@type":"Organization","name":"OVERKILL - a Starbreeze Studio., Sidetrack Games"},"publisher":{"@type":"Organization","name":"Starbreeze Entertainment"}}},{"@type":"BreadcrumbList","@id":"https://steamfreegamesmail.com/ru/game/payday-2#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://steamfreegamesmail.com/ru/"},{"@type":"ListItem","position":2,"name":"Бесплатные игры","item":"https://steamfreegamesmail.com/ru/free-games"},{"@type":"ListItem","position":3,"name":"PAYDAY 2","item":"https://steamfreegamesmail.com/ru/game/payday-2"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-steam-ink">PAYDAY 2 бесплатно в Steam?</h1>
       <p class="answer"><strong>Сейчас нет.</strong> У PAYDAY 2 в Steam было 1 раздача и 1 бесплатные выходные. Последний раз (раздача): 8–14 июн. 2017 г..</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-steam-ink">Хотите узнать, когда снова станет бесплатно?</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Подписаться на Steam Free Games Mail">
+              <label for="email">Электронная почта</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Оставьте пустым</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Отправка…">Подписаться</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                Я согласен получать письма и знаю, что могу легко отписаться в любой момент.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  Не получилось. Возможно, мешает блокировщик рекламы: попробуйте отключить его на этом сайте или
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20Steam%20Free%20Games%20Mail">напишите мне</a>
+                  , и я добавлю вас сам.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Почти готово! Проверьте почту.</strong></p>
+              <p>Мы отправили ссылку для подтверждения на <strong data-email></strong>. Нажмите на неё, чтобы начать получать бесплатные игры.</p>
+              <p class="backup-small">Не нашли письмо? Проверьте папку «Спам». Если вы уже подписаны, нового письма не будет.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/218620/c44949287e8ffa2518f01b5033b8431dd0f984e4/header.jpg?t=1796304878" alt="PAYDAY 2" decoding="async" onerror="this.remove()">
       <p class="about">PAYDAY 2 - это кооперативный экшн-шутер для четверых игроков, который снова позволяет игрокам надеть маски оригинальной банды PAYDAY - Даллас, Хокстон, Чейнс и Вулф, которые прибыли в Вашингтон для новой крутой серии преступлений.</p>
       <p class="by">Разработчик: OVERKILL - a Starbreeze Studio., Sidetrack Games, издатель: Starbreeze Entertainment. Описание из Steam.</p>
@@ -188,5 +221,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

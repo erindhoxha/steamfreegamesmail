@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=da45c965" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Steam Free Games Mail" />
     <meta property="og:locale" content="tr_TR" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #8f98a0; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #2a475e; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #66c0f4; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://steamfreegamesmail.com/tr/game/total-war-warhammer-iii","url":"https://steamfreegamesmail.com/tr/game/total-war-warhammer-iii","name":"Total War: WARHAMMER III Steam'de Ücretsiz mi? 2 ücretsiz hafta sonu","description":"Total War: WARHAMMER III Steam'de 2 ücretsiz hafta sonu oldu: 21 May 2026; 9 Mar 2023. Şu an ücretsiz mi ve ücretsiz olduğu tüm tarihler.","inLanguage":"tr","isPartOf":{"@id":"https://steamfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://steamfreegamesmail.com/tr/game/total-war-warhammer-iii#breadcrumb"},"about":{"@type":"VideoGame","name":"Total War: WARHAMMER III","url":"https://store.steampowered.com/app/1142710/","description":"The cataclysmic conclusion to the Total War: WARHAMMER trilogy is here. Rally your forces and step into the Realm of Chaos, a dimension of mind-bending horror where the very fate of the world will be decided. Will you conquer your Daemons… or command them?","author":{"@type":"Organization","name":"CREATIVE ASSEMBLY, Feral Interactive"},"publisher":{"@type":"Organization","name":"SEGA, Feral Interactive"}}},{"@type":"BreadcrumbList","@id":"https://steamfreegamesmail.com/tr/game/total-war-warhammer-iii#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://steamfreegamesmail.com/tr/"},{"@type":"ListItem","position":2,"name":"Ücretsiz oyunlar","item":"https://steamfreegamesmail.com/tr/free-games"},{"@type":"ListItem","position":3,"name":"Total War: WARHAMMER III","item":"https://steamfreegamesmail.com/tr/game/total-war-warhammer-iii"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-steam-ink">Total War: WARHAMMER III Steam&#39;de ücretsiz mi?</h1>
       <p class="answer"><strong>Şu an değil.</strong> Total War: WARHAMMER III Steam'de 2 ücretsiz hafta sonu oldu. Sonuncusu: 21 May 2026.</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-steam-ink">Yeniden ücretsiz olunca haberin olsun mu?</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Steam Free Games Mail'e abone ol">
+              <label for="email">E-posta adresi</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Bunu boş bırak</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Gönderiliyor…">Abone ol</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                E-posta almayı kabul ediyorum; aboneliğimi istediğim zaman kolayca iptal edebileceğimi biliyorum.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  Olmadı. Bir reklam engelleyici engelliyor olabilir: bu sitede kapatmayı dene ya da
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20Steam%20Free%20Games%20Mail">bana e-posta at</a>
+                  , seni ben ekleyeyim.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Neredeyse bitti! E-postanı kontrol et.</strong></p>
+              <p>Onay bağlantısını şu adrese gönderdik: <strong data-email></strong>. Ücretsiz oyunları almaya başlamak için bağlantıya tıkla.</p>
+              <p class="backup-small">Bulamadın mı? Spam klasörüne bak. Zaten aboneysen yeni bir tane gelmez.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1142710/header.jpg?t=1795791045" alt="Total War: WARHAMMER III" decoding="async" onerror="this.remove()">
       <p class="about">Total War: WARHAMMER üçlemesinin dehşet verici son oyunu burada. Kuvvetlerinizi toplayın ve dünyanın kaderinin belirleneceği, akıl almaz bir dehşet boyutu olan Kaos Diyarı’na adım atın. Ya iblislerinizi fethedin ya da onları komuta edin!</p>
       <p class="by">Geliştirici: CREATIVE ASSEMBLY, Feral Interactive, yayıncı: SEGA, Feral Interactive. Açıklama Steam&#39;den.</p>
@@ -188,5 +221,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=da45c965" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Steam Free Games Mail" />
     <meta property="og:locale" content="en_US" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #8f98a0; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #2a475e; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #66c0f4; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://steamfreegamesmail.com/game/fallout-76","url":"https://steamfreegamesmail.com/game/fallout-76","name":"Is Fallout 76 Free on Steam? 2 Free Weekends","description":"Fallout 76 has had 2 free weekends on Steam: Dec 3, 2026; May 14, 2020. Whether it's free now, and every date it was free.","inLanguage":"en","isPartOf":{"@id":"https://steamfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://steamfreegamesmail.com/game/fallout-76#breadcrumb"},"about":{"@type":"VideoGame","name":"Fallout 76","url":"https://store.steampowered.com/app/1151340/","description":"Twenty-five years after the bombs fall, you and your fellow Vault Dwellers emerge into post-nuclear America. Join millions of players as you explore, build, quest, and triumph in a massive open-world multiplayer adventure.","author":{"@type":"Organization","name":"Bethesda Game Studios"},"publisher":{"@type":"Organization","name":"Bethesda Softworks"}}},{"@type":"BreadcrumbList","@id":"https://steamfreegamesmail.com/game/fallout-76#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://steamfreegamesmail.com/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://steamfreegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Fallout 76","item":"https://steamfreegamesmail.com/game/fallout-76"}]}]}</script>
@@ -98,6 +101,37 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-steam-ink">Is Fallout 76 free on Steam?</h1>
       <p class="answer"><strong>Not right now.</strong> Fallout 76 has had 2 free weekends on Steam. The last was Dec 3, 2026.</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-steam-ink">Want to know when it&#39;s free again?</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Sign up for Steam Free Games Mail">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Leave this empty</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button>Sign up</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                I agree to receive emails, with the understanding that I may easily opt-out of these communications at
+                any time after signing up.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  That didn't work. An ad blocker may be stopping it: try turning it off for this site, or
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20Steam%20Free%20Games%20Mail">email me</a>
+                  and I'll add you.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Almost done! Check your email.</strong></p>
+              <p>We've sent a confirmation link to <strong data-email></strong>. Click it to start getting free games.</p>
+              <p class="backup-small">Can't find it? Check your spam folder. If you're already signed up, you won't get one.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1151340/3af8a3ccfb301d46baf5a3b6e0c59c4380bf55b9/header.jpg?t=1796144842" alt="Fallout 76" decoding="async" onerror="this.remove()">
       <p class="about">Twenty-five years after the bombs fall, you and your fellow Vault Dwellers emerge into post-nuclear America. Join millions of players as you explore, build, quest, and triumph in a massive open-world multiplayer adventure.</p>
       <p class="by">By Bethesda Game Studios, published by Bethesda Softworks. Description from Steam.</p>
@@ -188,5 +222,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

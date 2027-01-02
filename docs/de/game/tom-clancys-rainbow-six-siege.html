@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=da45c965" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Steam Free Games Mail" />
     <meta property="og:locale" content="de_DE" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #8f98a0; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #2a475e; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #66c0f4; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://steamfreegamesmail.com/de/game/tom-clancys-rainbow-six-siege","url":"https://steamfreegamesmail.com/de/game/tom-clancys-rainbow-six-siege","name":"Ist Tom Clancy's Rainbow Six Siege auf Steam gratis? 7 Gratis-Wochenenden","description":"Tom Clancy's Rainbow Six Siege hatte auf Steam 7 Gratis-Wochenenden: 16. Aug. 2018; 15. Feb. 2018; 16. Nov. 2017 und mehr. Ob es jetzt gratis ist, und jedes Datum, an dem es gratis war.","inLanguage":"de","isPartOf":{"@id":"https://steamfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://steamfreegamesmail.com/de/game/tom-clancys-rainbow-six-siege#breadcrumb"},"about":{"@type":"VideoGame","name":"Tom Clancy's Rainbow Six Siege","url":"https://store.steampowered.com/app/359550/","description":"Tom Clancy's Rainbow Six Siege is an elite, tactical team-based shooter where superior planning and execution triumph.","author":{"@type":"Organization","name":"Ubisoft Montreal"},"publisher":{"@type":"Organization","name":"Ubisoft"}}},{"@type":"BreadcrumbList","@id":"https://steamfreegamesmail.com/de/game/tom-clancys-rainbow-six-siege#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://steamfreegamesmail.com/de/"},{"@type":"ListItem","position":2,"name":"Gratis-Spiele","item":"https://steamfreegamesmail.com/de/free-games"},{"@type":"ListItem","position":3,"name":"Tom Clancy's Rainbow Six Siege","item":"https://steamfreegamesmail.com/de/game/tom-clancys-rainbow-six-siege"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-steam-ink">Ist Tom Clancy&#39;s Rainbow Six Siege auf Steam gratis?</h1>
       <p class="answer"><strong>Gerade nicht.</strong> Tom Clancy&#39;s Rainbow Six Siege hatte auf Steam 7 Gratis-Wochenenden. Zuletzt: 16. Aug. 2018.</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-steam-ink">Willst du wissen, wann es wieder gratis ist?</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Für Steam Free Games Mail anmelden">
+              <label for="email">E-Mail-Adresse</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Leer lassen</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Wird gesendet…">Anmelden</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                Ich bin einverstanden, E-Mails zu erhalten, und weiß, dass ich mich jederzeit einfach wieder abmelden kann.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  Das hat nicht geklappt. Vielleicht blockiert ein Werbeblocker die Anmeldung: Schalte ihn für diese Seite aus, oder
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20Steam%20Free%20Games%20Mail">schreib mir</a>
+                  und ich trage dich ein.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Fast geschafft! Schau in dein Postfach.</strong></p>
+              <p>Wir haben einen Bestätigungslink geschickt an <strong data-email></strong>. Klick ihn an, um Gratis-Spiele zu bekommen.</p>
+              <p class="backup-small">Nicht gefunden? Schau im Spam-Ordner nach. Wenn du schon angemeldet bist, bekommst du keinen.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359550/115300433a2281080a7227de8b09e1e120b33c40/header_alt_assets_29.jpg?t=1796926598" alt="Tom Clancy&#39;s Rainbow Six Siege" decoding="async" onerror="this.remove()">
       <p class="about">Tom Clancy‘s Rainbow Six Siege ist ein taktischer, teambasierter Elite-Shooter, bei dem die bessere Planung und Durchführung den Sieg bringen.</p>
       <p class="by">Von Ubisoft Montreal, veröffentlicht von Ubisoft. Beschreibung von Steam.</p>
@@ -193,5 +226,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

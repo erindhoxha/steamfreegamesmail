@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=da45c965" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Steam Free Games Mail" />
     <meta property="og:locale" content="pt_BR" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #8f98a0; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #2a475e; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #66c0f4; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://steamfreegamesmail.com/pt-br/game/rising-storm-2-vietnam","url":"https://steamfreegamesmail.com/pt-br/game/rising-storm-2-vietnam","name":"Rising Storm 2: Vietnam está grátis na Steam? 4 fins de semana grátis","description":"Rising Storm 2: Vietnam já teve 4 fins de semana grátis na Steam: 9 de jul. de 2019; 16 de nov. de 2018; 31 de mai. de 2018 e mais. Se está grátis agora e todas as datas em que ficou grátis.","inLanguage":"pt-BR","isPartOf":{"@id":"https://steamfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://steamfreegamesmail.com/pt-br/game/rising-storm-2-vietnam#breadcrumb"},"about":{"@type":"VideoGame","name":"Rising Storm 2: Vietnam","url":"https://store.steampowered.com/app/418460/","description":"Red Orchestra Series' take on Vietnam: 64-player MP matches; 20+ maps; US Army & Marines, PAVN/NVA, NLF/VC; Australians and ARVN forces; 50+ weapons; 4 flyable helicopters; mines, traps and tunnels; Brutal. Authentic. Gritty. Character customization. And napalm in the morning.","author":{"@type":"Organization","name":"Antimatter Games, Tripwire Interactive"},"publisher":{"@type":"Organization","name":"Tripwire Interactive"}}},{"@type":"BreadcrumbList","@id":"https://steamfreegamesmail.com/pt-br/game/rising-storm-2-vietnam#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://steamfreegamesmail.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Jogos grátis","item":"https://steamfreegamesmail.com/pt-br/free-games"},{"@type":"ListItem","position":3,"name":"Rising Storm 2: Vietnam","item":"https://steamfreegamesmail.com/pt-br/game/rising-storm-2-vietnam"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-steam-ink">Rising Storm 2: Vietnam está grátis na Steam?</h1>
       <p class="answer"><strong>Agora não.</strong> Rising Storm 2: Vietnam já teve 4 fins de semana grátis na Steam. O último foi 9 de jul. de 2019.</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-steam-ink">Quer saber quando ele ficar grátis de novo?</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Inscreva-se no Steam Free Games Mail">
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Deixe em branco</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Enviando…">Inscrever-se</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                Aceito receber e-mails, sabendo que posso cancelar a inscrição facilmente a qualquer momento.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  Não funcionou. Um bloqueador de anúncios pode estar impedindo: tente desativá-lo neste site ou
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20Steam%20Free%20Games%20Mail">me mande um e-mail</a>
+                  que eu te adiciono.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Quase lá! Confira seu e-mail.</strong></p>
+              <p>Enviamos um link de confirmação para <strong data-email></strong>. Clique nele para começar a receber jogos grátis.</p>
+              <p class="backup-small">Não encontrou? Confira a pasta de spam. Se você já está inscrito, não vai receber outro.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/418460/header.jpg?t=1789745392" alt="Rising Storm 2: Vietnam" decoding="async" onerror="this.remove()">
       <p class="about">A versão do Vietnã da Red Orchestra: partidas de 64 jogadores, + de 20 mapas; Exército dos EUA e Marines, PAVN/NVA. NFL/VC, forças australianas e ARVN, + de 50 armas; 4 helicópteros; minas, armadilhas e túneis; Brutal. Autêntico. Emocionante. Personalização de personagens. E napalm pela manhã.</p>
       <p class="by">De Antimatter Games, Tripwire Interactive, publicado por Tripwire Interactive. Descrição da Steam.</p>
@@ -190,5 +223,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>
