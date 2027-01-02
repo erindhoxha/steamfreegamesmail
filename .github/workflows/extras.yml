@@ -46,7 +46,9 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BEFORE=$(git rev-parse HEAD) # for IndexNow: the pages this run changes
           git add data docs
           git commit -m "chore: update free extras" || exit 0
           git pull --rebase --autostash
           git push
+          node indexnow.js "$BEFORE" || true # tell Bing and co. which pages changed

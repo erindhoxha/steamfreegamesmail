@@ -402,6 +402,7 @@ function render(page, pages, now, info, years, lang = "en") {
 
       <footer class="mt-8 text-sm text-steam-muted">
         ${esc(w.footer)} <a href="${t.prefix}/privacy-policy">${esc(lang === "en" ? "Privacy Policy" : require("./pages-i18n.json")["Privacy Policy"][lang])}</a>
+        <br />${i18n.otherSites("https://steamfreegamesmail.com", lang)}
       </footer>
     </main>
     <script src="/times.js" defer></script>
