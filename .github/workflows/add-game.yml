@@ -3,7 +3,7 @@ name: Add a Steam game by hand
 # For free games the checker can't see: a paid game made permanently free (Steam shows it as
 # free-to-play, not a 100% discount), or a game whose draft was never sent. Queues it, adds it
 # to the site, and (by default) makes the Mailjet draft straight away with everything queued.
-# Nothing reaches subscribers until the draft is sent by hand in Mailjet.
+# Like the daily digest, the campaign goes out to the list right after its test copy.
 on:
   workflow_dispatch:
     inputs:

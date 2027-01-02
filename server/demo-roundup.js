@@ -21,15 +21,22 @@ const { buildSubject, buildHtml, buildText } = require("./email");
 const { createDraft, sendLater, sendReminder, requireEnv } = require("./draft-digest");
 const { readState } = require("./state");
 const { sponsorFor } = require("./sponsor");
-const { roundupToday, needsDates } = require("./next-fest");
+const { roundupToday, festTitle, needsDates } = require("./next-fest");
 
-// The daily check (the workflow's schedule): the roundup only goes out on a Next Fest's second
-// day. Returns whether to go on.
+// The check (GitHub's schedule, cron-job.org): the roundup goes out once per Next Fest, on its
+// second day or a later day of it. Returns the fest to send it for, or null.
 async function festDay() {
   const fest = roundupToday();
   if (fest) {
-    console.log(`Next Fest ${fest.start} to ${fest.end}: day two, sending the demo roundup`);
-    return true;
+    const mailjet = Mailjet.apiConnect(requireEnv("MJ_APIKEY_PUBLIC"), requireEnv("MJ_APIKEY_PRIVATE"));
+    const res = await mailjet.get("campaigndraft", { version: "v3" }).request({}, { Sort: "ID DESC", Limit: 100 });
+    const sent = (res.body.Data || []).find((d) => String(d.Title).startsWith(festTitle(fest)));
+    if (sent) {
+      console.log(`Next Fest ${fest.start}: roundup already made (campaign ${sent.ID}); nothing to do`);
+      return null;
+    }
+    console.log(`Next Fest ${fest.start} to ${fest.end}: sending the demo roundup`);
+    return fest;
   }
   if (needsDates()) {
     const mailjet = Mailjet.apiConnect(requireEnv("MJ_APIKEY_PUBLIC"), requireEnv("MJ_APIKEY_PRIVATE"));
@@ -43,11 +50,15 @@ async function festDay() {
     });
     console.log("no upcoming Next Fest listed; reminder emailed");
   } else console.log("not a Next Fest roundup day");
-  return false;
+  return null;
 }
 
 async function main() {
-  if (process.env.GITHUB_EVENT_NAME === "schedule" && !(await festDay())) return;
+  // Sends only on a Next Fest's second day, unless asked to send now (DEMO_MODE=send, the
+  // workflow's "send" mode). Run locally without DEMO_MODE, it sends.
+  const mode = process.env.DEMO_MODE || (process.env.GITHUB_ACTIONS ? "check" : "send");
+  const fest = mode === "send" ? roundupToday() : await festDay();
+  if (mode !== "send" && !fest) return;
   const limit = Number(process.env.DEMO_COUNT) || 3;
   const appIds = String(process.env.DEMO_APPIDS || "")
     .split(/[\s,]+/)
@@ -72,7 +83,7 @@ async function main() {
   }
 
   const mailjet = Mailjet.apiConnect(requireEnv("MJ_APIKEY_PUBLIC"), requireEnv("MJ_APIKEY_PRIVATE"));
-  const id = await createDraft(mailjet, { subject, html, text, games: demos });
+  const id = await createDraft(mailjet, { subject, html, text, games: demos, title: fest ? festTitle(fest) : "" });
   if (!id) return;
   console.log(`created draft ${id}, test sent to ${process.env.TEST_RECIPIENT}`);
   const at = await sendLater(mailjet, id);

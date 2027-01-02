@@ -95,8 +95,8 @@ async function madeRecently(mailjet, title, now = Date.now()) {
 }
 
 // Returns the new draft's ID, or null when a campaign for these games was already made today.
-async function createDraft(mailjet, { subject, html, text, games, urgent = false }) {
-  const title = titleFor(games, urgent);
+async function createDraft(mailjet, { subject, html, text, games, urgent = false, title: named = "" }) {
+  const title = named ? `${named}: ${games.map((g) => g.title).join(", ")}`.slice(0, 250) : titleFor(games, urgent);
   const earlier = await madeRecently(mailjet, title);
   if (earlier) {
     console.log(`campaign ${earlier.ID} "${title}" was already made in the last day; not making or sending another`);

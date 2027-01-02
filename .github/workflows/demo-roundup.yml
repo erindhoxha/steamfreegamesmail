@@ -1,14 +1,21 @@
 name: Draft demo roundup
 
-# Goes out by itself on the second day of each Next Fest listed in server/next-fest.js (checked
-# daily at 16:23 UTC), or run it by hand, e.g. for the holidays.
+# Goes out by itself once per Next Fest listed in server/next-fest.js, from the fest's second day.
+# Checked daily at 16:23 UTC, and also started by cron-job.org (GitHub's schedule runs late or
+# not at all) with mode "check"; a check is safe to repeat, it sends only once per fest.
+# Or run it by hand with mode "send", e.g. for the holidays.
 # Creates a Mailjet campaign draft, emails a test copy, then sends it to the list right away
 # (the repository variable AUTO_SEND=off leaves it as a draft).
 on:
   schedule:
-    - cron: "23 16 * * *" # daily check; sends only on a Next Fest's second day (server/next-fest.js)
+    - cron: "23 16 * * *" # daily check; sends once per Next Fest, from its second day (server/next-fest.js)
   workflow_dispatch:
     inputs:
+      mode:
+        description: "check: send only if today is a Next Fest's second day (what the daily check and cron-job.org use). send: send the roundup now."
+        type: choice
+        options: [check, send]
+        default: check
       count:
         description: "How many demos"
         default: "3"
@@ -35,6 +42,7 @@ jobs:
       DEMO_COUNT: ${{ inputs.count }}
       DEMO_APPIDS: ${{ inputs.appids }}
       DEMO_OCCASION: ${{ inputs.occasion }}
+      DEMO_MODE: ${{ inputs.mode || 'check' }} # scheduled runs have no inputs: check
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

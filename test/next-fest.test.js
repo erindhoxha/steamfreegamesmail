@@ -1,16 +1,19 @@
 // Checks when the demo roundup goes out by itself (server/next-fest.js).
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { NEXT_FESTS, roundupToday, upcoming, needsDates } = require("../server/next-fest");
+const { NEXT_FESTS, roundupToday, festTitle, upcoming, needsDates } = require("../server/next-fest");
 
 const at = (iso) => Date.parse(iso);
 const fests = [{ start: "2027-06-14", end: "2027-06-21" }];
 
-test("the roundup goes out on a fest's second day (Berlin time), and no other day", () => {
+test("the roundup may go out from a fest's second day to its last (Berlin time)", () => {
   assert.equal(roundupToday(at("2027-06-14T16:23:00Z"), fests), null); // day one
   assert.deepEqual(roundupToday(at("2027-06-15T16:23:00Z"), fests), fests[0]); // day two
-  assert.equal(roundupToday(at("2027-06-16T16:23:00Z"), fests), null);
+  assert.deepEqual(roundupToday(at("2027-06-18T09:00:00Z"), fests), fests[0]); // a missed check: later that week
+  assert.deepEqual(roundupToday(at("2027-06-21T20:00:00Z"), fests), fests[0]); // the last day
+  assert.equal(roundupToday(at("2027-06-22T08:00:00Z"), fests), null); // over
   assert.deepEqual(roundupToday(at("2027-06-14T22:30:00Z"), fests), fests[0]); // already the 15th in Berlin
+  assert.equal(festTitle(fests[0]), "Steam Next Fest 2027-06-14");
 });
 
 test("a reminder to add dates only when none are left, on the 1st of the month", () => {
