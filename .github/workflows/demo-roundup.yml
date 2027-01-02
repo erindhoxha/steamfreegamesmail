@@ -1,9 +1,12 @@
 name: Draft demo roundup
 
-# Manual only. Run it during Steam Next Fest (February, June and October), or for the holidays.
+# Goes out by itself on the second day of each Next Fest listed in server/next-fest.js (checked
+# daily at 16:23 UTC), or run it by hand, e.g. for the holidays.
 # Creates a Mailjet campaign draft, emails a test copy, then sends it to the list right away
 # (the repository variable AUTO_SEND=off leaves it as a draft).
 on:
+  schedule:
+    - cron: "23 16 * * *" # daily check; sends only on a Next Fest's second day (server/next-fest.js)
   workflow_dispatch:
     inputs:
       count:

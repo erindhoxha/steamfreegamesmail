@@ -1,5 +1,6 @@
-// Demo roundup: a few free demos in one email. Run by hand during Next Fest (February, June
-// and October) or at another time, like the holidays. Like the digest it makes a Mailjet draft,
+// Demo roundup: a few free demos in one email. It goes out by itself on the second day of each
+// Steam Next Fest listed in next-fest.js (the workflow checks daily), or run it by hand at another
+// time, like the holidays. Like the digest it makes a Mailjet draft,
 // sends a test copy, then sends it to the list right away (AUTO_SEND=off: it stays a draft), and
 // it doesn't touch the daily queue. A `once` sponsor shows in it
 // but isn't marked used, so the next digest still has it.
@@ -20,8 +21,33 @@ const { buildSubject, buildHtml, buildText } = require("./email");
 const { createDraft, sendLater, sendReminder, requireEnv } = require("./draft-digest");
 const { readState } = require("./state");
 const { sponsorFor } = require("./sponsor");
+const { roundupToday, needsDates } = require("./next-fest");
+
+// The daily check (the workflow's schedule): the roundup only goes out on a Next Fest's second
+// day. Returns whether to go on.
+async function festDay() {
+  const fest = roundupToday();
+  if (fest) {
+    console.log(`Next Fest ${fest.start} to ${fest.end}: day two, sending the demo roundup`);
+    return true;
+  }
+  if (needsDates()) {
+    const mailjet = Mailjet.apiConnect(requireEnv("MJ_APIKEY_PUBLIC"), requireEnv("MJ_APIKEY_PRIVATE"));
+    await mailjet.post("send", { version: "v3.1" }).request({
+      Messages: [{
+        From: { Email: requireEnv("MJ_FROM_EMAIL"), Name: "Steam Free Games bot" },
+        To: [{ Email: requireEnv("TEST_RECIPIENT") }],
+        Subject: "Add the next Steam Next Fest dates",
+        TextPart: "No upcoming Steam Next Fest is listed, so no demo roundup will go out by itself. When Valve announces the next one (https://partner.steamgames.com/doc/marketing/upcoming_events), add its dates to server/next-fest.js in the steamfreegamesmail repo.",
+      }],
+    });
+    console.log("no upcoming Next Fest listed; reminder emailed");
+  } else console.log("not a Next Fest roundup day");
+  return false;
+}
 
 async function main() {
+  if (process.env.GITHUB_EVENT_NAME === "schedule" && !(await festDay())) return;
   const limit = Number(process.env.DEMO_COUNT) || 3;
   const appIds = String(process.env.DEMO_APPIDS || "")
     .split(/[\s,]+/)
