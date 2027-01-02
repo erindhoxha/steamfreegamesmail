@@ -1,6 +1,7 @@
 // Demo roundup: a few free demos in one email. Run by hand during Next Fest (February, June
-// and October) or at another time, like the holidays. Like the digest it only makes a Mailjet
-// draft plus a test copy, and it doesn't touch the daily queue. A `once` sponsor shows in it
+// and October) or at another time, like the holidays. Like the digest it makes a Mailjet draft,
+// sends a test copy, then sends it to the list right away (AUTO_SEND=off: it stays a draft), and
+// it doesn't touch the daily queue. A `once` sponsor shows in it
 // but isn't marked used, so the next digest still has it.
 //
 //   node server/demo-roundup.js                    top 3 demos from Steam's list
@@ -16,7 +17,7 @@ const path = require("path");
 const Mailjet = require("node-mailjet");
 const { fetchDemos } = require("./demos");
 const { buildSubject, buildHtml, buildText } = require("./email");
-const { createDraft, sendReminder, requireEnv } = require("./draft-digest");
+const { createDraft, sendLater, sendReminder, requireEnv } = require("./draft-digest");
 const { readState } = require("./state");
 const { sponsorFor } = require("./sponsor");
 
@@ -47,8 +48,9 @@ async function main() {
   const mailjet = Mailjet.apiConnect(requireEnv("MJ_APIKEY_PUBLIC"), requireEnv("MJ_APIKEY_PRIVATE"));
   const id = await createDraft(mailjet, { subject, html, text, games: demos });
   console.log(`created draft ${id}, test sent to ${process.env.TEST_RECIPIENT}`);
+  const at = await sendLater(mailjet, id);
   try {
-    await sendReminder(mailjet, { id, subject, games: demos });
+    await sendReminder(mailjet, { id, subject, games: demos, at });
   } catch (error) {
     console.error(`reminder failed: ${error.response?.data ? JSON.stringify(error.response.data) : error.message}`);
   }
