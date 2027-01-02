@@ -47,6 +47,7 @@ async function main() {
 
   const mailjet = Mailjet.apiConnect(requireEnv("MJ_APIKEY_PUBLIC"), requireEnv("MJ_APIKEY_PRIVATE"));
   const id = await createDraft(mailjet, { subject, html, text, games: demos });
+  if (!id) return;
   console.log(`created draft ${id}, test sent to ${process.env.TEST_RECIPIENT}`);
   const at = await sendLater(mailjet, id);
   try {
