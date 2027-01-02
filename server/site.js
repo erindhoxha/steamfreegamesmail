@@ -85,7 +85,7 @@ const isLive = (g, now) => g.lastSeen >= dayOf(now - DAY_MS) && (!g.endsAt || g.
 const thumb = (g, size) => {
   const letter = esc((g.title.match(/[A-Za-z0-9]/) || ["?"])[0].toUpperCase());
   const img = g.image
-    ? `<img src="${esc(g.image)}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" />`
+    ? `<img src="${esc(g.image)}" alt="${esc(g.title)}" aria-hidden="true" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" />`
     : "";
   return `<span class="relative flex ${size} shrink-0 items-center justify-center overflow-hidden rounded-md bg-steam-panel font-bold text-steam-muted" aria-hidden="true">${letter}${img}</span>`;
 };
@@ -443,7 +443,7 @@ ${byKind(list)
   <body class="bg-steam-bg text-steam-text overflow-x-hidden">
     <nav class="border-b border-steam-panel/60 bg-steam-header/40 text-[15px] font-semibold max-[360px]:text-sm" aria-label="Main">
       <div class="mx-auto flex h-16 max-w-screen-sm items-center justify-between gap-3 px-4 max-[360px]:gap-2 max-[360px]:px-3">
-        <a href="${t.prefix}/" class="flex items-center gap-2 whitespace-nowrap rounded-md font-bold text-steam-ink outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link"><img src="/favicon.svg" alt="" width="24" height="24" class="h-6 w-6 flex-none" /><span class="max-[560px]:sr-only">Steam Free Games Mail</span></a>
+        <a href="${t.prefix}/" class="flex items-center gap-2 whitespace-nowrap rounded-md font-bold text-steam-ink outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link"><svg viewBox="0 0 512 512" width="24" height="24" class="h-6 w-6 flex-none" aria-hidden="true" focusable="false"><rect width="512" height="512" fill="#1B2838"/><path fill="none" stroke="#F1F4F8" stroke-width="64" d="M370 144H234a56 56 0 0 0 0 112h48a56 56 0 0 1 0 112H146"/></svg><span class="max-[560px]:sr-only">Steam Free Games Mail</span></a>
         <div class="flex items-center gap-1 max-[360px]:gap-0">
           <a href="${t.prefix}/free-games"${year ? "" : ' aria-current="page"'} class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link max-[560px]:px-2 max-[360px]:px-1.5 bg-steam-panel text-steam-ink">${esc(t.navAll)}</a>
           <a href="${t.prefix}/advertise" class="site-nav-advertise rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steam-link max-[560px]:px-2 max-[360px]:px-1.5 hover:bg-steam-panel hover:text-steam-ink">${esc(t.navAdvertise)}</a>
@@ -554,7 +554,9 @@ ${
 
 // Writes the file only if it changed. The list pages show "Updated <date>" (in their language),
 // which would change every day on its own, so that line is ignored when comparing.
+// Pages get a title short enough for search results (page-i18n.js fitTitle).
 function writeIfChanged(file, content) {
+  if (file.endsWith(".html")) content = pageI18n.fitTitle(content);
   const old = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
   const strip = (s) => s.replace(/<p [^>]*data-updated>[^<]*<\/p>|Updated [A-Z][a-z]+ \d+, \d{4}/, "");
   if (strip(old) === strip(content)) return false;
