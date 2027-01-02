@@ -1,6 +1,6 @@
 # steam_free_games
 
-Polls Steam every 30 minutes for free games. Once a day at 17:00 Europe/Berlin, if anything new was found, it creates a Mailjet campaign draft and emails a test copy for review. 30 minutes after the test copy it goes out to subscribers on its own (`server/auto-send.js`); to stop one, cancel the scheduled campaign in Mailjet → Campaigns before then. Set the repository variable `AUTO_SEND` to `off` to go back to drafts that wait for you to send them.
+Polls Steam every 30 minutes for free games. Once a day at 17:00 Europe/Berlin, if anything new was found, it creates a Mailjet campaign draft and emails a test copy for review. Right after the test copy it goes out to subscribers on its own (`server/auto-send.js`). Set the repository variable `AUTO_SEND` to `off` to go back to drafts that wait for you to send them.
 
 Steam has no fixed giveaway day. Unlike Epic, which drops games every Thursday at 11:00 ET, Steam promotions are publisher-driven and land at random, often in windows as short as 24 hours. That is why polling is frequent but email is not.
 
@@ -25,7 +25,7 @@ Permanently free-to-play games (`is_free: true`) are deliberately excluded. Ther
 Two workflows share state through `data/state.json`, committed back to the repo by the runner.
 
 - `check-free-games.yml` runs at :13 and :43 past every hour (`13,43 * * * *`; GitHub delays or drops runs at :00 and :30). Anything new gets appended to `pending`. Games already in `pending` or `seen` are skipped, so a game found at 09:00 is not re-queued at 09:30.
-- `draft-digest.yml` turns `pending` into one Mailjet campaign draft for the Steam list, sends a test copy plus a short "Review needed" reminder email to `TEST_RECIPIENT`, then moves those entries into `seen` and empties the queue. If `pending` is empty it does nothing. The draft is scheduled to go out 30 minutes later, and the reminder says when.
+- `draft-digest.yml` turns `pending` into one Mailjet campaign draft for the Steam list, sends a test copy plus a short "Review needed" reminder email to `TEST_RECIPIENT`, then moves those entries into `seen` and empties the queue. If `pending` is empty it does nothing. The campaign then goes out right away, and the reminder says so.
 
 GitHub cron is UTC only with no DST handling, so the digest workflow is scheduled at both 15:00 and 16:00 UTC. `draft-digest.js` exits immediately unless the current hour in Europe/Berlin is 17, so exactly one of the two slots runs on any given day.
 
